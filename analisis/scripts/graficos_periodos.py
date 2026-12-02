@@ -281,3 +281,45 @@ guardar(fig, "g40_sector_tasas_descomposicion",
         "General y Minería del Carbón del sector (banco de series de afiliación: AFI-2 por rama CNAE-93 hasta 2008, serie por sector CNAE-2009 desde 2009). Sin el sector agrario.",
         "«Solo cambia el empleo»: tasas de 1986–1990 y pesos reales en la afiliación. «Solo cambian las tasas»: pesos de 1986–1990 y tasas reales. "
         "Los funcionarios de Clases Pasivas no están en la afiliación, lo que sobrestima algo la tasa de los servicios, sobre todo antes de 2011.")
+
+# ---- g41 barras apiladas: empleo, huelga esperada con las tasas de 1986-1990 y huelga real
+SECS = [("servicios", "Servicios", ROJO), ("industria", "Industria", NEGRO), ("construccion", "Construcción", GRIS)]
+pv41 = lambda col: TSP.pivot(index="periodo", columns="sector", values=col)
+E41, R41, H41 = pv41("peso_afiliacion"), pv41("part_por_1000"), pv41("peso_huelguistas")
+r0 = R41.loc[pers[0]]
+CF41 = E41 * r0; CF41 = CF41.div(CF41.sum(axis=1), axis=0) * 100
+sel = ["1986–1990", "1996–2000", "2006–2010", "2021–2025"]
+tipos = [("Empleo", E41), ("Esperado", CF41), ("Real", H41)]
+fig, ax = plt.subplots(figsize=(12, 5.4))
+fig.subplots_adjust(left=0.07, right=0.80, top=0.93, bottom=0.16)
+ax.grid(axis="y", visible=False)
+w41, xs41, xt, xl = 0.78, [], [], []
+pos = 0
+for p in sel:
+    for k, (nom, M) in enumerate(tipos):
+        base_ = 0
+        for sec, nsec, col in SECS:
+            v = M.loc[p, sec]
+            ax.bar(pos, v, bottom=base_, width=w41, color=col, edgecolor="white", linewidth=1.5)
+            if v >= 5:
+                ax.text(pos, base_ + v / 2, f"{v:.0f}", ha="center", va="center", fontsize=10.5, color="white")
+            base_ += v
+        xt.append(pos); xl.append(nom)
+        pos += 1
+    ax.text(pos - 2, -9, p, ha="center", va="top", fontsize=12.5, fontweight="bold", color=NEGRO, transform=ax.transData, clip_on=False)
+    pos += 0.8
+ax.set_xticks(xt, xl, fontsize=10.5, color=TINTA2)
+ax.tick_params(axis="x", length=0)
+ax.set_ylim(0, 100)
+ax.set_xlim(-0.7, pos - 1.1)
+ax.yaxis.set_major_formatter(mt.FuncFormatter(pct))
+ax.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=c) for _, _, c in SECS], labels=[n for _, n, _ in SECS],
+          loc="upper left", bbox_to_anchor=(1.0, 1.0), fontsize=12)
+ax.text(1.01, 0.66, "Cada barra suma 100 %.\n\nEmpleo: reparto de\nlos afiliados.\n\nEsperado: reparto de\nlos huelguistas si cada\nsector mantuviera su\ntasa de huelga de\n1986–1990.\n\nReal: reparto real\nde los huelguistas.\n\nSi «Esperado» se parece\na «Real», el cambio\nse debe al empleo.", transform=ax.transAxes,
+        fontsize=10, color=TINTA2, va="top")
+guardar(fig, "g41_sector_empleo_barras",
+        f"Con las tasas de 1986–1990, el crecimiento del empleo habría llevado a los servicios al {es(CF41.loc[sel[-1], 'servicios'])} % de los huelguistas; el resto hasta el {es(H41.loc[sel[-1], 'servicios'])} % lo deja la construcción, que casi no hace huelga",
+        FUENTE_C + " Huelgas ordinarias, sin el sector agrario. Empleo: afiliados del Régimen General y Minería del Carbón por sector (banco de series del MITES). "
+        "Barra central: se aplica a cada sector su tasa de huelga de 1986–1990 (industria 237, construcción 240 y servicios 116 participaciones por 1.000 afiliados) "
+        "sobre el empleo de cada periodo.",
+        "Lectura: en 2021–2025 la industria tiene entre los huelguistas el peso que le corresponde por su empleo (24 % real, 23 % esperado); la construcción, el 1 % en vez del 10 %.")

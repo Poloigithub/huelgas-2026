@@ -66,3 +66,10 @@ Registro de cómo se ha hecho este análisis: qué se pidió, qué se hizo, qué
 - **Resultado**: 28 de los 36 puntos que ganan los servicios entre los huelguistas se deben al empleo. Las tasas caen casi igual en industria y servicios, y la industria sigue haciendo el doble de huelga por afiliado. Pero con la Seguridad Social (2012–2025), que incluye las huelgas de sector estatales, los servicios casi alcanzan a la industria en 2021–2025.
 - **Corrección de redacción**: se limitó a 2012–2020 la frase «algo que no ocurría antes», porque en conflictos de 1996–2000 la ratio industria/servicios también estaba cerca de 1.
 - Nuevo gráfico (g40), sección 3.1 del informe y dos vistas nuevas en la sección 7 de la web.
+
+## 2026-12-02 · Barras apiladas para explicar la descomposición
+
+- **Petición**: el gráfico de líneas de la descomposición (g40) no se entendía; se pidió algo como barras apiladas.
+- **Nuevo gráfico (g41)** y nueva vista en la web: para cuatro periodos, tres barras que suman 100 %: *Empleo* (reparto de los afiliados), *Esperado* (reparto de los huelguistas si cada sector mantuviera su tasa de 1986–1990) y *Real*. Si «Esperado» y «Real» se parecen, el cambio lo explica el empleo.
+- Ejemplo numérico paso a paso en el informe (sección 3.1), en la web y en la metodología. La diapositiva de sectores usa ahora g41.
+- En pantallas estrechas las etiquetas se abrevian (Emp., Esp., Real) y los porcentajes dentro de las barras se muestran sin el símbolo para que quepan.

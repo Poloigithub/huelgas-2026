@@ -427,6 +427,24 @@ w("### 3.1. ¿Crece el sector o cambia quién hace huelga?\n")
 w("El paso de la huelga a los servicios puede deberse a dos cosas: a que hay muchos más trabajadores en los servicios (efecto empleo) o a que "
   "los trabajadores de los servicios hacen más huelga que antes en comparación con los de la industria (cambio de sujeto). Para separarlas se divide "
   "a los huelguistas de cada sector entre sus afiliados a la Seguridad Social.\n")
+w(fig("g41_sector_empleo_barras"))
+_S3 = ["industria", "construccion", "servicios"]
+_ej = lambda per_: {k: PA.loc[per_, k] / PA.loc[per_, _S3].sum() * 1000 * R_.loc[p0, k] / 1000 for k in _S3}
+_a, _b = _ej(p0), _ej(p1)
+_ea = {k: PA.loc[p0, k] / PA.loc[p0, _S3].sum() * 1000 for k in _S3}
+_eb = {k: PA.loc[p1, k] / PA.loc[p1, _S3].sum() * 1000 for k in _S3}
+w("**Cómo se lee y cómo se calcula.** Cada periodo tiene tres barras que suman 100 %. *Empleo* es cómo se reparten los afiliados entre los tres sectores. "
+  f"*Esperado* es cómo se repartirían los huelguistas si cada sector siguiera haciendo la huelga de {p0}. *Real* es cómo se reparten de verdad. "
+  "Si «Esperado» se parece a «Real», el cambio lo explica el empleo; lo que los separa es lo que ha cambiado quién hace huelga. Un ejemplo con números redondos:\n")
+w(f"- **Tasas de {p0}** (participaciones en huelga por cada 1.000 afiliados): industria {n(R_.loc[p0, 'industria'], 0)}, construcción "
+  f"{n(R_.loc[p0, 'construccion'], 0)}, servicios {n(R_.loc[p0, 'servicios'], 0)}.\n"
+  f"- **Empleo de {p0}**: de cada 1.000 afiliados, {n(_ea['industria'], 0)} son de la industria, {n(_ea['construccion'], 0)} de la construcción y "
+  f"{n(_ea['servicios'], 0)} de los servicios. Harían {n(_a['industria'], 0)} + {n(_a['construccion'], 0)} + {n(_a['servicios'], 0)} participaciones: los servicios son "
+  f"el {pc(_a['servicios'] / sum(_a.values()) * 100, 0)} de los huelguistas.\n"
+  f"- **Empleo de {p1}, con las mismas tasas**: {n(_eb['industria'], 0)}, {n(_eb['construccion'], 0)} y {n(_eb['servicios'], 0)} afiliados; harían "
+  f"{n(_b['industria'], 0)} + {n(_b['construccion'], 0)} + {n(_b['servicios'], 0)} participaciones: los servicios serían el {pc(_b['servicios'] / sum(_b.values()) * 100, 0)} "
+  f"(barra «Esperado»). En realidad son el {pc(DSC.loc[p1, 'real'], 0)} (barra «Real»).\n")
+w("El gráfico siguiente muestra lo mismo con las tasas de cada sector y la evolución de los tres repartos en todos los periodos.\n")
 w(fig("g40_sector_tasas_descomposicion"))
 filas = []
 for per_ in DSC.index:

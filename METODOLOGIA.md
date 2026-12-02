@@ -122,6 +122,8 @@ Para saber si el paso de la huelga de la industria a los servicios se debe al cr
 - **Contraste con la Seguridad Social (2012–2025)**: afiliados en huelgas ordinarias por gran sector (HUE-SS-E2) entre los mismos denominadores. Esta fuente sí incluye las huelgas de sector estatales que la estadística de conflictos excluye desde 2017.
 - **Límite**: los funcionarios de Clases Pasivas no están en la afiliación pero sus huelgas sí se cuentan, lo que sobrestima la tasa de los servicios, sobre todo antes de 2011. Por eso el cambio de sujeto real sería, si acaso, algo mayor del que se mide.
 
+**Ejemplo del cálculo (gráfico g41 y vista «¿Empleo o cambio de sujeto?» de la web).** Tasas de 1986–1990 por cada 1.000 afiliados: industria 237, construcción 240, servicios 116. Con el empleo de 1986–1990 (328, 107 y 566 de cada 1.000 afiliados) salen 78 + 26 + 66 participaciones: los servicios son el 39 %. Con el empleo de 2021–2025 (135, 61 y 804) y las mismas tasas salen 32 + 15 + 93: los servicios serían el 67 % («Esperado»). El dato real es el 75 %. Se dibujan tres barras apiladas por periodo: reparto del empleo, reparto esperado y reparto real.
+
 Resultado: de los 36 puntos que gana el peso de los servicios entre los huelguistas (del 39 % en 1986–1990 al 75 % en 2021–2025), 28 se explican por el empleo. Las tasas caen casi igual en la industria (−88 %) y en los servicios (−87 %), y la industria sigue haciendo el doble de huelga por afiliado. En la Seguridad Social, en cambio, la distancia entre industria y servicios se reduce de 2,1 a 1,25 veces entre 2012–2015 y 2021–2025.
 
 ## 6. Comprobaciones

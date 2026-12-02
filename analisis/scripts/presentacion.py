@@ -27,7 +27,7 @@ SECUENCIA = [
     ("2 · Quién hace huelga", "g37_tasa_actividad_2019_2026"),
     ("2 · Quién hace huelga", "g36_jovenes_tasas_por_sexo_2018_2026"),
     ("3 · Sectores", "g11_industria_servicios_2000_2026"),
-    ("3 · Sectores", "g40_sector_tasas_descomposicion"),
+    ("3 · Sectores", "g41_sector_empleo_barras"),
     ("4 · Convocantes", "g15_comites_2000_2025"),
     ("4 · Convocantes", "g14_convocantes_2000_2025"),
     ("5 · Motivos y ámbito", "g16_motivos_2000_2026"),

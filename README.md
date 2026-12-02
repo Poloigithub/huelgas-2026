@@ -12,7 +12,7 @@ Elaborado por **@poloi** usando Claude Opus 5.5 · diciembre de 2026.
 | `data/huelgas.json` | Todos los datos que muestra la web, generados desde las series (no hay cifras escritas a mano en el JavaScript). |
 | `analisis/scripts/` | Código Python: descarga, extracción, validación, tasas, gráficos, informe, presentación y datos de la web. |
 | `analisis/series/` | Las series extraídas en CSV (34 ficheros) e inventario de hojas por año. |
-| `analisis/informe/` | Informe completo en Markdown (40 gráficos PNG) y presentación en PDF (25 diapositivas). |
+| `analisis/informe/` | Informe completo en Markdown (41 gráficos PNG) y presentación en PDF (25 diapositivas). |
 | [`METODOLOGIA.md`](METODOLOGIA.md) | Fuentes, definiciones, decisiones y comprobaciones, paso a paso. |
 | [`BITACORA.md`](BITACORA.md) | Registro del trabajo: qué se hizo, en qué orden, qué errores aparecieron y cómo se resolvieron. |
 | [`analisis/README.md`](analisis/README.md) | Cómo reproducir todo desde cero. |

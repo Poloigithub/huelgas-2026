@@ -278,5 +278,12 @@
   "titular": "El paso a los servicios se debe sobre todo al empleo: con las tasas de 1986–1990, el cambio de empleo los habría llevado al 67 % de los huelguistas (75 % real)",
   "fuente": "Fuente: MITES, Estadística de Huelgas y Cierres Patronales (conflictos desarrollados). Participantes en huelgas ordinarias (banco de series CNAE-93 hasta 1999; monografías 2000–2025) por cada 1.000 afiliados del Régimen General y Minería del Carbón del sector (banco de series de afiliación: AFI-2 por rama CNAE-93 hasta 2008, serie por sector CNAE-2009 desde 2009). Sin el sector agrario.",
   "nota": "«Solo cambia el empleo»: tasas de 1986–1990 y pesos reales en la afiliación. «Solo cambian las tasas»: pesos de 1986–1990 y tasas reales. Los funcionarios de Clases Pasivas no están en la afiliación, lo que sobrestima algo la tasa de los servicios, sobre todo antes de 2011."
+ },
+ {
+  "id": "g41_sector_empleo_barras",
+  "png": "graficos/g41_sector_empleo_barras.png",
+  "titular": "Con las tasas de 1986–1990, el crecimiento del empleo habría llevado a los servicios al 67 % de los huelguistas; el resto hasta el 75 % lo deja la construcción, que casi no hace huelga",
+  "fuente": "Fuente: MITES, Estadística de Huelgas y Cierres Patronales (conflictos desarrollados). Huelgas ordinarias, sin el sector agrario. Empleo: afiliados del Régimen General y Minería del Carbón por sector (banco de series del MITES). Barra central: se aplica a cada sector su tasa de huelga de 1986–1990 (industria 237, construcción 240 y servicios 116 participaciones por 1.000 afiliados) sobre el empleo de cada periodo.",
+  "nota": "Lectura: en 2021–2025 la industria tiene entre los huelguistas el peso que le corresponde por su empleo (24 % real, 23 % esperado); la construcción, el 1 % en vez del 10 %."
  }
 ]

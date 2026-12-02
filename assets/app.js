@@ -208,18 +208,36 @@
         fuente: FUENTE_C + " Participantes en huelgas ordinarias por cada 1.000 afiliados-año del Régimen General y Minería del Carbón del sector (banco de series de afiliación: AFI-2 por rama CNAE-93 hasta 2008; serie por sector CNAE-2009 desde 2009). Sin el sector agrario. Los funcionarios de Clases Pasivas no están en la afiliación." };
     }
     if (st.vista === "descomposicion") {
-      const x = perE.map((_, i) => i), d = SE.descomposicion;
-      svg = G.lineas(g, { x, xEtiqueta: i => perE[i], f: v => pct(v, 0), max: 100, alto: 380,
-        series: [{ nombre: "Real", valores: d.map(r => r.real), color: C.rojo, ancho: 2.8 },
-                 { nombre: "Si solo cambiara el empleo", valores: d.map(r => r.solo_empleo), color: C.negro, discontinua: true, sinMarcas: true },
-                 { nombre: "Si solo cambiaran las tasas", valores: d.map(r => r.solo_tasas), color: C.grisc, sinMarcas: true }] });
-      const d0 = d[0], d1 = ult(d);
-      return { svg, titulo: `El paso a los servicios se debe sobre todo al empleo: con las tasas de 1986–1990, el cambio de empleo explica ${fmt(d1.solo_empleo - d0.solo_empleo)} de los ${fmt(d1.real - d0.real)} puntos que ganan`,
-        figs: [{ n: pct(d1.real, 0), t: "de los huelguistas son de servicios en 2021–2025 (39 % en 1986–1990)", c: C.rojo },
-               { n: pct(d1.solo_empleo, 0), t: "si solo hubiera cambiado el empleo" }, { n: pct(d1.solo_tasas, 0), t: "si solo hubieran cambiado las tasas" }],
-        leyenda: [{ nombre: "Peso real de los servicios entre los huelguistas", color: C.rojo, linea: true }, { nombre: "Si solo cambiara el empleo (tasas de 1986–1990)", color: C.negro, disc: true },
-                  { nombre: "Si solo cambiaran las tasas (empleo de 1986–1990)", color: C.grisc, linea: true }],
-        fuente: FUENTE_C + " Huelgas ordinarias, sin el sector agrario. Peso de cada sector = tasa × peso en la afiliación, normalizado. Afiliación del Régimen General y Minería del Carbón por sector (banco de series del MITES)." };
+      // tres barras por periodo: empleo, huelguistas esperados con las tasas de 1986-1990, huelguistas reales
+      const SECS = [["servicios", "Servicios", C.rojo], ["industria", "Industria", C.negro], ["construccion", "Construcción", C.gris]];
+      const fila = (p, s) => SE.tasas.find(r => r.periodo === p && r.sector === s);
+      const r0 = Object.fromEntries(SECS.map(([s]) => [s, fila(perE[0], s).part_por_1000]));
+      const esperado = p => { const v = Object.fromEntries(SECS.map(([s]) => [s, fila(p, s).peso_afiliacion * r0[s]])); const t = Object.values(v).reduce((a, b) => a + b, 0);
+        return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, x / t * 100])); };
+      const sel = ["1986–1990", "1996–2000", "2006–2010", "2021–2025"];
+      const cats = [], vals = Object.fromEntries(SECS.map(([s]) => [s, []])), grupos = [], tipoDe = [];
+      sel.forEach((p, k) => {
+        if (k) { cats.push(" ".repeat(k)); SECS.forEach(([s]) => vals[s].push(null)); tipoDe.push(""); }
+        const i0 = cats.length;
+        const esp = esperado(p);
+        [["Empleo", s => fila(p, s).peso_afiliacion], ["Esperado", s => esp[s]], ["Real", s => fila(p, s).peso_huelguistas]].forEach(([nom, fn]) => {
+          cats.push(`${p}·${nom}`); tipoDe.push(nom); SECS.forEach(([s]) => vals[s].push(fn(s)));
+        });
+        grupos.push({ t: p, i0, i1: cats.length - 1 });
+      });
+      svg = G.barras(g, { categorias: cats, apiladas: true, max: 100, f: v => pct(v, 0), etiquetas: "todas", alto: 420, todasEtiquetas: true, grupos,
+        xEtiqueta: (c, banda) => !c.includes("·") ? "" : banda === undefined ? c.replace("·", " · ") : (banda < 40 ? { Empleo: "Emp.", Esperado: "Esp.", Real: "Real" }[c.split("·")[1]] : c.split("·")[1]),
+        series: SECS.map(([s, n, c]) => ({ nombre: n, valores: vals[s], color: c })),
+        notaTip: i => ({ Empleo: "<br><small>Reparto de los afiliados entre sectores</small>",
+          Esperado: "<br><small>Reparto de los huelguistas si cada sector mantuviera su tasa de huelga de 1986–1990</small>",
+          Real: "<br><small>Reparto real de los huelguistas</small>" })[tipoDe[i]] || "" });
+      const d1 = ult(SE.descomposicion), e1 = esperado("2021–2025");
+      return { svg, titulo: `Con las tasas de 1986–1990, el crecimiento del empleo habría llevado a los servicios al ${pct(e1.servicios, 0)} de los huelguistas; el resto hasta el ${pct(d1.real, 0)} lo deja la construcción, que casi no hace huelga`,
+        figs: [{ n: pct(fila("2021–2025", "servicios").peso_afiliacion, 0), t: "de los afiliados son de servicios en 2021–2025 (57 % en 1986–1990)" },
+               { n: pct(e1.servicios, 0), t: "de los huelguistas serían de servicios si solo hubiera cambiado el empleo" },
+               { n: pct(d1.real, 0), t: "son de servicios en realidad", c: C.rojo }],
+        leyenda: SECS.map(([, n, c]) => ({ nombre: n, color: c })),
+        fuente: FUENTE_C + " Huelgas ordinarias, sin el sector agrario. Empleo: afiliados del Régimen General y Minería del Carbón por sector (banco de series del MITES). «Esperado»: se aplica a cada sector su tasa de huelga de 1986–1990 (industria 237, construcción 240 y servicios 116 participaciones por 1.000 afiliados) sobre el empleo de cada periodo. Cada barra suma 100 %." };
     }
     if (st.vista === "sectores") {
       const capas = [["servicios", C.rojo], ["industria", C.negro], ["construccion", C.gris], ["agrario", C.grisc]];

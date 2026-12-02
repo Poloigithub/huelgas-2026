@@ -149,7 +149,7 @@ const G = (() => {
   // ---------- barras verticales (agrupadas o apiladas)
   // cfg: {categorias, series:[{nombre, valores, color}], apiladas, f, unidad, max, etiquetas:'total'|'todas'|false, hitos, alto, resaltar:[idx]}
   function barras(cont, cfg) {
-    const m = { t: 34, r: 16, b: 34, l: 56 };
+    const m = { t: 34, r: 16, b: cfg.grupos ? 54 : 34, l: 56 };
     const L = lienzo(cont, cfg.alto || 380, m);
     const g = el("g", { transform: `translate(${m.l},${m.t})` }, L.svg);
     const n = cfg.categorias.length, ns = cfg.series.length;
@@ -163,7 +163,7 @@ const G = (() => {
     const esMovil = L.w < 560;
     const salto = Math.ceil(n / (esMovil ? 6 : 16));
     cfg.categorias.forEach((c, i) => {
-      if (i % salto === 0 || (i === n - 1 && (n - 1) % salto >= salto / 2)) texto(g, banda * i + banda / 2, L.ih + 18, cfg.xEtiqueta ? cfg.xEtiqueta(c) : c, { "text-anchor": "middle" });
+      if (cfg.todasEtiquetas || i % salto === 0 || (i === n - 1 && (n - 1) % salto >= salto / 2)) texto(g, banda * i + banda / 2, L.ih + 18, cfg.xEtiqueta ? cfg.xEtiqueta(c, banda) : c, { "text-anchor": "middle", "font-size": banda < 40 ? 10 : null });
       let base = 0;
       cfg.series.forEach((s, k) => {
         const v = s.valores[i]; if (v == null) return;
@@ -176,13 +176,16 @@ const G = (() => {
           tipShow(`<b>${cfg.xEtiqueta ? cfg.xEtiqueta(c) : c}</b>${filas}${cfg.apiladas && ns > 1 ? filaTip("transparent", "Total", f(totales[i])) : ""}${cfg.notaTip ? cfg.notaTip(i) : ""}`, ev);
         });
         r.addEventListener("mouseleave", tipHide);
-        if (cfg.etiquetas === "todas" && hh > 14) texto(g, x0 + anchoB / 2, y0 + hh / 2 + 4, f(v), { "text-anchor": "middle", fill: "#fff", "font-size": 11 });
+        if (cfg.etiquetas === "todas" && hh > 14) texto(g, x0 + anchoB / 2, y0 + hh / 2 + 4, anchoB < 30 ? fmt(v) : f(v), { "text-anchor": "middle", fill: "#fff", "font-size": anchoB < 30 ? 10 : 11 });
         if (!cfg.apiladas && cfg.etiquetas === "total") texto(g, x0 + anchoB / 2, y0 - 4, f(v), { "text-anchor": "middle", "font-size": 11, fill: s.color === C.grisc ? C.tinta2 : s.color });
         base += v;
       });
       if (cfg.apiladas && cfg.etiquetas === "total" && !esMovil) texto(g, banda * i + banda / 2, y(totales[i]) - 5, f(totales[i]), { "text-anchor": "middle", "font-size": 10.5 });
     });
     el("line", { x1: 0, x2: L.iw, y1: L.ih, y2: L.ih, stroke: "#999" }, g);
+    // segunda fila de etiquetas: grupos de barras (p. ej., periodos)
+    (cfg.grupos || []).forEach(gr => texto(g, banda * (gr.i0 + gr.i1 + 1) / 2, L.ih + 40, gr.t,
+      { "text-anchor": "middle", "font-size": esMovil ? 11 : 13, "font-weight": 700, fill: C.negro }));
     let ultimoX = -1e9, nivel = 0;
     (cfg.hitos || []).forEach(h => {
       const i = cfg.categorias.findIndex(c => +c >= Math.floor(h.x)); if (i < 0) return;

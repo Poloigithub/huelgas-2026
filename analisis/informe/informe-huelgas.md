@@ -513,6 +513,18 @@ La serie larga confirma el cambio de fondo: la industria reunía el 52 % de los 
 
 El paso de la huelga a los servicios puede deberse a dos cosas: a que hay muchos más trabajadores en los servicios (efecto empleo) o a que los trabajadores de los servicios hacen más huelga que antes en comparación con los de la industria (cambio de sujeto). Para separarlas se divide a los huelguistas de cada sector entre sus afiliados a la Seguridad Social.
 
+![Con las tasas de 1986–1990, el crecimiento del empleo habría llevado a los servicios al 67 % de los huelguistas; el resto hasta el 75 % lo deja la construcción, que casi no hace huelga](graficos/g41_sector_empleo_barras.png)
+
+*Fuente: MITES, Estadística de Huelgas y Cierres Patronales (conflictos desarrollados). Huelgas ordinarias, sin el sector agrario. Empleo: afiliados del Régimen General y Minería del Carbón por sector (banco de series del MITES). Barra central: se aplica a cada sector su tasa de huelga de 1986–1990 (industria 237, construcción 240 y servicios 116 participaciones por 1.000 afiliados) sobre el empleo de cada periodo.* *Lectura: en 2021–2025 la industria tiene entre los huelguistas el peso que le corresponde por su empleo (24 % real, 23 % esperado); la construcción, el 1 % en vez del 10 %.*
+
+**Cómo se lee y cómo se calcula.** Cada periodo tiene tres barras que suman 100 %. *Empleo* es cómo se reparten los afiliados entre los tres sectores. *Esperado* es cómo se repartirían los huelguistas si cada sector siguiera haciendo la huelga de 1986–1990. *Real* es cómo se reparten de verdad. Si «Esperado» se parece a «Real», el cambio lo explica el empleo; lo que los separa es lo que ha cambiado quién hace huelga. Un ejemplo con números redondos:
+
+- **Tasas de 1986–1990** (participaciones en huelga por cada 1.000 afiliados): industria 237, construcción 240, servicios 116.
+- **Empleo de 1986–1990**: de cada 1.000 afiliados, 328 son de la industria, 107 de la construcción y 566 de los servicios. Harían 78 + 26 + 66 participaciones: los servicios son el 39 % de los huelguistas.
+- **Empleo de 2021–2025, con las mismas tasas**: 135, 61 y 804 afiliados; harían 32 + 15 + 93 participaciones: los servicios serían el 67 % (barra «Esperado»). En realidad son el 75 % (barra «Real»).
+
+El gráfico siguiente muestra lo mismo con las tasas de cada sector y la evolución de los tres repartos en todos los periodos.
+
 ![El paso a los servicios se debe sobre todo al empleo: con las tasas de 1986–1990, el cambio de empleo los habría llevado al 67 % de los huelguistas (75 % real)](graficos/g40_sector_tasas_descomposicion.png)
 
 *Fuente: MITES, Estadística de Huelgas y Cierres Patronales (conflictos desarrollados). Participantes en huelgas ordinarias (banco de series CNAE-93 hasta 1999; monografías 2000–2025) por cada 1.000 afiliados del Régimen General y Minería del Carbón del sector (banco de series de afiliación: AFI-2 por rama CNAE-93 hasta 2008, serie por sector CNAE-2009 desde 2009). Sin el sector agrario.* *«Solo cambia el empleo»: tasas de 1986–1990 y pesos reales en la afiliación. «Solo cambian las tasas»: pesos de 1986–1990 y tasas reales. Los funcionarios de Clases Pasivas no están en la afiliación, lo que sobrestima algo la tasa de los servicios, sobre todo antes de 2011.*
