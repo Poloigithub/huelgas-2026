@@ -1,0 +1,275 @@
+[
+ {
+  "id": "g01_jornadas_1982_2026",
+  "png": "graficos/g01_jornadas_1982_2026.png",
+  "titular": "Los grandes picos los marcan las huelgas generales; desde 2005 ningún año llega a 1,6 millones de jornadas",
+  "fuente": "Fuente: MITES, banco de series (1982–1999) y monografías anuales (2000–2025); mensual de agosto de 2026 (provisional). Conflictos desarrollados. Hitos: fecha de la norma en el BOE (BOE-A-1994-11610, BOE-A-2002-10097, BOE-A-2010-14301, BOE-A-2012-2076, BOE-A-2020-3692, BOE-A-2021-21788); se marcan como referencia temporal, no como causa.",
+  "nota": "Las huelgas generales solo se separan desde 1986. Hasta 1985 todo figura como ordinario."
+ },
+ {
+  "id": "g02_huelgas_1982_2026",
+  "png": "graficos/g02_huelgas_1982_2026.png",
+  "titular": "Se convocan menos huelgas: más de 1.000 al año hasta 1993 y entre 490 y 900 desde 2014",
+  "fuente": "Fuente: MITES, banco de series (1982–1999) y monografías anuales (2000–2025); mensual de agosto de 2026. Conflictos desarrollados. Hitos: fecha de la norma en el BOE (BOE-A-1994-11610, BOE-A-2002-10097, BOE-A-2010-14301, BOE-A-2012-2076, BOE-A-2020-3692, BOE-A-2021-21788); se marcan como referencia temporal, no como causa.",
+  "nota": ""
+ },
+ {
+  "id": "g03_ss_participantes_2012_2026",
+  "png": "graficos/g03_ss_participantes_2012_2026.png",
+  "titular": "En diez meses, las huelgas ordinarias de 2026 ya suman 520.707 participantes, el máximo desde 2012",
+  "fuente": "Fuente: MITES, Estadística de Huelgas y Cierres Patronales (afiliados a la Seguridad Social en huelga). 2026: enero–octubre, provisional.",
+  "nota": "Los participantes se cuentan una vez por huelga: una persona que para en dos huelgas cuenta dos veces."
+ },
+ {
+  "id": "g04_ss_jornadas_ordinarias_2012_2026",
+  "png": "graficos/g04_ss_jornadas_ordinarias_2012_2026.png",
+  "titular": "Entre enero y octubre, 2026 ya supera en un 81 % las jornadas de huelga ordinaria de 2012, el anterior máximo",
+  "fuente": "Fuente: MITES, Estadística de Huelgas y Cierres Patronales (afiliados a la Seguridad Social en huelga). Solo huelgas ordinarias. 2026: enero–octubre, provisional. Hitos: fecha de la norma en el BOE (BOE-A-1994-11610, BOE-A-2002-10097, BOE-A-2010-14301, BOE-A-2012-2076, BOE-A-2020-3692, BOE-A-2021-21788); se marcan como referencia temporal, no como causa.",
+  "nota": ""
+ },
+ {
+  "id": "g05_dos_fuentes_2012_2025",
+  "png": "graficos/g05_dos_fuentes_2012_2025.png",
+  "titular": "Las dos estadísticas no coinciden ni en nivel ni en tendencia: hay que leer cada una por separado",
+  "fuente": "Fuente: MITES. Conflictos desarrollados (sin huelgas generales) y afiliados a la Seguridad Social (huelgas ordinarias).",
+  "nota": "Conflictos cuenta lo que comunican las autoridades laborales; la Seguridad Social, a quien cotiza como huelguista. Desde 2017 Conflictos no recoge las huelgas de sector de ámbito estatal."
+ },
+ {
+  "id": "g06_mujeres_2019_2026",
+  "png": "graficos/g06_mujeres_2019_2026.png",
+  "titular": "Las mujeres son mayoría en la huelga y están por encima de su peso entre las personas afiliadas",
+  "fuente": "Fuente: MITES, Estadística de Huelgas y Cierres Patronales (afiliados a la Seguridad Social en huelga). Incluye huelgas generales. 2026: enero–octubre.",
+  "nota": "Peso entre afiliados deducido como jornadas / (jornadas por 1.000 afiliados) × 1.000 (hoja HUE-SS-5). Solo existe para 2026."
+ },
+ {
+  "id": "g07_edad_2019_2026",
+  "png": "graficos/g07_edad_2019_2026.png",
+  "titular": "La huelga se concentra entre los 30 y los 49 años; los menores de 30 están infrarrepresentados",
+  "fuente": "Fuente: MITES, Estadística de Huelgas y Cierres Patronales (afiliados a la Seguridad Social en huelga). Incluye huelgas generales. 2026: enero–octubre.",
+  "nota": ""
+ },
+ {
+  "id": "g08_extranjeros_2019_2026",
+  "png": "graficos/g08_extranjeros_2019_2026.png",
+  "titular": "Uno de cada ocho huelguistas es extranjero, cifra estable y algo por debajo de su peso en la afiliación",
+  "fuente": "Fuente: MITES, Estadística de Huelgas y Cierres Patronales (afiliados a la Seguridad Social en huelga). Incluye huelgas generales. 2026: enero–octubre.",
+  "nota": ""
+ },
+ {
+  "id": "g09_contrato_2026",
+  "png": "graficos/g09_contrato_2026.png",
+  "titular": "Hacen huelga sobre todo los contratos a jornada completa; el temporal a jornada completa casi dobla su peso",
+  "fuente": "Fuente: MITES, Estadística de Huelgas y Cierres Patronales (afiliados a la Seguridad Social en huelga). Enero–octubre de 2026, incluye huelgas generales. Peso entre afiliados deducido de la tasa por 1.000 afiliados (HUE-SS-5).",
+  "nota": ""
+ },
+ {
+  "id": "g10_temporales_2012_2026",
+  "png": "graficos/g10_temporales_2012_2026.png",
+  "titular": "El peso de los temporales en la huelga oscila entre el 8 % y el 29 % según qué sectores paren cada año",
+  "fuente": "Fuente: MITES, Estadística de Huelgas y Cierres Patronales (afiliados a la Seguridad Social en huelga). Huelgas ordinarias (HUE-SS-E1). Temporal = contratos temporales a jornada completa o parcial. Hitos: fecha de la norma en el BOE (BOE-A-1994-11610, BOE-A-2002-10097, BOE-A-2010-14301, BOE-A-2012-2076, BOE-A-2020-3692, BOE-A-2021-21788); se marcan como referencia temporal, no como causa.",
+  "nota": ""
+ },
+ {
+  "id": "g12_educacion_sanidad_ss_2019_2026",
+  "png": "graficos/g12_educacion_sanidad_ss_2019_2026.png",
+  "titular": "Casi la mitad de quienes hicieron huelga en 2026 trabaja en la educación; con la sanidad suman el 64 %",
+  "fuente": "Fuente: MITES, Estadística de Huelgas y Cierres Patronales (afiliados a la Seguridad Social en huelga). Incluye huelgas generales. Educación = división 85; sanidad y servicios sociales = divisiones 86 a 88. 2026: enero–octubre.",
+  "nota": ""
+ },
+ {
+  "id": "g14_convocantes_2000_2025",
+  "png": "graficos/g14_convocantes_2000_2025.png",
+  "titular": "CCOO y UGT convocan pocas huelgas pero están en las más numerosas; con los comités pasa lo contrario",
+  "fuente": "Fuente: MITES, Estadística de Huelgas y Cierres Patronales (conflictos desarrollados). Una huelga puede tener hasta cuatro convocantes: los porcentajes no suman 100.",
+  "nota": "CGT y CIG no se publican por separado hasta 2014. No hay datos de convocantes en los mensuales de 2026."
+ },
+ {
+  "id": "g15_comites_2000_2025",
+  "png": "graficos/g15_comites_2000_2025.png",
+  "titular": "Los comités convocan cada vez menos huelgas: del 53 % en 2000–2009 al 40 % en 2016–2025",
+  "fuente": "Fuente: MITES, Estadística de Huelgas y Cierres Patronales (conflictos desarrollados). Delegados o comités de empresa como convocantes.",
+  "nota": ""
+ },
+ {
+  "id": "g16_motivos_2000_2026",
+  "png": "graficos/g16_motivos_2000_2026.png",
+  "titular": "La negociación colectiva motiva entre el 43 % y el 54 % de las huelgas desde 2022, frente a un tercio en la década de 2000",
+  "fuente": "Fuente: MITES, Estadística de Huelgas y Cierres Patronales (conflictos desarrollados). 2026: enero–agosto.",
+  "nota": "Motivos no estrictamente laborales: causa sindical, solidaridad, política económica y social y otras."
+ },
+ {
+  "id": "g19_duracion_2000_2025",
+  "png": "graficos/g19_duracion_2000_2025.png",
+  "titular": "Crecen las huelgas que siguen abiertas al acabar el año: del 3 % en 2000–2005 al 17 % en 2024–2025",
+  "fuente": "Fuente: MITES, Estadística de Huelgas y Cierres Patronales (conflictos desarrollados). Días laborables de duración. No hay datos de duración en los mensuales de 2026.",
+  "nota": ""
+ },
+ {
+  "id": "g20_acuerdo_2000_2025",
+  "png": "graficos/g20_acuerdo_2000_2025.png",
+  "titular": "Cada vez menos huelgas terminan con acuerdo: del 40 % en la década de 2000 al 21 % en 2019–2025",
+  "fuente": "Fuente: MITES, Estadística de Huelgas y Cierres Patronales (conflictos desarrollados). % sobre huelgas terminadas en el año.",
+  "nota": "Hasta 2013 «con acuerdo» incluye «sin predominio de ninguna de las partes»; la serie tiene un salto en 2014."
+ },
+ {
+  "id": "g21_ccaa_tasa_2026",
+  "png": "graficos/g21_ccaa_tasa_2026.png",
+  "titular": "En 2026 el País Vasco casi triplica la intensidad huelguística media; Galicia y la Comunitat Valenciana le siguen",
+  "fuente": "Fuente: MITES, Estadística de Huelgas y Cierres Patronales (afiliados a la Seguridad Social en huelga). HUE-SS-5, acumulado enero–octubre de 2026, incluye huelgas generales (17-M en País Vasco y Navarra).",
+  "nota": ""
+ },
+ {
+  "id": "g22_ccaa_peso_huelgas",
+  "png": "graficos/g22_ccaa_peso_huelgas.png",
+  "titular": "El País Vasco concentra más de una de cada cuatro huelgas; Cataluña y Madrid le siguen a distancia",
+  "fuente": "Fuente: MITES, Estadística de Huelgas y Cierres Patronales (conflictos desarrollados). Reparto por repercusión territorial: una huelga que afecta a varias comunidades cuenta en cada una.",
+  "nota": ""
+ },
+ {
+  "id": "g23_castellon_huelgas_2000_2026",
+  "png": "graficos/g23_castellon_huelgas_2000_2026.png",
+  "titular": "Castellón pasa de 18 huelgas al año de media en 2000–2009 a 9 en 2014–2025",
+  "fuente": "Fuente: MITES, Estadística de Huelgas y Cierres Patronales (conflictos desarrollados). Repercusión territorial en la provincia. 2026: enero–agosto, provisional.",
+  "nota": ""
+ },
+ {
+  "id": "g24_castellon_jornadas_2000_2026",
+  "png": "graficos/g24_castellon_jornadas_2000_2026.png",
+  "titular": "Castellón perdía más de 9.000 jornadas al año en 2000–2002; desde 2014 se mueve entre 85 y 3.551",
+  "fuente": "Fuente: MITES, Estadística de Huelgas y Cierres Patronales (conflictos desarrollados). 2002 incluye la huelga general del 20-J. 2026: enero–agosto, provisional.",
+  "nota": "Escala logarítmica: cada línea multiplica por diez."
+ },
+ {
+  "id": "g25_castellon_ss_2022_2026",
+  "png": "graficos/g25_castellon_ss_2022_2026.png",
+  "titular": "En 2026 Castellón multiplica por seis las jornadas de huelga de 2024, su anterior máximo desde 2022",
+  "fuente": "Fuente: MITES, Estadística de Huelgas y Cierres Patronales (afiliados a la Seguridad Social en huelga). Provincia de cotización, incluye huelgas generales. 2026: enero–octubre, provisional.",
+  "nota": ""
+ },
+ {
+  "id": "g26_provincias_tasa_2026",
+  "png": "graficos/g26_provincias_tasa_2026.png",
+  "titular": "Castellón es la tercera provincia con más intensidad huelguística en 2026, tras Álava y Gipuzkoa",
+  "fuente": "Fuente: MITES, Estadística de Huelgas y Cierres Patronales (afiliados a la Seguridad Social en huelga). HUE-SS-5, provincia de cotización, acumulado enero–octubre de 2026, incluye huelgas generales.",
+  "nota": ""
+ },
+ {
+  "id": "g27_edad_estructura_2018_2026",
+  "png": "graficos/g27_edad_estructura_2018_2026.png",
+  "titular": "Cada año, entre el 56 % y el 64 % de los huelguistas tiene de 30 a 49 años; los menores de 30 nunca pasan del 13 %",
+  "fuente": "Fuente: MITES, Estadística de Huelgas y Cierres Patronales (afiliados a la Seguridad Social en huelga). Incluye huelgas generales. *2018 deducido de las variaciones interanuales publicadas en diciembre de 2019.",
+  "nota": "Afiliados 2026: reparto deducido de la tasa por 1.000 afiliados (HUE-SS-5)."
+ },
+ {
+  "id": "g28_edad_media_2018_2026",
+  "png": "graficos/g28_edad_media_2018_2026.png",
+  "titular": "La edad media de quien hace huelga oscila entre 42,6 y 45,1 años, muy cerca de la de las personas afiliadas (43,0)",
+  "fuente": "Fuente: MITES, Estadística de Huelgas y Cierres Patronales (afiliados a la Seguridad Social en huelga). Edad media estimada con el punto medio de cada tramo de cinco años (65 y más = 67). 2018 deducido.",
+  "nota": ""
+ },
+ {
+  "id": "g29_perfil_evolucion_2018_2026",
+  "png": "graficos/g29_perfil_evolucion_2018_2026.png",
+  "titular": "El retrato de quien hace huelga apenas cambia en edad y contrato; lo que cambia es dónde trabaja",
+  "fuente": "Fuente: MITES, Estadística de Huelgas y Cierres Patronales (afiliados a la Seguridad Social en huelga). Incluye huelgas generales. 2018 deducido de las variaciones publicadas en diciembre de 2019 (sin datos de actividad). 2026: enero–octubre.",
+  "nota": ""
+ },
+ {
+  "id": "g30_actividad_ss_2019_2026",
+  "png": "graficos/g30_actividad_ss_2019_2026.png",
+  "titular": "Educación y sanidad desplazan al metal, la Administración y el transporte: pasan del 26 % de los huelguistas en 2019 al 64 % en 2026",
+  "fuente": "Fuente: MITES, Estadística de Huelgas y Cierres Patronales (afiliados a la Seguridad Social en huelga). % de participantes (con huelgas generales) por grupo de divisiones de actividad. 2026: enero–octubre, CNAE 2025.",
+  "nota": "La estadística no recoge la ocupación: la actividad de la empresa es la mejor aproximación a la profesión. No incluye funcionarios de Clases Pasivas (ingresados antes de 2011 en la AGE, Justicia, etc.)."
+ },
+ {
+  "id": "g31_actividad_conflictos_2009_2026",
+  "png": "graficos/g31_actividad_conflictos_2009_2026.png",
+  "titular": "En la estadística de conflictos el metal y el transporte pierden peso y la educación, la sanidad y la Administración lo ganan",
+  "fuente": "Fuente: MITES, Estadística de Huelgas y Cierres Patronales (conflictos desarrollados). % de participantes en huelgas ordinarias por grupo de divisiones (CNAE-2009; CNAE 2025 en 2026). *2026: enero–agosto.",
+  "nota": "Suma de participantes de cada periodo sobre el total del periodo. Desde 2017 no se recogen las huelgas de sector estatales."
+ },
+ {
+  "id": "g32_perfil_tipo_2026",
+  "png": "graficos/g32_perfil_tipo_2026.png",
+  "titular": "Perfil tipo en 2026: mujer, de 30 a 49 años, española, indefinida a jornada completa y de la educación o la sanidad",
+  "fuente": "Fuente: MITES, Estadística de Huelgas y Cierres Patronales (afiliados a la Seguridad Social en huelga). Enero–octubre de 2026, con huelgas generales (HUE-SS-R1, R2 y SS-6). Afiliados: deducido de las tasas por 1.000 afiliados (HUE-SS-5 y SS-6).",
+  "nota": "Cada barra es un rasgo por separado. La estadística no publica el cruce de todos a la vez; el único cruce disponible es por sexo."
+ },
+ {
+  "id": "g33_propension_2026",
+  "png": "graficos/g33_propension_2026.png",
+  "titular": "La probabilidad de hacer huelga la marca sobre todo el sector: en educación es cinco veces la media",
+  "fuente": "Fuente: MITES, Estadística de Huelgas y Cierres Patronales (afiliados a la Seguridad Social en huelga). HUE-SS-5 (personas) y HUE-SS-6 (secciones CNAE 2025). Acumulado enero–octubre de 2026, con huelgas generales.",
+  "nota": "En bermellón, los grupos por encima de la media."
+ },
+ {
+  "id": "g34_jovenes_por_sexo_2018_2026",
+  "png": "graficos/g34_jovenes_por_sexo_2018_2026.png",
+  "titular": "Entre los huelguistas jóvenes hay aún más mujeres que entre los mayores, pero los hombres jóvenes paran más días",
+  "fuente": "Fuente: MITES, Estadística de Huelgas y Cierres Patronales (afiliados a la Seguridad Social en huelga). HUE-SS-R1 de diciembre (2019–2025) y octubre de 2026; 2018 deducido. Con huelgas generales.",
+  "nota": "Jornadas por participante: jornadas no trabajadas ÷ participantes. No se publican afiliados por sexo y edad a la vez, así que no se puede calcular la tasa de huelga de cada grupo."
+ },
+ {
+  "id": "g11_industria_servicios_2000_2026",
+  "png": "graficos/g11_industria_servicios_2000_2026.png",
+  "titular": "La industria pasa de reunir la mitad de los huelguistas en 1991–1995 (52 %) a una cuarta parte en 2021–2026 (24 %)",
+  "fuente": "Fuente: MITES, Estadística de Huelgas y Cierres Patronales (conflictos desarrollados). Banco de series, fichero CNAE-93 (1986–1999); monografías (2000–2025); mensual de agosto de 2026. *2026: enero–agosto.",
+  "nota": "Cada barra suma los participantes de todo el periodo, para que una sola huelga grande no distorsione la tendencia. CNAE-93 hasta 2008, CNAE-2009 de 2009 a 2025 y CNAE 2025 en 2026; los grandes sectores son comparables."
+ },
+ {
+  "id": "g13_educacion_sanidad_conflictos_2000_2026",
+  "png": "graficos/g13_educacion_sanidad_conflictos_2000_2026.png",
+  "titular": "La educación pasa del 8 % de los huelguistas a finales de los ochenta al 29 % en 2021–2026; el metal y la construcción pierden peso",
+  "fuente": "Fuente: MITES, Estadística de Huelgas y Cierres Patronales (conflictos desarrollados). % de participantes en huelgas ordinarias de cada periodo. CNAE-93 (1986–2008): ramas de educación; sanitarias, veterinarias y servicios sociales; Administración pública; metalurgia a material de transporte; transporte y anexas. CNAE-2009/2025 (desde 2009): divisiones 85; 86–88; 84; 24–30 y 33; 49–53. *2026: enero–agosto.",
+  "nota": "La equivalencia entre clasificaciones es aproximada en metal y transporte. Desde 2017 no se recogen las huelgas de sector estatales."
+ },
+ {
+  "id": "g17_publico_2000_2026",
+  "png": "graficos/g17_publico_2000_2026.png",
+  "titular": "El sector público pasa del 15 % de los huelguistas en 2000–2004 al 61 % en 2023–2026, aunque solo convoca una de cada seis huelgas",
+  "fuente": "Fuente: MITES, Estadística de Huelgas y Cierres Patronales (conflictos desarrollados). Sector público: Administraciones y empresas públicas. Denominador: privado + público + mixto. *2026: enero–agosto.",
+  "nota": "Suma de cada periodo, para que una sola huelga grande no distorsione la tendencia."
+ },
+ {
+  "id": "g18_empresa_sector_2000_2026",
+  "png": "graficos/g18_empresa_sector_2000_2026.png",
+  "titular": "Más de nueve de cada diez huelgas son de empresa en todos los periodos; las de sector reúnen entre el 37 % y el 80 % de los participantes",
+  "fuente": "Fuente: MITES, Estadística de Huelgas y Cierres Patronales (conflictos desarrollados). Huelgas ordinarias (sin generales). *2026: enero–agosto.",
+  "nota": "Suma de cada periodo."
+ },
+ {
+  "id": "g35_tasa_total_2012_2026",
+  "png": "graficos/g35_tasa_total_2012_2026.png",
+  "titular": "Sin contar las huelgas generales, la intensidad huelguística de 2026 (73,8 jornadas por 1.000 afiliados) ya supera la de 2012 (55,6)",
+  "fuente": "Fuente: MITES, Estadística de Huelgas y Cierres Patronales (afiliados a la Seguridad Social en huelga). Jornadas de huelgas ordinarias (HUE-SS-E1) y generales (HUE-SS-E3). Denominador: afiliados por cuenta ajena (Régimen General y Minería del Carbón, sistemas especiales Agrario y de Empleados del Hogar y Mar por cuenta ajena), media de los datos a último día de cada mes (banco de series del MITES, Afiliación de trabajadores al Sistema de la Seguridad Social). 2026: enero–octubre. Hitos: fecha de la norma en el BOE (BOE-A-1994-11610, BOE-A-2002-10097, BOE-A-2010-14301, BOE-A-2012-2076, BOE-A-2020-3692, BOE-A-2021-21788); se marcan como referencia temporal, no como causa.",
+  "nota": "Calibración: con este denominador, la tasa de 2026 coincide con la oficial de HUE-SS-5 (77,53)."
+ },
+ {
+  "id": "g36_jovenes_tasas_por_sexo_2018_2026",
+  "png": "graficos/g36_jovenes_tasas_por_sexo_2018_2026.png",
+  "titular": "Los menores de 25 hacen entre 2 y 7 veces menos huelga que los de 25 a 54; entre ellos, las chicas paran más a menudo que los chicos casi todos los años",
+  "fuente": "Fuente: MITES, Estadística de Huelgas y Cierres Patronales (afiliados a la Seguridad Social en huelga). Participantes y jornadas por sexo y edad: HUE-SS-R1 (diciembre de 2019–2025, octubre de 2026; 2018 deducido), con huelgas generales. Denominador: afiliados por cuenta ajena (Régimen General y Minería del Carbón, sistemas especiales Agrario y de Empleados del Hogar y Mar por cuenta ajena), media de los datos a último día de cada mes (banco de series del MITES, Afiliación de trabajadores al Sistema de la Seguridad Social). La afiliación por edad solo se publica en tramos de 16–19, 20–24, 25–54 y 55 y más.",
+  "nota": "Participaciones: una persona que para en dos huelgas cuenta dos veces. Línea continua: 16–24 años; discontinua: 25–54."
+ },
+ {
+  "id": "g37_tasa_actividad_2019_2026",
+  "png": "graficos/g37_tasa_actividad_2019_2026.png",
+  "titular": "En proporción a su plantilla, el metal es el sector más huelguístico en 4 de los 8 años; la educación encabeza 2025 y 2026",
+  "fuente": "Fuente: MITES, Estadística de Huelgas y Cierres Patronales (afiliados a la Seguridad Social en huelga). Jornadas no trabajadas por cada 1.000 afiliados de cada grupo de divisiones, con huelgas generales. 2019–2025: jornadas por división (HUE-SS-3-II y HUE-SS-II) y afiliación por división (Régimen General y Minería del Carbón y Mar; sin sistemas especiales). 2026: jornadas y tasas oficiales por división (HUE-SS-6, CNAE 2025, enero–octubre).",
+  "nota": "El color satura en 200. El grupo agrario no se calcula porque la afiliación por división no incluye el Sistema Especial Agrario."
+ },
+ {
+  "id": "g38_castellon_tasa_2019_2026",
+  "png": "graficos/g38_castellon_tasa_2019_2026.png",
+  "titular": "Castellón estuvo por debajo de la media española en 2022, 2023 y 2025; en 2026 se dispara a 188,9 jornadas por 1.000 afiliados, más del doble de la media",
+  "fuente": "Fuente: MITES, Estadística de Huelgas y Cierres Patronales (afiliados a la Seguridad Social en huelga). Provincias desde 2022 (primer año con datos provinciales); comunidad y España desde 2019. Con huelgas generales. Denominador: afiliados por cuenta ajena (Régimen General y Minería del Carbón, sistemas especiales Agrario y de Empleados del Hogar y Mar por cuenta ajena), media de los datos a último día de cada mes (banco de series del MITES, Afiliación de trabajadores al Sistema de la Seguridad Social). 2026: enero–octubre.",
+  "nota": ""
+ },
+ {
+  "id": "g39_tasa_ccaa_2019_2026",
+  "png": "graficos/g39_tasa_ccaa_2019_2026.png",
+  "titular": "El País Vasco encabeza la intensidad huelguística en 6 de los 8 años; de media le siguen Cantabria, Navarra y Galicia",
+  "fuente": "Fuente: MITES, Estadística de Huelgas y Cierres Patronales (afiliados a la Seguridad Social en huelga). Jornadas no trabajadas por cada 1.000 afiliados, con huelgas generales (HUE-SS-R3 de diciembre de 2019–2021, HUE-SS-III de 2022–2025 y HUE-SS-4 de 2026). Denominador: afiliados por cuenta ajena (Régimen General y Minería del Carbón, sistemas especiales Agrario y de Empleados del Hogar y Mar por cuenta ajena), media de los datos a último día de cada mes (banco de series del MITES, Afiliación de trabajadores al Sistema de la Seguridad Social). 2026: enero–octubre.",
+  "nota": "Ordenadas por la media de 2019–2026. El color satura en 200."
+ }
+]

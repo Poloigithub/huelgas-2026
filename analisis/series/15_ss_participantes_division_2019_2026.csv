@@ -1,0 +1,704 @@
+anio,division,etiqueta,participantes,grupo
+2019,1,"01 Agricultura, ganadería, caza y servicios relacionados con las mismas",573.0,Agrario
+2019,2,02 Silvicultura y explotación forestal,1184.0,Agrario
+2019,3,03 Pesca y acuicultura,220.0,Agrario
+2019,5,"05 Extracción de antracita, hulla y lignito",85.0,Otra industria y energía
+2019,6,06 Extracción de crudo de petróleo y gas natural,0.0,Otra industria y energía
+2019,7,07 Extracción de minerales metálicos,17.0,Otra industria y energía
+2019,8,08 Otras industrias extractivas,464.0,Otra industria y energía
+2019,9,09 Actividades de apoyo a las industrias extractivas,13.0,Otra industria y energía
+2019,10,10 Industria de la alimentación,14723.0,Otra industria y energía
+2019,11,11 Fabricación de bebidas,2552.0,Otra industria y energía
+2019,12,12 Industria del tabaco,107.0,Otra industria y energía
+2019,13,13 Industria textil,1729.0,Otra industria y energía
+2019,14,14 Confección de prendas de vestir,1087.0,Otra industria y energía
+2019,15,15 Industria del cuero y del calzado,968.0,Otra industria y energía
+2019,16,"16 Industria de la madera y del corcho, excepto muebles; cestería y espartería",877.0,Otra industria y energía
+2019,17,17 Industria del papel,3106.0,Otra industria y energía
+2019,18,"18 Artes gráficas y reproducción de soportes grabados: impresión, encuadernación",3002.0,Otra industria y energía
+2019,19,19 Coquerías y refino de petróleo,204.0,Otra industria y energía
+2019,20,20 Industria química,4127.0,Otra industria y energía
+2019,21,21 Fabricación de productos farmacéuticos,5176.0,Otra industria y energía
+2019,22,22 Fabricación de productos de caucho y plásticos,3462.0,Otra industria y energía
+2019,23,23 Fabricación de otros productos minerales no metálicos,3027.0,Otra industria y energía
+2019,24,"24 Metalurgia; fabricación de productos de hierro, acero y ferroaleaciones",12177.0,Metal y vehículos
+2019,25,"25 Fabricación de productos metálicos, excepto maquinaria y equipo",10293.0,Metal y vehículos
+2019,26,"26 Fabricación de productos informáticos, electrónicos y ópticos",2998.0,Metal y vehículos
+2019,27,27 Fabricación de material y equipo eléctrico,6202.0,Metal y vehículos
+2019,28,28 Fabricación de maquinaria y equipo n.c.o.p.,6967.0,Metal y vehículos
+2019,29,"29 Fabricación de vehículos de motor, remolques y semirremolques",16873.0,Metal y vehículos
+2019,30,30 Fabricación de otro material de transporte,5801.0,Metal y vehículos
+2019,31,31 Fabricación de muebles,835.0,Otra industria y energía
+2019,32,32 Otras industrias manufactureras,1266.0,Otra industria y energía
+2019,33,33 Reparación e instalación de maquinaria y equipo,2695.0,Metal y vehículos
+2019,35,"35 Suministro de energía eléctrica, gas, vapor y aire acondicionado",3273.0,Otra industria y energía
+2019,36,"36 Captación, depuración y distribución de agua",1671.0,Otra industria y energía
+2019,37,37 Recogida y tratamiento de aguas residuales,120.0,Otra industria y energía
+2019,38,"38 Recogida, tratamiento y eliminación de residuos; valorización",3123.0,Otra industria y energía
+2019,39,39 Actividades de descontaminación y otros servicios de gestión de residuos,36.0,Otra industria y energía
+2019,41,41 Construcción de edificios,2304.0,Construcción
+2019,42,42 Ingeniería civil,264.0,Construcción
+2019,43,43 Actividades de construcción especializada,5520.0,Construcción
+2019,45,45 Venta y reparación de vehículos de motor y motocicletas,2404.0,Comercio
+2019,46,"46 Comercio al por mayor e intermediarios del comercio, excepto de vehículos de motor y motocicletas",11658.0,Comercio
+2019,47,"47 Comercio al por menor, excepto de vehículos de motor y motocicletas",23597.0,Comercio
+2019,49,49 Transporte terrestre y por tubería,30399.0,"Transporte, logística y correos"
+2019,50,50 Transporte marítimo y por vías  navegables interiores,40.0,"Transporte, logística y correos"
+2019,51,51 Transporte aéreo,922.0,"Transporte, logística y correos"
+2019,52,52 Almacenamiento y actividades anexas al transporte,9458.0,"Transporte, logística y correos"
+2019,53,53 Actividades postales y de correos,10851.0,"Transporte, logística y correos"
+2019,55,55 Servicios de alojamiento,1318.0,Hostelería
+2019,56,56 Servicios de comidas y bebidas,11313.0,Hostelería
+2019,58,58 Edición,3276.0,"Información, telecom. y medios"
+2019,59,"59 Actividades cinematográficas, de vídeo y de programas de televisión, grabación de sonido y edición musical",2752.0,"Información, telecom. y medios"
+2019,60,60 Actividades de programación y emisión  de radio y televisión,6079.0,"Información, telecom. y medios"
+2019,61,61 Telecomunicaciones,6307.0,"Información, telecom. y medios"
+2019,62,"62 Programación, consultoría y otras actividades relacionadas con la informática",12102.0,"Información, telecom. y medios"
+2019,63,63 Servicios de información,1348.0,"Información, telecom. y medios"
+2019,64,"64 Servicios financieros, excepto seguros y fondos de pensiones",7146.0,Finanzas y seguros
+2019,65,"65 Seguros, reaseguros y fondos de pensiones, excepto Seguridad Social obligatoria",1751.0,Finanzas y seguros
+2019,66,66 Actividades auxiliares a los servicios financieros y a los seguros,1549.0,Finanzas y seguros
+2019,68,68 Actividades inmobiliarias,1084.0,Actividades profesionales e inmobiliarias
+2019,69,69 Actividades jurídicas y de contabilidad,3158.0,Actividades profesionales e inmobiliarias
+2019,70,70 Actividades de las sedes centrales; actividades de consultoría de gestión empresarial,2927.0,Actividades profesionales e inmobiliarias
+2019,71,71 Servicios técnicos de arquitectura e ingeniería; ensayos y análisis técnicos,7101.0,Actividades profesionales e inmobiliarias
+2019,72,72 Investigación y desarrollo,8276.0,Actividades profesionales e inmobiliarias
+2019,73,73 Publicidad y estudios de mercado,3675.0,Actividades profesionales e inmobiliarias
+2019,74,"74 Otras actividades profesionales, científicas y técnicas",3121.0,Actividades profesionales e inmobiliarias
+2019,75,75 Actividades veterinarias,358.0,Actividades profesionales e inmobiliarias
+2019,77,77 Actividades de alquiler,1287.0,"Limpieza, seguridad y serv. a empresas"
+2019,78,78 Actividades relacionadas con el empleo,4214.0,"Limpieza, seguridad y serv. a empresas"
+2019,79,"79 Actividades de agencias de viajes, operadores turísticos, servicios de reservas y actividades relacionadas con los mismos",1651.0,"Limpieza, seguridad y serv. a empresas"
+2019,80,80 Actividades de seguridad e investigación,529.0,"Limpieza, seguridad y serv. a empresas"
+2019,81,81 Servicios a edificios y actividades de jardinería,9266.0,"Limpieza, seguridad y serv. a empresas"
+2019,82,82 Actividades administrativas de oficina y otras actividades auxiliares a las empresas,27592.0,"Limpieza, seguridad y serv. a empresas"
+2019,84,84 Administración Pública y defensa; Seguridad Social obligatoria,112631.0,Administración pública
+2019,85,85 Educación,91601.0,Educación
+2019,86,86 Actividades sanitarias,44248.0,Sanidad
+2019,87,87 Asistencia en establecimientos residenciales,8979.0,Residencias y servicios sociales
+2019,88,88 Actividades de servicios sociales sin alojamiento,21737.0,Residencias y servicios sociales
+2019,90,"90 Actividades de creación, artísticas y espectáculos",2422.0,"Cultura, deporte y otros servicios"
+2019,91,"91 Actividades de bibliotecas, archivos, museos y otras actividades culturales",2355.0,"Cultura, deporte y otros servicios"
+2019,92,92 Actividades de juegos de azar y apuestas,234.0,"Cultura, deporte y otros servicios"
+2019,93,"93 Actividades deportivas, recreativas y de entretenimiento",5681.0,"Cultura, deporte y otros servicios"
+2019,94,94 Actividades asociativas,12802.0,"Cultura, deporte y otros servicios"
+2019,95,"95 Reparación de ordenadores, efectos personales y artículos de uso doméstico",485.0,"Cultura, deporte y otros servicios"
+2019,96,96 Otros servicios personales,1718.0,"Cultura, deporte y otros servicios"
+2019,97,97 Actividades de los hogares como empleadores de personal doméstico,44.0,"Cultura, deporte y otros servicios"
+2019,98,98 Actividades de los hogares como productores de bienes y servicios para uso propio,0.0,"Cultura, deporte y otros servicios"
+2019,99,99 Actividades de organizaciones y organismos extraterritoriales,205.0,"Cultura, deporte y otros servicios"
+2020,1,"01 Agricultura, ganadería, caza y servicios relacionados con las mismas",84.0,Agrario
+2020,2,02 Silvicultura y explotación forestal,29.0,Agrario
+2020,3,03 Pesca y acuicultura,19.0,Agrario
+2020,5,"05 Extracción de antracita, hulla y lignito",96.0,Otra industria y energía
+2020,6,06 Extracción de crudo de petróleo y gas natural,1.0,Otra industria y energía
+2020,7,07 Extracción de minerales metálicos,164.0,Otra industria y energía
+2020,8,08 Otras industrias extractivas,453.0,Otra industria y energía
+2020,9,09 Actividades de apoyo a las industrias extractivas,0.0,Otra industria y energía
+2020,10,10 Industria de la alimentación,1806.0,Otra industria y energía
+2020,11,11 Fabricación de bebidas,104.0,Otra industria y energía
+2020,12,12 Industria del tabaco,0.0,Otra industria y energía
+2020,13,13 Industria textil,144.0,Otra industria y energía
+2020,14,14 Confección de prendas de vestir,11.0,Otra industria y energía
+2020,15,15 Industria del cuero y del calzado,1.0,Otra industria y energía
+2020,16,"16 Industria de la madera y del corcho, excepto muebles; cestería y espartería",353.0,Otra industria y energía
+2020,17,17 Industria del papel,1288.0,Otra industria y energía
+2020,18,"18 Artes gráficas y reproducción de soportes grabados: impresión, encuadernación",276.0,Otra industria y energía
+2020,19,19 Coquerías y refino de petróleo,75.0,Otra industria y energía
+2020,20,20 Industria química,1212.0,Otra industria y energía
+2020,21,21 Fabricación de productos farmacéuticos,265.0,Otra industria y energía
+2020,22,22 Fabricación de productos de caucho y plásticos,1219.0,Otra industria y energía
+2020,23,23 Fabricación de otros productos minerales no metálicos,1419.0,Otra industria y energía
+2020,24,"24 Metalurgia; fabricación de productos de hierro, acero y ferroaleaciones",8308.0,Metal y vehículos
+2020,25,"25 Fabricación de productos metálicos, excepto maquinaria y equipo",8597.0,Metal y vehículos
+2020,26,"26 Fabricación de productos informáticos, electrónicos y ópticos",655.0,Metal y vehículos
+2020,27,27 Fabricación de material y equipo eléctrico,2367.0,Metal y vehículos
+2020,28,28 Fabricación de maquinaria y equipo n.c.o.p.,4442.0,Metal y vehículos
+2020,29,"29 Fabricación de vehículos de motor, remolques y semirremolques",5609.0,Metal y vehículos
+2020,30,30 Fabricación de otro material de transporte,10997.0,Metal y vehículos
+2020,31,31 Fabricación de muebles,353.0,Otra industria y energía
+2020,32,32 Otras industrias manufactureras,127.0,Otra industria y energía
+2020,33,33 Reparación e instalación de maquinaria y equipo,1764.0,Metal y vehículos
+2020,35,"35 Suministro de energía eléctrica, gas, vapor y aire acondicionado",320.0,Otra industria y energía
+2020,36,"36 Captación, depuración y distribución de agua",227.0,Otra industria y energía
+2020,37,37 Recogida y tratamiento de aguas residuales,36.0,Otra industria y energía
+2020,38,"38 Recogida, tratamiento y eliminación de residuos; valorización",657.0,Otra industria y energía
+2020,39,39 Actividades de descontaminación y otros servicios de gestión de residuos,11.0,Otra industria y energía
+2020,41,41 Construcción de edificios,347.0,Construcción
+2020,42,42 Ingeniería civil,96.0,Construcción
+2020,43,43 Actividades de construcción especializada,1910.0,Construcción
+2020,45,45 Venta y reparación de vehículos de motor y motocicletas,656.0,Comercio
+2020,46,"46 Comercio al por mayor e intermediarios del comercio, excepto de vehículos de motor y motocicletas",7984.0,Comercio
+2020,47,"47 Comercio al por menor, excepto de vehículos de motor y motocicletas",4147.0,Comercio
+2020,49,49 Transporte terrestre y por tubería,3797.0,"Transporte, logística y correos"
+2020,50,50 Transporte marítimo y por vías  navegables interiores,0.0,"Transporte, logística y correos"
+2020,51,51 Transporte aéreo,5.0,"Transporte, logística y correos"
+2020,52,52 Almacenamiento y actividades anexas al transporte,1385.0,"Transporte, logística y correos"
+2020,53,53 Actividades postales y de correos,6607.0,"Transporte, logística y correos"
+2020,55,55 Servicios de alojamiento,125.0,Hostelería
+2020,56,56 Servicios de comidas y bebidas,6433.0,Hostelería
+2020,58,58 Edición,420.0,"Información, telecom. y medios"
+2020,59,"59 Actividades cinematográficas, de vídeo y de programas de televisión, grabación de sonido y edición musical",661.0,"Información, telecom. y medios"
+2020,60,60 Actividades de programación y emisión  de radio y televisión,73.0,"Información, telecom. y medios"
+2020,61,61 Telecomunicaciones,1282.0,"Información, telecom. y medios"
+2020,62,"62 Programación, consultoría y otras actividades relacionadas con la informática",731.0,"Información, telecom. y medios"
+2020,63,63 Servicios de información,80.0,"Información, telecom. y medios"
+2020,64,"64 Servicios financieros, excepto seguros y fondos de pensiones",279.0,Finanzas y seguros
+2020,65,"65 Seguros, reaseguros y fondos de pensiones, excepto Seguridad Social obligatoria",29.0,Finanzas y seguros
+2020,66,66 Actividades auxiliares a los servicios financieros y a los seguros,71.0,Finanzas y seguros
+2020,68,68 Actividades inmobiliarias,46.0,Actividades profesionales e inmobiliarias
+2020,69,69 Actividades jurídicas y de contabilidad,89.0,Actividades profesionales e inmobiliarias
+2020,70,70 Actividades de las sedes centrales; actividades de consultoría de gestión empresarial,244.0,Actividades profesionales e inmobiliarias
+2020,71,71 Servicios técnicos de arquitectura e ingeniería; ensayos y análisis técnicos,1875.0,Actividades profesionales e inmobiliarias
+2020,72,72 Investigación y desarrollo,493.0,Actividades profesionales e inmobiliarias
+2020,73,73 Publicidad y estudios de mercado,197.0,Actividades profesionales e inmobiliarias
+2020,74,"74 Otras actividades profesionales, científicas y técnicas",243.0,Actividades profesionales e inmobiliarias
+2020,75,75 Actividades veterinarias,8.0,Actividades profesionales e inmobiliarias
+2020,77,77 Actividades de alquiler,156.0,"Limpieza, seguridad y serv. a empresas"
+2020,78,78 Actividades relacionadas con el empleo,883.0,"Limpieza, seguridad y serv. a empresas"
+2020,79,"79 Actividades de agencias de viajes, operadores turísticos, servicios de reservas y actividades relacionadas con los mismos",78.0,"Limpieza, seguridad y serv. a empresas"
+2020,80,80 Actividades de seguridad e investigación,107.0,"Limpieza, seguridad y serv. a empresas"
+2020,81,81 Servicios a edificios y actividades de jardinería,3018.0,"Limpieza, seguridad y serv. a empresas"
+2020,82,82 Actividades administrativas de oficina y otras actividades auxiliares a las empresas,5927.0,"Limpieza, seguridad y serv. a empresas"
+2020,84,84 Administración Pública y defensa; Seguridad Social obligatoria,9628.0,Administración pública
+2020,85,85 Educación,42533.0,Educación
+2020,86,86 Actividades sanitarias,21410.0,Sanidad
+2020,87,87 Asistencia en establecimientos residenciales,1710.0,Residencias y servicios sociales
+2020,88,88 Actividades de servicios sociales sin alojamiento,3448.0,Residencias y servicios sociales
+2020,90,"90 Actividades de creación, artísticas y espectáculos",69.0,"Cultura, deporte y otros servicios"
+2020,91,"91 Actividades de bibliotecas, archivos, museos y otras actividades culturales",448.0,"Cultura, deporte y otros servicios"
+2020,92,92 Actividades de juegos de azar y apuestas,44.0,"Cultura, deporte y otros servicios"
+2020,93,"93 Actividades deportivas, recreativas y de entretenimiento",1386.0,"Cultura, deporte y otros servicios"
+2020,94,94 Actividades asociativas,741.0,"Cultura, deporte y otros servicios"
+2020,95,"95 Reparación de ordenadores, efectos personales y artículos de uso doméstico",38.0,"Cultura, deporte y otros servicios"
+2020,96,96 Otros servicios personales,306.0,"Cultura, deporte y otros servicios"
+2020,97,97 Actividades de los hogares como empleadores de personal doméstico,17.0,"Cultura, deporte y otros servicios"
+2020,98,98 Actividades de los hogares como productores de bienes y servicios para uso propio,0.0,"Cultura, deporte y otros servicios"
+2020,99,99 Actividades de organizaciones y organismos extraterritoriales,2.0,"Cultura, deporte y otros servicios"
+2021,1,"01 Agricultura, ganadería, caza y servicios relacionados con las mismas",11.0,Agrario
+2021,2,02 Silvicultura y explotación forestal,1065.0,Agrario
+2021,3,03 Pesca y acuicultura,94.0,Agrario
+2021,5,"05 Extracción de antracita, hulla y lignito",110.0,Otra industria y energía
+2021,6,06 Extracción de crudo de petróleo y gas natural,0.0,Otra industria y energía
+2021,7,07 Extracción de minerales metálicos,292.0,Otra industria y energía
+2021,8,08 Otras industrias extractivas,9.0,Otra industria y energía
+2021,9,09 Actividades de apoyo a las industrias extractivas,0.0,Otra industria y energía
+2021,10,10 Industria de la alimentación,1650.0,Otra industria y energía
+2021,11,11 Fabricación de bebidas,308.0,Otra industria y energía
+2021,12,12 Industria del tabaco,0.0,Otra industria y energía
+2021,13,13 Industria textil,26.0,Otra industria y energía
+2021,14,14 Confección de prendas de vestir,102.0,Otra industria y energía
+2021,15,15 Industria del cuero y del calzado,1.0,Otra industria y energía
+2021,16,"16 Industria de la madera y del corcho, excepto muebles; cestería y espartería",80.0,Otra industria y energía
+2021,17,17 Industria del papel,96.0,Otra industria y energía
+2021,18,"18 Artes gráficas y reproducción de soportes grabados: impresión, encuadernación",236.0,Otra industria y energía
+2021,19,19 Coquerías y refino de petróleo,1226.0,Otra industria y energía
+2021,20,20 Industria química,423.0,Otra industria y energía
+2021,21,21 Fabricación de productos farmacéuticos,564.0,Otra industria y energía
+2021,22,22 Fabricación de productos de caucho y plásticos,634.0,Otra industria y energía
+2021,23,23 Fabricación de otros productos minerales no metálicos,1255.0,Otra industria y energía
+2021,24,"24 Metalurgia; fabricación de productos de hierro, acero y ferroaleaciones",4044.0,Metal y vehículos
+2021,25,"25 Fabricación de productos metálicos, excepto maquinaria y equipo",2101.0,Metal y vehículos
+2021,26,"26 Fabricación de productos informáticos, electrónicos y ópticos",106.0,Metal y vehículos
+2021,27,27 Fabricación de material y equipo eléctrico,882.0,Metal y vehículos
+2021,28,28 Fabricación de maquinaria y equipo n.c.o.p.,4325.0,Metal y vehículos
+2021,29,"29 Fabricación de vehículos de motor, remolques y semirremolques",5003.0,Metal y vehículos
+2021,30,30 Fabricación de otro material de transporte,4888.0,Metal y vehículos
+2021,31,31 Fabricación de muebles,111.0,Otra industria y energía
+2021,32,32 Otras industrias manufactureras,172.0,Otra industria y energía
+2021,33,33 Reparación e instalación de maquinaria y equipo,2679.0,Metal y vehículos
+2021,35,"35 Suministro de energía eléctrica, gas, vapor y aire acondicionado",69.0,Otra industria y energía
+2021,36,"36 Captación, depuración y distribución de agua",36.0,Otra industria y energía
+2021,37,37 Recogida y tratamiento de aguas residuales,4.0,Otra industria y energía
+2021,38,"38 Recogida, tratamiento y eliminación de residuos; valorización",938.0,Otra industria y energía
+2021,39,39 Actividades de descontaminación y otros servicios de gestión de residuos,0.0,Otra industria y energía
+2021,41,41 Construcción de edificios,137.0,Construcción
+2021,42,42 Ingeniería civil,11.0,Construcción
+2021,43,43 Actividades de construcción especializada,1761.0,Construcción
+2021,45,45 Venta y reparación de vehículos de motor y motocicletas,592.0,Comercio
+2021,46,"46 Comercio al por mayor e intermediarios del comercio, excepto de vehículos de motor y motocicletas",913.0,Comercio
+2021,47,"47 Comercio al por menor, excepto de vehículos de motor y motocicletas",5366.0,Comercio
+2021,49,49 Transporte terrestre y por tubería,8069.0,"Transporte, logística y correos"
+2021,50,50 Transporte marítimo y por vías  navegables interiores,33.0,"Transporte, logística y correos"
+2021,51,51 Transporte aéreo,2.0,"Transporte, logística y correos"
+2021,52,52 Almacenamiento y actividades anexas al transporte,2350.0,"Transporte, logística y correos"
+2021,53,53 Actividades postales y de correos,5532.0,"Transporte, logística y correos"
+2021,55,55 Servicios de alojamiento,80.0,Hostelería
+2021,56,56 Servicios de comidas y bebidas,775.0,Hostelería
+2021,58,58 Edición,175.0,"Información, telecom. y medios"
+2021,59,"59 Actividades cinematográficas, de vídeo y de programas de televisión, grabación de sonido y edición musical",243.0,"Información, telecom. y medios"
+2021,60,60 Actividades de programación y emisión  de radio y televisión,414.0,"Información, telecom. y medios"
+2021,61,61 Telecomunicaciones,581.0,"Información, telecom. y medios"
+2021,62,"62 Programación, consultoría y otras actividades relacionadas con la informática",694.0,"Información, telecom. y medios"
+2021,63,63 Servicios de información,163.0,"Información, telecom. y medios"
+2021,64,"64 Servicios financieros, excepto seguros y fondos de pensiones",59673.0,Finanzas y seguros
+2021,65,"65 Seguros, reaseguros y fondos de pensiones, excepto Seguridad Social obligatoria",63.0,Finanzas y seguros
+2021,66,66 Actividades auxiliares a los servicios financieros y a los seguros,9.0,Finanzas y seguros
+2021,68,68 Actividades inmobiliarias,33.0,Actividades profesionales e inmobiliarias
+2021,69,69 Actividades jurídicas y de contabilidad,34.0,Actividades profesionales e inmobiliarias
+2021,70,70 Actividades de las sedes centrales; actividades de consultoría de gestión empresarial,1228.0,Actividades profesionales e inmobiliarias
+2021,71,71 Servicios técnicos de arquitectura e ingeniería; ensayos y análisis técnicos,435.0,Actividades profesionales e inmobiliarias
+2021,72,72 Investigación y desarrollo,764.0,Actividades profesionales e inmobiliarias
+2021,73,73 Publicidad y estudios de mercado,142.0,Actividades profesionales e inmobiliarias
+2021,74,"74 Otras actividades profesionales, científicas y técnicas",259.0,Actividades profesionales e inmobiliarias
+2021,75,75 Actividades veterinarias,10.0,Actividades profesionales e inmobiliarias
+2021,77,77 Actividades de alquiler,31.0,"Limpieza, seguridad y serv. a empresas"
+2021,78,78 Actividades relacionadas con el empleo,254.0,"Limpieza, seguridad y serv. a empresas"
+2021,79,"79 Actividades de agencias de viajes, operadores turísticos, servicios de reservas y actividades relacionadas con los mismos",20.0,"Limpieza, seguridad y serv. a empresas"
+2021,80,80 Actividades de seguridad e investigación,78.0,"Limpieza, seguridad y serv. a empresas"
+2021,81,81 Servicios a edificios y actividades de jardinería,2728.0,"Limpieza, seguridad y serv. a empresas"
+2021,82,82 Actividades administrativas de oficina y otras actividades auxiliares a las empresas,6230.0,"Limpieza, seguridad y serv. a empresas"
+2021,84,84 Administración Pública y defensa; Seguridad Social obligatoria,36454.0,Administración pública
+2021,85,85 Educación,22287.0,Educación
+2021,86,86 Actividades sanitarias,7102.0,Sanidad
+2021,87,87 Asistencia en establecimientos residenciales,677.0,Residencias y servicios sociales
+2021,88,88 Actividades de servicios sociales sin alojamiento,2162.0,Residencias y servicios sociales
+2021,90,"90 Actividades de creación, artísticas y espectáculos",637.0,"Cultura, deporte y otros servicios"
+2021,91,"91 Actividades de bibliotecas, archivos, museos y otras actividades culturales",295.0,"Cultura, deporte y otros servicios"
+2021,92,92 Actividades de juegos de azar y apuestas,3.0,"Cultura, deporte y otros servicios"
+2021,93,"93 Actividades deportivas, recreativas y de entretenimiento",270.0,"Cultura, deporte y otros servicios"
+2021,94,94 Actividades asociativas,582.0,"Cultura, deporte y otros servicios"
+2021,95,"95 Reparación de ordenadores, efectos personales y artículos de uso doméstico",17.0,"Cultura, deporte y otros servicios"
+2021,96,96 Otros servicios personales,93.0,"Cultura, deporte y otros servicios"
+2021,97,97 Actividades de los hogares como empleadores de personal doméstico,19.0,"Cultura, deporte y otros servicios"
+2021,98,98 Actividades de los hogares como productores de bienes y servicios para uso propio,0.0,"Cultura, deporte y otros servicios"
+2021,99,99 Actividades de organizaciones y organismos extraterritoriales,6.0,"Cultura, deporte y otros servicios"
+2022,1,"01 Agricultura, ganadería, caza y servicios relacionados con las mismas",470.0,Agrario
+2022,2,02 Silvicultura y explotación forestal,76.0,Agrario
+2022,3,03 Pesca y acuicultura,20.0,Agrario
+2022,5,"05 Extracción de antracita, hulla y lignito",142.0,Otra industria y energía
+2022,6,06 Extracción de crudo de petróleo y gas natural,0.0,Otra industria y energía
+2022,7,07 Extracción de minerales metálicos,2.0,Otra industria y energía
+2022,8,08 Otras industrias extractivas,16.0,Otra industria y energía
+2022,9,09 Actividades de apoyo a las industrias extractivas,19.0,Otra industria y energía
+2022,10,10 Industria de la alimentación,5650.0,Otra industria y energía
+2022,11,11 Fabricación de bebidas,853.0,Otra industria y energía
+2022,12,12 Industria del tabaco,0.0,Otra industria y energía
+2022,13,13 Industria textil,45.0,Otra industria y energía
+2022,14,14 Confección de prendas de vestir,28.0,Otra industria y energía
+2022,15,15 Industria del cuero y del calzado,3492.0,Otra industria y energía
+2022,16,"16 Industria de la madera y del corcho, excepto muebles; cestería y espartería",262.0,Otra industria y energía
+2022,17,17 Industria del papel,907.0,Otra industria y energía
+2022,18,"18 Artes gráficas y reproducción de soportes grabados: impresión, encuadernación",732.0,Otra industria y energía
+2022,19,19 Coquerías y refino de petróleo,709.0,Otra industria y energía
+2022,20,20 Industria química,773.0,Otra industria y energía
+2022,21,21 Fabricación de productos farmacéuticos,750.0,Otra industria y energía
+2022,22,22 Fabricación de productos de caucho y plásticos,669.0,Otra industria y energía
+2022,23,23 Fabricación de otros productos minerales no metálicos,1079.0,Otra industria y energía
+2022,24,"24 Metalurgia; fabricación de productos de hierro, acero y ferroaleaciones",10740.0,Metal y vehículos
+2022,25,"25 Fabricación de productos metálicos, excepto maquinaria y equipo",9402.0,Metal y vehículos
+2022,26,"26 Fabricación de productos informáticos, electrónicos y ópticos",593.0,Metal y vehículos
+2022,27,27 Fabricación de material y equipo eléctrico,3001.0,Metal y vehículos
+2022,28,28 Fabricación de maquinaria y equipo n.c.o.p.,2244.0,Metal y vehículos
+2022,29,"29 Fabricación de vehículos de motor, remolques y semirremolques",15514.0,Metal y vehículos
+2022,30,30 Fabricación de otro material de transporte,5650.0,Metal y vehículos
+2022,31,31 Fabricación de muebles,673.0,Otra industria y energía
+2022,32,32 Otras industrias manufactureras,100.0,Otra industria y energía
+2022,33,33 Reparación e instalación de maquinaria y equipo,1745.0,Metal y vehículos
+2022,35,"35 Suministro de energía eléctrica, gas, vapor y aire acondicionado",42.0,Otra industria y energía
+2022,36,"36 Captación, depuración y distribución de agua",22.0,Otra industria y energía
+2022,37,37 Recogida y tratamiento de aguas residuales,11.0,Otra industria y energía
+2022,38,"38 Recogida, tratamiento y eliminación de residuos; valorización",804.0,Otra industria y energía
+2022,39,39 Actividades de descontaminación y otros servicios de gestión de residuos,0.0,Otra industria y energía
+2022,41,41 Construcción de edificios,104.0,Construcción
+2022,42,42 Ingeniería civil,45.0,Construcción
+2022,43,43 Actividades de construcción especializada,2806.0,Construcción
+2022,45,45 Venta y reparación de vehículos de motor y motocicletas,2180.0,Comercio
+2022,46,"46 Comercio al por mayor e intermediarios del comercio, excepto de vehículos de motor y motocicletas",2302.0,Comercio
+2022,47,"47 Comercio al por menor, excepto de vehículos de motor y motocicletas",5522.0,Comercio
+2022,49,49 Transporte terrestre y por tubería,12651.0,"Transporte, logística y correos"
+2022,50,50 Transporte marítimo y por vías  navegables interiores,0.0,"Transporte, logística y correos"
+2022,51,51 Transporte aéreo,832.0,"Transporte, logística y correos"
+2022,52,52 Almacenamiento y actividades anexas al transporte,1080.0,"Transporte, logística y correos"
+2022,53,53 Actividades postales y de correos,15375.0,"Transporte, logística y correos"
+2022,55,55 Servicios de alojamiento,90.0,Hostelería
+2022,56,56 Servicios de comidas y bebidas,461.0,Hostelería
+2022,58,58 Edición,205.0,"Información, telecom. y medios"
+2022,59,"59 Actividades cinematográficas, de vídeo y de programas de televisión, grabación de sonido y edición musical",400.0,"Información, telecom. y medios"
+2022,60,60 Actividades de programación y emisión  de radio y televisión,53.0,"Información, telecom. y medios"
+2022,61,61 Telecomunicaciones,2202.0,"Información, telecom. y medios"
+2022,62,"62 Programación, consultoría y otras actividades relacionadas con la informática",5486.0,"Información, telecom. y medios"
+2022,63,63 Servicios de información,94.0,"Información, telecom. y medios"
+2022,64,"64 Servicios financieros, excepto seguros y fondos de pensiones",27.0,Finanzas y seguros
+2022,65,"65 Seguros, reaseguros y fondos de pensiones, excepto Seguridad Social obligatoria",94.0,Finanzas y seguros
+2022,66,66 Actividades auxiliares a los servicios financieros y a los seguros,76.0,Finanzas y seguros
+2022,68,68 Actividades inmobiliarias,37.0,Actividades profesionales e inmobiliarias
+2022,69,69 Actividades jurídicas y de contabilidad,156.0,Actividades profesionales e inmobiliarias
+2022,70,70 Actividades de las sedes centrales; actividades de consultoría de gestión empresarial,765.0,Actividades profesionales e inmobiliarias
+2022,71,71 Servicios técnicos de arquitectura e ingeniería; ensayos y análisis técnicos,1272.0,Actividades profesionales e inmobiliarias
+2022,72,72 Investigación y desarrollo,980.0,Actividades profesionales e inmobiliarias
+2022,73,73 Publicidad y estudios de mercado,830.0,Actividades profesionales e inmobiliarias
+2022,74,"74 Otras actividades profesionales, científicas y técnicas",2380.0,Actividades profesionales e inmobiliarias
+2022,75,75 Actividades veterinarias,4.0,Actividades profesionales e inmobiliarias
+2022,77,77 Actividades de alquiler,43.0,"Limpieza, seguridad y serv. a empresas"
+2022,78,78 Actividades relacionadas con el empleo,2624.0,"Limpieza, seguridad y serv. a empresas"
+2022,79,"79 Actividades de agencias de viajes, operadores turísticos, servicios de reservas y actividades relacionadas con los mismos",8.0,"Limpieza, seguridad y serv. a empresas"
+2022,80,80 Actividades de seguridad e investigación,243.0,"Limpieza, seguridad y serv. a empresas"
+2022,81,81 Servicios a edificios y actividades de jardinería,3485.0,"Limpieza, seguridad y serv. a empresas"
+2022,82,82 Actividades administrativas de oficina y otras actividades auxiliares a las empresas,33129.0,"Limpieza, seguridad y serv. a empresas"
+2022,84,84 Administración Pública y defensa; Seguridad Social obligatoria,35769.0,Administración pública
+2022,85,85 Educación,21717.0,Educación
+2022,86,86 Actividades sanitarias,15466.0,Sanidad
+2022,87,87 Asistencia en establecimientos residenciales,1457.0,Residencias y servicios sociales
+2022,88,88 Actividades de servicios sociales sin alojamiento,5816.0,Residencias y servicios sociales
+2022,90,"90 Actividades de creación, artísticas y espectáculos",244.0,"Cultura, deporte y otros servicios"
+2022,91,"91 Actividades de bibliotecas, archivos, museos y otras actividades culturales",182.0,"Cultura, deporte y otros servicios"
+2022,92,92 Actividades de juegos de azar y apuestas,81.0,"Cultura, deporte y otros servicios"
+2022,93,"93 Actividades deportivas, recreativas y de entretenimiento",2646.0,"Cultura, deporte y otros servicios"
+2022,94,94 Actividades asociativas,551.0,"Cultura, deporte y otros servicios"
+2022,95,"95 Reparación de ordenadores, efectos personales y artículos de uso doméstico",310.0,"Cultura, deporte y otros servicios"
+2022,96,96 Otros servicios personales,322.0,"Cultura, deporte y otros servicios"
+2022,97,97 Actividades de los hogares como empleadores de personal doméstico,0.0,"Cultura, deporte y otros servicios"
+2022,98,98 Actividades de los hogares como productores de bienes y servicios para uso propio,0.0,"Cultura, deporte y otros servicios"
+2022,99,99 Actividades de organizaciones y organismos extraterritoriales,16.0,"Cultura, deporte y otros servicios"
+2023,1,"01 Agricultura, ganadería, caza y servicios relacionados con las mismas",189.0,Agrario
+2023,2,02 Silvicultura y explotación forestal,440.0,Agrario
+2023,3,03 Pesca y acuicultura,1.0,Agrario
+2023,5,"05 Extracción de antracita, hulla y lignito",0.0,Otra industria y energía
+2023,6,06 Extracción de crudo de petróleo y gas natural,0.0,Otra industria y energía
+2023,7,07 Extracción de minerales metálicos,287.0,Otra industria y energía
+2023,8,08 Otras industrias extractivas,37.0,Otra industria y energía
+2023,9,09 Actividades de apoyo a las industrias extractivas,2.0,Otra industria y energía
+2023,10,10 Industria de la alimentación,2773.0,Otra industria y energía
+2023,11,11 Fabricación de bebidas,255.0,Otra industria y energía
+2023,12,12 Industria del tabaco,0.0,Otra industria y energía
+2023,13,13 Industria textil,381.0,Otra industria y energía
+2023,14,14 Confección de prendas de vestir,93.0,Otra industria y energía
+2023,15,15 Industria del cuero y del calzado,4.0,Otra industria y energía
+2023,16,"16 Industria de la madera y del corcho, excepto muebles; cestería y espartería",113.0,Otra industria y energía
+2023,17,17 Industria del papel,826.0,Otra industria y energía
+2023,18,"18 Artes gráficas y reproducción de soportes grabados: impresión, encuadernación",367.0,Otra industria y energía
+2023,19,19 Coquerías y refino de petróleo,454.0,Otra industria y energía
+2023,20,20 Industria química,515.0,Otra industria y energía
+2023,21,21 Fabricación de productos farmacéuticos,865.0,Otra industria y energía
+2023,22,22 Fabricación de productos de caucho y plásticos,3531.0,Otra industria y energía
+2023,23,23 Fabricación de otros productos minerales no metálicos,727.0,Otra industria y energía
+2023,24,"24 Metalurgia; fabricación de productos de hierro, acero y ferroaleaciones",5691.0,Metal y vehículos
+2023,25,"25 Fabricación de productos metálicos, excepto maquinaria y equipo",4735.0,Metal y vehículos
+2023,26,"26 Fabricación de productos informáticos, electrónicos y ópticos",203.0,Metal y vehículos
+2023,27,27 Fabricación de material y equipo eléctrico,3615.0,Metal y vehículos
+2023,28,28 Fabricación de maquinaria y equipo n.c.o.p.,2409.0,Metal y vehículos
+2023,29,"29 Fabricación de vehículos de motor, remolques y semirremolques",3976.0,Metal y vehículos
+2023,30,30 Fabricación de otro material de transporte,1686.0,Metal y vehículos
+2023,31,31 Fabricación de muebles,55.0,Otra industria y energía
+2023,32,32 Otras industrias manufactureras,72.0,Otra industria y energía
+2023,33,33 Reparación e instalación de maquinaria y equipo,1524.0,Metal y vehículos
+2023,35,"35 Suministro de energía eléctrica, gas, vapor y aire acondicionado",151.0,Otra industria y energía
+2023,36,"36 Captación, depuración y distribución de agua",182.0,Otra industria y energía
+2023,37,37 Recogida y tratamiento de aguas residuales,5.0,Otra industria y energía
+2023,38,"38 Recogida, tratamiento y eliminación de residuos; valorización",837.0,Otra industria y energía
+2023,39,39 Actividades de descontaminación y otros servicios de gestión de residuos,11.0,Otra industria y energía
+2023,41,41 Construcción de edificios,177.0,Construcción
+2023,42,42 Ingeniería civil,208.0,Construcción
+2023,43,43 Actividades de construcción especializada,1745.0,Construcción
+2023,45,45 Venta y reparación de vehículos de motor y motocicletas,1801.0,Comercio
+2023,46,"46 Comercio al por mayor e intermediarios del comercio, excepto de vehículos de motor y motocicletas",1544.0,Comercio
+2023,47,"47 Comercio al por menor, excepto de vehículos de motor y motocicletas",7637.0,Comercio
+2023,49,49 Transporte terrestre y por tubería,12405.0,"Transporte, logística y correos"
+2023,50,50 Transporte marítimo y por vías  navegables interiores,17.0,"Transporte, logística y correos"
+2023,51,51 Transporte aéreo,183.0,"Transporte, logística y correos"
+2023,52,52 Almacenamiento y actividades anexas al transporte,6597.0,"Transporte, logística y correos"
+2023,53,53 Actividades postales y de correos,4295.0,"Transporte, logística y correos"
+2023,55,55 Servicios de alojamiento,263.0,Hostelería
+2023,56,56 Servicios de comidas y bebidas,3115.0,Hostelería
+2023,58,58 Edición,768.0,"Información, telecom. y medios"
+2023,59,"59 Actividades cinematográficas, de vídeo y de programas de televisión, grabación de sonido y edición musical",418.0,"Información, telecom. y medios"
+2023,60,60 Actividades de programación y emisión  de radio y televisión,465.0,"Información, telecom. y medios"
+2023,61,61 Telecomunicaciones,1165.0,"Información, telecom. y medios"
+2023,62,"62 Programación, consultoría y otras actividades relacionadas con la informática",2714.0,"Información, telecom. y medios"
+2023,63,63 Servicios de información,272.0,"Información, telecom. y medios"
+2023,64,"64 Servicios financieros, excepto seguros y fondos de pensiones",3146.0,Finanzas y seguros
+2023,65,"65 Seguros, reaseguros y fondos de pensiones, excepto Seguridad Social obligatoria",184.0,Finanzas y seguros
+2023,66,66 Actividades auxiliares a los servicios financieros y a los seguros,25.0,Finanzas y seguros
+2023,68,68 Actividades inmobiliarias,58.0,Actividades profesionales e inmobiliarias
+2023,69,69 Actividades jurídicas y de contabilidad,211.0,Actividades profesionales e inmobiliarias
+2023,70,70 Actividades de las sedes centrales; actividades de consultoría de gestión empresarial,1662.0,Actividades profesionales e inmobiliarias
+2023,71,71 Servicios técnicos de arquitectura e ingeniería; ensayos y análisis técnicos,1163.0,Actividades profesionales e inmobiliarias
+2023,72,72 Investigación y desarrollo,1254.0,Actividades profesionales e inmobiliarias
+2023,73,73 Publicidad y estudios de mercado,271.0,Actividades profesionales e inmobiliarias
+2023,74,"74 Otras actividades profesionales, científicas y técnicas",355.0,Actividades profesionales e inmobiliarias
+2023,75,75 Actividades veterinarias,12.0,Actividades profesionales e inmobiliarias
+2023,77,77 Actividades de alquiler,145.0,"Limpieza, seguridad y serv. a empresas"
+2023,78,78 Actividades relacionadas con el empleo,1469.0,"Limpieza, seguridad y serv. a empresas"
+2023,79,"79 Actividades de agencias de viajes, operadores turísticos, servicios de reservas y actividades relacionadas con los mismos",44.0,"Limpieza, seguridad y serv. a empresas"
+2023,80,80 Actividades de seguridad e investigación,137.0,"Limpieza, seguridad y serv. a empresas"
+2023,81,81 Servicios a edificios y actividades de jardinería,4704.0,"Limpieza, seguridad y serv. a empresas"
+2023,82,82 Actividades administrativas de oficina y otras actividades auxiliares a las empresas,7580.0,"Limpieza, seguridad y serv. a empresas"
+2023,84,84 Administración Pública y defensa; Seguridad Social obligatoria,40278.0,Administración pública
+2023,85,85 Educación,66504.0,Educación
+2023,86,86 Actividades sanitarias,52575.0,Sanidad
+2023,87,87 Asistencia en establecimientos residenciales,2791.0,Residencias y servicios sociales
+2023,88,88 Actividades de servicios sociales sin alojamiento,5772.0,Residencias y servicios sociales
+2023,90,"90 Actividades de creación, artísticas y espectáculos",362.0,"Cultura, deporte y otros servicios"
+2023,91,"91 Actividades de bibliotecas, archivos, museos y otras actividades culturales",400.0,"Cultura, deporte y otros servicios"
+2023,92,92 Actividades de juegos de azar y apuestas,177.0,"Cultura, deporte y otros servicios"
+2023,93,"93 Actividades deportivas, recreativas y de entretenimiento",2096.0,"Cultura, deporte y otros servicios"
+2023,94,94 Actividades asociativas,1727.0,"Cultura, deporte y otros servicios"
+2023,95,"95 Reparación de ordenadores, efectos personales y artículos de uso doméstico",45.0,"Cultura, deporte y otros servicios"
+2023,96,96 Otros servicios personales,200.0,"Cultura, deporte y otros servicios"
+2023,97,97 Actividades de los hogares como empleadores de personal doméstico,3.0,"Cultura, deporte y otros servicios"
+2023,98,98 Actividades de los hogares como productores de bienes y servicios para uso propio,0.0,"Cultura, deporte y otros servicios"
+2023,99,99 Actividades de organizaciones y organismos extraterritoriales,32.0,"Cultura, deporte y otros servicios"
+2024,1,"01 Agricultura, ganadería, caza y servicios relacionados con las mismas",14.0,Agrario
+2024,2,02 Silvicultura y explotación forestal,172.0,Agrario
+2024,3,03 Pesca y acuicultura,0.0,Agrario
+2024,5,"05 Extracción de antracita, hulla y lignito",300.0,Otra industria y energía
+2024,6,06 Extracción de crudo de petróleo y gas natural,0.0,Otra industria y energía
+2024,7,07 Extracción de minerales metálicos,209.0,Otra industria y energía
+2024,8,08 Otras industrias extractivas,74.0,Otra industria y energía
+2024,9,09 Actividades de apoyo a las industrias extractivas,0.0,Otra industria y energía
+2024,10,10 Industria de la alimentación,1873.0,Otra industria y energía
+2024,11,11 Fabricación de bebidas,74.0,Otra industria y energía
+2024,12,12 Industria del tabaco,0.0,Otra industria y energía
+2024,13,13 Industria textil,88.0,Otra industria y energía
+2024,14,14 Confección de prendas de vestir,1.0,Otra industria y energía
+2024,15,15 Industria del cuero y del calzado,0.0,Otra industria y energía
+2024,16,"16 Industria de la madera y del corcho, excepto muebles; cestería y espartería",121.0,Otra industria y energía
+2024,17,17 Industria del papel,919.0,Otra industria y energía
+2024,18,"18 Artes gráficas y reproducción de soportes grabados: impresión, encuadernación",3909.0,Otra industria y energía
+2024,19,19 Coquerías y refino de petróleo,113.0,Otra industria y energía
+2024,20,20 Industria química,777.0,Otra industria y energía
+2024,21,21 Fabricación de productos farmacéuticos,537.0,Otra industria y energía
+2024,22,22 Fabricación de productos de caucho y plásticos,979.0,Otra industria y energía
+2024,23,23 Fabricación de otros productos minerales no metálicos,2607.0,Otra industria y energía
+2024,24,"24 Metalurgia; fabricación de productos de hierro, acero y ferroaleaciones",4240.0,Metal y vehículos
+2024,25,"25 Fabricación de productos metálicos, excepto maquinaria y equipo",1363.0,Metal y vehículos
+2024,26,"26 Fabricación de productos informáticos, electrónicos y ópticos",179.0,Metal y vehículos
+2024,27,27 Fabricación de material y equipo eléctrico,2313.0,Metal y vehículos
+2024,28,28 Fabricación de maquinaria y equipo n.c.o.p.,855.0,Metal y vehículos
+2024,29,"29 Fabricación de vehículos de motor, remolques y semirremolques",5222.0,Metal y vehículos
+2024,30,30 Fabricación de otro material de transporte,4984.0,Metal y vehículos
+2024,31,31 Fabricación de muebles,1.0,Otra industria y energía
+2024,32,32 Otras industrias manufactureras,1.0,Otra industria y energía
+2024,33,33 Reparación e instalación de maquinaria y equipo,967.0,Metal y vehículos
+2024,35,"35 Suministro de energía eléctrica, gas, vapor y aire acondicionado",84.0,Otra industria y energía
+2024,36,"36 Captación, depuración y distribución de agua",16.0,Otra industria y energía
+2024,37,37 Recogida y tratamiento de aguas residuales,3.0,Otra industria y energía
+2024,38,"38 Recogida, tratamiento y eliminación de residuos; valorización",415.0,Otra industria y energía
+2024,39,39 Actividades de descontaminación y otros servicios de gestión de residuos,37.0,Otra industria y energía
+2024,41,41 Construcción de edificios,69.0,Construcción
+2024,42,42 Ingeniería civil,117.0,Construcción
+2024,43,43 Actividades de construcción especializada,1132.0,Construcción
+2024,45,45 Venta y reparación de vehículos de motor y motocicletas,6.0,Comercio
+2024,46,"46 Comercio al por mayor e intermediarios del comercio, excepto de vehículos de motor y motocicletas",574.0,Comercio
+2024,47,"47 Comercio al por menor, excepto de vehículos de motor y motocicletas",2239.0,Comercio
+2024,49,49 Transporte terrestre y por tubería,27011.0,"Transporte, logística y correos"
+2024,50,50 Transporte marítimo y por vías  navegables interiores,0.0,"Transporte, logística y correos"
+2024,51,51 Transporte aéreo,424.0,"Transporte, logística y correos"
+2024,52,52 Almacenamiento y actividades anexas al transporte,3702.0,"Transporte, logística y correos"
+2024,53,53 Actividades postales y de correos,7334.0,"Transporte, logística y correos"
+2024,55,55 Servicios de alojamiento,186.0,Hostelería
+2024,56,56 Servicios de comidas y bebidas,677.0,Hostelería
+2024,58,58 Edición,237.0,"Información, telecom. y medios"
+2024,59,"59 Actividades cinematográficas, de vídeo y de programas de televisión, grabación de sonido y edición musical",243.0,"Información, telecom. y medios"
+2024,60,60 Actividades de programación y emisión  de radio y televisión,791.0,"Información, telecom. y medios"
+2024,61,61 Telecomunicaciones,491.0,"Información, telecom. y medios"
+2024,62,"62 Programación, consultoría y otras actividades relacionadas con la informática",4660.0,"Información, telecom. y medios"
+2024,63,63 Servicios de información,133.0,"Información, telecom. y medios"
+2024,64,"64 Servicios financieros, excepto seguros y fondos de pensiones",63140.0,Finanzas y seguros
+2024,65,"65 Seguros, reaseguros y fondos de pensiones, excepto Seguridad Social obligatoria",90.0,Finanzas y seguros
+2024,66,66 Actividades auxiliares a los servicios financieros y a los seguros,19.0,Finanzas y seguros
+2024,68,68 Actividades inmobiliarias,122.0,Actividades profesionales e inmobiliarias
+2024,69,69 Actividades jurídicas y de contabilidad,141.0,Actividades profesionales e inmobiliarias
+2024,70,70 Actividades de las sedes centrales; actividades de consultoría de gestión empresarial,818.0,Actividades profesionales e inmobiliarias
+2024,71,71 Servicios técnicos de arquitectura e ingeniería; ensayos y análisis técnicos,3334.0,Actividades profesionales e inmobiliarias
+2024,72,72 Investigación y desarrollo,997.0,Actividades profesionales e inmobiliarias
+2024,73,73 Publicidad y estudios de mercado,196.0,Actividades profesionales e inmobiliarias
+2024,74,"74 Otras actividades profesionales, científicas y técnicas",353.0,Actividades profesionales e inmobiliarias
+2024,75,75 Actividades veterinarias,3.0,Actividades profesionales e inmobiliarias
+2024,77,77 Actividades de alquiler,239.0,"Limpieza, seguridad y serv. a empresas"
+2024,78,78 Actividades relacionadas con el empleo,139.0,"Limpieza, seguridad y serv. a empresas"
+2024,79,"79 Actividades de agencias de viajes, operadores turísticos, servicios de reservas y actividades relacionadas con los mismos",11.0,"Limpieza, seguridad y serv. a empresas"
+2024,80,80 Actividades de seguridad e investigación,177.0,"Limpieza, seguridad y serv. a empresas"
+2024,81,81 Servicios a edificios y actividades de jardinería,2352.0,"Limpieza, seguridad y serv. a empresas"
+2024,82,82 Actividades administrativas de oficina y otras actividades auxiliares a las empresas,8112.0,"Limpieza, seguridad y serv. a empresas"
+2024,84,84 Administración Pública y defensa; Seguridad Social obligatoria,10220.0,Administración pública
+2024,85,85 Educación,57944.0,Educación
+2024,86,86 Actividades sanitarias,10777.0,Sanidad
+2024,87,87 Asistencia en establecimientos residenciales,861.0,Residencias y servicios sociales
+2024,88,88 Actividades de servicios sociales sin alojamiento,5190.0,Residencias y servicios sociales
+2024,90,"90 Actividades de creación, artísticas y espectáculos",291.0,"Cultura, deporte y otros servicios"
+2024,91,"91 Actividades de bibliotecas, archivos, museos y otras actividades culturales",322.0,"Cultura, deporte y otros servicios"
+2024,92,92 Actividades de juegos de azar y apuestas,17.0,"Cultura, deporte y otros servicios"
+2024,93,"93 Actividades deportivas, recreativas y de entretenimiento",2143.0,"Cultura, deporte y otros servicios"
+2024,94,94 Actividades asociativas,1003.0,"Cultura, deporte y otros servicios"
+2024,95,"95 Reparación de ordenadores, efectos personales y artículos de uso doméstico",130.0,"Cultura, deporte y otros servicios"
+2024,96,96 Otros servicios personales,101.0,"Cultura, deporte y otros servicios"
+2024,97,97 Actividades de los hogares como empleadores de personal doméstico,1.0,"Cultura, deporte y otros servicios"
+2024,98,98 Actividades de los hogares como productores de bienes y servicios para uso propio,0.0,"Cultura, deporte y otros servicios"
+2024,99,99 Actividades de organizaciones y organismos extraterritoriales,7.0,"Cultura, deporte y otros servicios"
+2025,1,"01 Agricultura, ganadería, caza y servicios relacionados con las mismas",99.0,Agrario
+2025,2,02 Silvicultura y explotación forestal,691.0,Agrario
+2025,3,03 Pesca y acuicultura,0.0,Agrario
+2025,5,"05 Extracción de antracita, hulla y lignito",0.0,Otra industria y energía
+2025,6,06 Extracción de crudo de petróleo y gas natural,2.0,Otra industria y energía
+2025,7,07 Extracción de minerales metálicos,4.0,Otra industria y energía
+2025,8,08 Otras industrias extractivas,74.0,Otra industria y energía
+2025,9,09 Actividades de apoyo a las industrias extractivas,0.0,Otra industria y energía
+2025,10,10 Industria de la alimentación,1931.0,Otra industria y energía
+2025,11,11 Fabricación de bebidas,1032.0,Otra industria y energía
+2025,12,12 Industria del tabaco,65.0,Otra industria y energía
+2025,13,13 Industria textil,288.0,Otra industria y energía
+2025,14,14 Confección de prendas de vestir,266.0,Otra industria y energía
+2025,15,15 Industria del cuero y del calzado,68.0,Otra industria y energía
+2025,16,"16 Industria de la madera y del corcho, excepto muebles; cestería y espartería",333.0,Otra industria y energía
+2025,17,17 Industria del papel,907.0,Otra industria y energía
+2025,18,"18 Artes gráficas y reproducción de soportes grabados: impresión, encuadernación",657.0,Otra industria y energía
+2025,19,19 Coquerías y refino de petróleo,416.0,Otra industria y energía
+2025,20,20 Industria química,3181.0,Otra industria y energía
+2025,21,21 Fabricación de productos farmacéuticos,567.0,Otra industria y energía
+2025,22,22 Fabricación de productos de caucho y plásticos,1273.0,Otra industria y energía
+2025,23,23 Fabricación de otros productos minerales no metálicos,950.0,Otra industria y energía
+2025,24,"24 Metalurgia; fabricación de productos de hierro, acero y ferroaleaciones",6117.0,Metal y vehículos
+2025,25,"25 Fabricación de productos metálicos, excepto maquinaria y equipo",11218.0,Metal y vehículos
+2025,26,"26 Fabricación de productos informáticos, electrónicos y ópticos",1268.0,Metal y vehículos
+2025,27,27 Fabricación de material y equipo eléctrico,7981.0,Metal y vehículos
+2025,28,28 Fabricación de maquinaria y equipo n.c.o.p.,6012.0,Metal y vehículos
+2025,29,"29 Fabricación de vehículos de motor, remolques y semirremolques",12282.0,Metal y vehículos
+2025,30,30 Fabricación de otro material de transporte,5040.0,Metal y vehículos
+2025,31,31 Fabricación de muebles,180.0,Otra industria y energía
+2025,32,32 Otras industrias manufactureras,583.0,Otra industria y energía
+2025,33,33 Reparación e instalación de maquinaria y equipo,3969.0,Metal y vehículos
+2025,35,"35 Suministro de energía eléctrica, gas, vapor y aire acondicionado",2102.0,Otra industria y energía
+2025,36,"36 Captación, depuración y distribución de agua",489.0,Otra industria y energía
+2025,37,37 Recogida y tratamiento de aguas residuales,37.0,Otra industria y energía
+2025,38,"38 Recogida, tratamiento y eliminación de residuos; valorización",2244.0,Otra industria y energía
+2025,39,39 Actividades de descontaminación y otros servicios de gestión de residuos,1.0,Otra industria y energía
+2025,41,41 Construcción de edificios,454.0,Construcción
+2025,42,42 Ingeniería civil,231.0,Construcción
+2025,43,43 Actividades de construcción especializada,3830.0,Construcción
+2025,45,45 Venta y reparación de vehículos de motor y motocicletas,1804.0,Comercio
+2025,46,"46 Comercio al por mayor e intermediarios del comercio, excepto de vehículos de motor y motocicletas",1863.0,Comercio
+2025,47,"47 Comercio al por menor, excepto de vehículos de motor y motocicletas",5740.0,Comercio
+2025,49,49 Transporte terrestre y por tubería,6176.0,"Transporte, logística y correos"
+2025,50,50 Transporte marítimo y por vías  navegables interiores,23.0,"Transporte, logística y correos"
+2025,51,51 Transporte aéreo,41.0,"Transporte, logística y correos"
+2025,52,52 Almacenamiento y actividades anexas al transporte,6197.0,"Transporte, logística y correos"
+2025,53,53 Actividades postales y de correos,19511.0,"Transporte, logística y correos"
+2025,55,55 Servicios de alojamiento,4035.0,Hostelería
+2025,56,56 Servicios de comidas y bebidas,3337.0,Hostelería
+2025,58,58 Edición,551.0,"Información, telecom. y medios"
+2025,59,"59 Actividades cinematográficas, de vídeo y de programas de televisión, grabación de sonido y edición musical",585.0,"Información, telecom. y medios"
+2025,60,60 Actividades de programación y emisión  de radio y televisión,953.0,"Información, telecom. y medios"
+2025,61,61 Telecomunicaciones,1299.0,"Información, telecom. y medios"
+2025,62,"62 Programación, consultoría y otras actividades relacionadas con la informática",2199.0,"Información, telecom. y medios"
+2025,63,63 Servicios de información,364.0,"Información, telecom. y medios"
+2025,64,"64 Servicios financieros, excepto seguros y fondos de pensiones",793.0,Finanzas y seguros
+2025,65,"65 Seguros, reaseguros y fondos de pensiones, excepto Seguridad Social obligatoria",185.0,Finanzas y seguros
+2025,66,66 Actividades auxiliares a los servicios financieros y a los seguros,96.0,Finanzas y seguros
+2025,68,68 Actividades inmobiliarias,78.0,Actividades profesionales e inmobiliarias
+2025,69,69 Actividades jurídicas y de contabilidad,244.0,Actividades profesionales e inmobiliarias
+2025,70,70 Actividades de las sedes centrales; actividades de consultoría de gestión empresarial,659.0,Actividades profesionales e inmobiliarias
+2025,71,71 Servicios técnicos de arquitectura e ingeniería; ensayos y análisis técnicos,2069.0,Actividades profesionales e inmobiliarias
+2025,72,72 Investigación y desarrollo,3141.0,Actividades profesionales e inmobiliarias
+2025,73,73 Publicidad y estudios de mercado,646.0,Actividades profesionales e inmobiliarias
+2025,74,"74 Otras actividades profesionales, científicas y técnicas",698.0,Actividades profesionales e inmobiliarias
+2025,75,75 Actividades veterinarias,29.0,Actividades profesionales e inmobiliarias
+2025,77,77 Actividades de alquiler,119.0,"Limpieza, seguridad y serv. a empresas"
+2025,78,78 Actividades relacionadas con el empleo,844.0,"Limpieza, seguridad y serv. a empresas"
+2025,79,"79 Actividades de agencias de viajes, operadores turísticos, servicios de reservas y actividades relacionadas con los mismos",80.0,"Limpieza, seguridad y serv. a empresas"
+2025,80,80 Actividades de seguridad e investigación,317.0,"Limpieza, seguridad y serv. a empresas"
+2025,81,81 Servicios a edificios y actividades de jardinería,2378.0,"Limpieza, seguridad y serv. a empresas"
+2025,82,82 Actividades administrativas de oficina y otras actividades auxiliares a las empresas,4882.0,"Limpieza, seguridad y serv. a empresas"
+2025,84,84 Administración Pública y defensa; Seguridad Social obligatoria,18671.0,Administración pública
+2025,85,85 Educación,122156.0,Educación
+2025,86,86 Actividades sanitarias,133939.0,Sanidad
+2025,87,87 Asistencia en establecimientos residenciales,2546.0,Residencias y servicios sociales
+2025,88,88 Actividades de servicios sociales sin alojamiento,9452.0,Residencias y servicios sociales
+2025,90,"90 Actividades de creación, artísticas y espectáculos",900.0,"Cultura, deporte y otros servicios"
+2025,91,"91 Actividades de bibliotecas, archivos, museos y otras actividades culturales",686.0,"Cultura, deporte y otros servicios"
+2025,92,92 Actividades de juegos de azar y apuestas,33.0,"Cultura, deporte y otros servicios"
+2025,93,"93 Actividades deportivas, recreativas y de entretenimiento",1258.0,"Cultura, deporte y otros servicios"
+2025,94,94 Actividades asociativas,4224.0,"Cultura, deporte y otros servicios"
+2025,95,"95 Reparación de ordenadores, efectos personales y artículos de uso doméstico",79.0,"Cultura, deporte y otros servicios"
+2025,96,96 Otros servicios personales,725.0,"Cultura, deporte y otros servicios"
+2025,97,97 Actividades de los hogares como empleadores de personal doméstico,7.0,"Cultura, deporte y otros servicios"
+2025,98,98 Actividades de los hogares como productores de bienes y servicios para uso propio,0.0,"Cultura, deporte y otros servicios"
+2025,99,99 Actividades de organizaciones y organismos extraterritoriales,104.0,"Cultura, deporte y otros servicios"
+2026,1,"01 - Agricultura, ganadería, caza y servicios relacionados con las mismas",294.0,Agrario
+2026,2,02 - Silvicultura y explotación forestal,131.0,Agrario
+2026,3,03 - Pesca y acuicultura,0.0,Agrario
+2026,5,"05 - Extracción de antracita, hulla, y lignito",0.0,Otra industria y energía
+2026,6,06 - Extracción de crudo de petróleo y gas natural,0.0,Otra industria y energía
+2026,7,07 - Extracción de minerales metálicos,1.0,Otra industria y energía
+2026,8,08 - Otras industrias extractivas,10.0,Otra industria y energía
+2026,9,09 - Actividades de apoyo a las industrias extractivas,0.0,Otra industria y energía
+2026,10,10 - Industria alimentaria,7034.0,Otra industria y energía
+2026,11,11 - Fabricación de bebidas,1258.0,Otra industria y energía
+2026,12,12 - Industria del tabaco,0.0,Otra industria y energía
+2026,13,13 - Industria textil,370.0,Otra industria y energía
+2026,14,14 - Confección de prendas de vestir,218.0,Otra industria y energía
+2026,15,15 - Industria del cuero y productos relacionados de otros materiales,49.0,Otra industria y energía
+2026,16,"16 - Industria de la madera y del corcho, excepto muebles; cestería y espartería",447.0,Otra industria y energía
+2026,17,17 - Industria del papel,2931.0,Otra industria y energía
+2026,18,18 - Artes gráficas y reproducción de soportes grabados,462.0,Otra industria y energía
+2026,19,19 - Coquerías y refino de petróleo,255.0,Otra industria y energía
+2026,20,20 - Industria química,964.0,Otra industria y energía
+2026,21,21 - Fabricación de productos farmacéuticos,190.0,Otra industria y energía
+2026,22,22 - Fabricación de productos de caucho y plásticos,1752.0,Otra industria y energía
+2026,23,23 - Fabricación de otros productos minerales no metálicos,1081.0,Otra industria y energía
+2026,24,24 - Metalurgia,8275.0,Metal y vehículos
+2026,25,"25 - Fabricación de productos metálicos, excepto maquinaria y equipo",13086.0,Metal y vehículos
+2026,26,"26 - Fabricación de productos informáticos, electrónicos y ópticos",1044.0,Metal y vehículos
+2026,27,27 - Fabricación de material y equipo eléctrico,4103.0,Metal y vehículos
+2026,28,28 - Fabricación de maquinaria y equipo n.c.o.p.,4890.0,Metal y vehículos
+2026,29,"29 - Fabricación de vehículos de motor, remolques y semirremolques",8353.0,Metal y vehículos
+2026,30,30 - Fabricación de otro material de transporte,13249.0,Metal y vehículos
+2026,31,31 - Fabricación de muebles,600.0,Otra industria y energía
+2026,32,32 - Otras industrias manufactureras,224.0,Otra industria y energía
+2026,33,"33 - Reparación, mantenimiento e instalación de maquinaria y equipos",3722.0,Metal y vehículos
+2026,35,"35 - Suministro de energía eléctrica, gas, vapor y aire acondicionado",1998.0,Otra industria y energía
+2026,36,"36 - Captación, depuración y distribución de agua",404.0,Otra industria y energía
+2026,37,37 - Recogida y tratamiento de aguas residuales,57.0,Otra industria y energía
+2026,38,"38 - Actividades de recogida, tratamiento y eliminación de residuos",1372.0,Otra industria y energía
+2026,39,39 - Actividades de descontaminación y otros servicios de gestión de residuos,4.0,Otra industria y energía
+2026,41,41 - Construcción de edificios,254.0,Construcción
+2026,42,42 - Ingeniería civil,676.0,Construcción
+2026,43,43 - Actividades de construcción especializada,4461.0,Construcción
+2026,46,46 - Comercio al por mayor,4058.0,Comercio
+2026,47,47 - Comercio al por menor,24177.0,Comercio
+2026,49,49 - Transporte terrestre y por tubería,7010.0,"Transporte, logística y correos"
+2026,50,50 - Transporte marítimo y por vías navegables interiores,6.0,"Transporte, logística y correos"
+2026,51,51 - Transporte aéreo,3.0,"Transporte, logística y correos"
+2026,52,"52 - Depósito, almacenamiento y actividades auxiliares del transporte",4190.0,"Transporte, logística y correos"
+2026,53,53 - Actividades postales y de mensajería,4298.0,"Transporte, logística y correos"
+2026,55,55 - Servicios de alojamiento,98.0,Hostelería
+2026,56,56 - Servicios de comidas y bebidas,7732.0,Hostelería
+2026,58,58 - Edición,390.0,"Información, telecom. y medios"
+2026,59,"59 - Producción cinematográfica, de vídeo y de programas de televisión, grabación de sonido y edición musical",624.0,"Información, telecom. y medios"
+2026,60,"60 - Actividades de programación, radiodifusión, agencias de noticias y otras actividades de distribución de contenidos",303.0,"Información, telecom. y medios"
+2026,61,61 - Telecomunicaciones,519.0,"Información, telecom. y medios"
+2026,62,"62 - Programación, consultoría y otras actividades relacionadas con la informática",3436.0,"Información, telecom. y medios"
+2026,63,"63 - Infraestructura informática, tratamiento de datos, hosting y otras actividades de servicios de información",129.0,"Información, telecom. y medios"
+2026,64,"64 - Servicios financieros, excepto seguros y fondos de pensiones",22509.0,Finanzas y seguros
+2026,65,"65 - Seguros, reaseguros y planes de pensiones, excepto seguridad social obligatoria",26.0,Finanzas y seguros
+2026,66,66 - Actividades auxiliares a los servicios financieros y a los seguros,19.0,Finanzas y seguros
+2026,68,68 - Actividades inmobiliarias,279.0,Actividades profesionales e inmobiliarias
+2026,69,69 - Actividades jurídicas y de contabilidad,182.0,Actividades profesionales e inmobiliarias
+2026,70,70 - Actividades de las sedes centrales y consultoría de gestión empresarial,292.0,Actividades profesionales e inmobiliarias
+2026,71,71 - Servicios técnicos de arquitectura e ingeniería; ensayos y análisis técnicos,1186.0,Actividades profesionales e inmobiliarias
+2026,72,72 - Investigación y desarrollo,803.0,Actividades profesionales e inmobiliarias
+2026,73,"73 - Actividades de publicidad, estudios de mercado, relaciones públicas y comunicación",415.0,Actividades profesionales e inmobiliarias
+2026,74,"74 - Otras actividades profesionales, científicas y técnicas",691.0,Actividades profesionales e inmobiliarias
+2026,75,75 - Actividades veterinarias,22.0,Actividades profesionales e inmobiliarias
+2026,77,77 - Actividades de alquiler,199.0,"Limpieza, seguridad y serv. a empresas"
+2026,78,78 - Actividades relacionadas con el empleo,859.0,"Limpieza, seguridad y serv. a empresas"
+2026,79,"79 - Actividades de agencias de viajes, operadores turísticos, servicios de reservas y actividades relacionadas",21.0,"Limpieza, seguridad y serv. a empresas"
+2026,80,80 - Servicios de investigación y seguridad,259.0,"Limpieza, seguridad y serv. a empresas"
+2026,81,81 - Servicios a edificios y actividades de jardinería,5308.0,"Limpieza, seguridad y serv. a empresas"
+2026,82,82 - Actividades administrativas de oficina y otras actividades auxiliares a las empresas,5366.0,"Limpieza, seguridad y serv. a empresas"
+2026,84,84 - Administración pública y defensa; seguridad social obligatoria,30726.0,Administración pública
+2026,85,85 - Educación,268671.0,Educación
+2026,86,86 - Actividades sanitarias,101268.0,Sanidad
+2026,87,87 - Asistencia en establecimientos residenciales,3224.0,Residencias y servicios sociales
+2026,88,88 - Actividades de servicios sociales sin alojamiento,7444.0,Residencias y servicios sociales
+2026,90,90 - Actividades de creación artística y artes escénicas,160.0,"Cultura, deporte y otros servicios"
+2026,91,"91 - Actividades de bibliotecas, archivos, museos y otras actividades culturales",365.0,"Cultura, deporte y otros servicios"
+2026,92,92 - Actividades de juegos de azar y apuestas,50.0,"Cultura, deporte y otros servicios"
+2026,93,"93 - Actividades deportivas, recreativas y de entretenimiento",1474.0,"Cultura, deporte y otros servicios"
+2026,94,94 - Actividades asociativas,1494.0,"Cultura, deporte y otros servicios"
+2026,95,"95 - Reparación y mantenimiento de ordenadores, artículos personales y enseres domésticos y vehículos de motor y motocicletas",2356.0,"Cultura, deporte y otros servicios"
+2026,96,96 - Servicios personales,407.0,"Cultura, deporte y otros servicios"
+2026,97,97 - Actividades de los hogares como empleadores de personal doméstico,1.0,"Cultura, deporte y otros servicios"
+2026,98,98 - Actividades de los hogares como productores de bienes y servicios para uso propio,0.0,"Cultura, deporte y otros servicios"
+2026,99,99 - Actividades de organizaciones y organismos extraterritoriales,3.0,"Cultura, deporte y otros servicios"

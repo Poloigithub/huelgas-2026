@@ -1,0 +1,125 @@
+"""Genera ../data/huelgas.json para la web a partir de las series de analisis/series/.
+Uso (desde analisis/): python3 scripts/datos_web.py
+Todo lo que muestra la web sale de este fichero: no hay cifras escritas a mano en el JavaScript."""
+import json, os, sys, math
+import pandas as pd
+sys.path.insert(0, os.path.dirname(__file__))
+from indicadores import cargar, BASE
+
+S = os.path.join(BASE, "series")
+OUT = os.path.join(os.path.dirname(BASE), "data", "huelgas.json")
+rd = lambda n: pd.read_csv(os.path.join(S, n))
+
+
+def limpio(o):
+    """Convierte NaN en None y redondea para aligerar el JSON."""
+    if isinstance(o, dict):
+        return {str(k): limpio(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [limpio(v) for v in o]
+    if isinstance(o, float):
+        return None if math.isnan(o) else round(o, 3)
+    if hasattr(o, "item"):
+        return limpio(o.item())
+    return o
+
+
+def serie(df, cols):
+    return {c: df[c].tolist() for c in cols}
+
+
+d = cargar()
+J = {"meta": {"actualizado": "2026-12-02", "conflictos_hasta": "agosto de 2026", "ss_hasta": "octubre de 2026"}}
+
+# 1. evolución larga 1982-2026 (conflictos)
+ev = d["evol"].reset_index().rename(columns={"index": "anio"})
+J["larga"] = {"anio": ev.anio.tolist(), **serie(ev, ["huelgas", "huelgas_gen", "participantes", "participantes_gen", "jornadas", "jornadas_gen"]),
+              "fuente_por_anio": ev.fuente.tolist()}
+
+# hitos BOE
+J["hitos"] = rd("27_hitos_boe.csv").to_dict("records")
+
+# 2. Seguridad Social 2012-2026 + tasas totales
+ss = d["ss"].reset_index()
+T = rd("24_tasas_huelga_2012_2026.csv")
+tot = T[T.grupo == "Total (ordinarias + generales)"].set_index("anio")
+ordi = T[T.grupo == "Solo huelgas ordinarias"].set_index("anio")
+J["ss"] = {"anio": ss.anio.tolist(), **serie(ss, ["part_total", "jorn_total", "gen_part", "gen_jorn", "part_temporal", "part_indefinido", "part_fijo_disc"]),
+           "afiliados": [tot.loc[y, "afiliados"] for y in ss.anio], "tasa_total": [tot.loc[y, "jornadas_por_1000"] for y in ss.anio],
+           "tasa_ordinarias": [ordi.loc[y, "jornadas_por_1000"] for y in ss.anio],
+           "part100_total": [tot.loc[y, "participantes_por_100"] for y in ss.anio]}
+g = rd("07_ss_huelgas_generales_2012_2026.csv")
+J["generales"] = g[g.convocatoria != "TOTAL"][["anio", "convocatoria", "part_total", "jorn_total"]].to_dict("records")
+
+# 3. perfil
+pf = rd("19_ss_perfil_evolucion_2018_2026.csv")
+J["perfil"] = pf.to_dict("list")
+J["perfil_tipo"] = rd("22_perfil_tipo_2026.csv").to_dict("records")
+tas = rd("12_ss_tasas_por_1000_afiliados_2026.csv")
+J["tasas2026"] = tas.to_dict("records")
+J["calibracion"] = rd("25_calibracion_tasas_2026.csv").to_dict("records")
+
+# 4. sexo y edad: tasas y composición de jóvenes
+se = T[T.dimension == "Sexo y edad"]
+J["sexo_edad"] = {gname: {"anio": q.anio.tolist(), "part100": q.participantes_por_100.tolist(), "jorn1000": q.jornadas_por_1000.tolist(),
+                          "participantes": q.participantes.tolist(), "afiliados": q.afiliados.tolist()}
+                  for gname, q in se.groupby("grupo")}
+J["jovenes"] = rd("21_ss_jovenes_por_sexo_2018_2026.csv").to_dict("list")
+
+# 5. actividad: composición (SS y conflictos) y tasas
+ga = rd("18_grupos_actividad.csv")
+J["actividad_ss"] = ga[ga.fuente == "Seguridad Social"].pivot(index="grupo", columns="anio", values="pct").round(2).reset_index().to_dict("records")
+tc = rd("30_tasas_actividad_2019_2026.csv")
+J["actividad_tasa"] = tc.round(2).to_dict("records")
+per = rd("29_conf_actividad_por_periodos.csv").rename(columns={"Unnamed: 0": "clave"})
+J["periodos_1986"] = per.round(2).to_dict("records")
+
+# 6. convocantes
+cv = rd("03_convocantes_2000_2025.csv")
+J["convocantes"] = {o: {"anio": q.anio.tolist(), "huelgas": q.pct_huelgas.round(2).tolist(), "participantes": q.pct_participantes.round(2).tolist(),
+                        "jornadas": q.pct_jornadas.round(2).tolist()} for o, q in cv.groupby("convocante")}
+
+# 7. motivos, ámbito, duración, resultado (conflictos, por año)
+kc = d["kconf"].reset_index().rename(columns={"index": "anio"})
+J["ambito"] = serie(kc, ["anio", "pct_huelgas_negc", "pct_huelgas_nolab", "pct_huelgas_publico", "pct_part_publico", "pct_huelgas_empresa",
+                         "pct_part_sector", "pct_d1", "pct_dnt", "pct_huelgas_acuerdo", "jornadas_por_participante"])
+conf = rd("02_conflictos_anual_2000_2026.csv").set_index("anio")
+P2 = [(2000, 2004), (2005, 2009), (2010, 2014), (2015, 2019), (2020, 2022), (2023, 2026)]
+pp = []
+for a, b in P2:
+    q = conf.loc[a:b]
+    pp.append({"periodo": f"{a}–{b}" if b < 2026 else f"{a}–2026*",
+               "pub_part": q.pub_participantes.sum() / (q.priv_participantes + q.pub_participantes + q.mix_participantes).sum() * 100,
+               "pub_huelgas": q.pub_huelgas.sum() / (q.priv_huelgas + q.pub_huelgas + q.mix_huelgas).sum() * 100,
+               "emp_huelgas": q.emp_huelgas.sum() / (q.huelgas - q.gen_huelgas).sum() * 100,
+               "sec_part": q.sec_participantes.sum() / (q.participantes - q.gen_participantes).sum() * 100})
+J["ambito_periodos"] = pp
+
+# 8. territorio
+tr = rd("05_territorio_conflictos_2000_2026.csv")
+cca = tr[tr.nivel == "ccaa"].pivot(index="anio", columns="territorio", values="huelgas")
+sh = cca.div(cca.sum(axis=1), axis=0) * 100
+J["ccaa_peso"] = {"periodo_a": "2000–2009", "periodo_b": "2016–2025",
+                  "a": sh.loc[2000:2009].mean().round(2).to_dict(), "b": sh.loc[2016:2025].mean().round(2).to_dict()}
+cct = T[T.dimension == "Comunidad autónoma"].pivot(index="grupo", columns="anio", values="jornadas_por_1000").round(2)
+J["ccaa_tasa"] = cct.reset_index().to_dict("records")
+prov = tas[tas.grupo.str.startswith("COMUNIDADES") & ~tas.categoria.str.isupper()][["categoria", "participantes", "jornadas", "jornadas_por_1000_afiliados"]]
+J["provincias2026"] = prov.sort_values("jornadas_por_1000_afiliados", ascending=False).to_dict("records")
+cs = tr[tr.territorio == "Castellón"].sort_values("anio")
+st = d["ss_terr"]; cs2 = st[st.territorio == "Castellón"].sort_values("anio")
+ctasa = T[(T.dimension == "Provincia")].pivot(index="anio", columns="grupo", values="jornadas_por_1000")
+J["castellon"] = {"conf": cs[["anio", "huelgas", "participantes", "jornadas"]].to_dict("list"),
+                  "ss": cs2[["anio", "participantes", "jornadas"]].to_dict("list"),
+                  "tasa": {k: {"anio": ctasa.index.tolist(), "valor": ctasa[k].tolist()} for k in ("Castellón", "Valencia", "Alicante")},
+                  "tasa_cv": {"anio": cct.columns.tolist(), "valor": cct.loc["C. Valenciana"].tolist()},
+                  "tasa_es": {"anio": tot.index.tolist(), "valor": tot.jornadas_por_1000.tolist()}}
+
+# 9. dos fuentes
+J["dos_fuentes"] = {"anio": list(range(2012, 2026)),
+                    "conflictos": [ev.set_index("anio").loc[y, "participantes_ord"] for y in range(2012, 2026)],
+                    "ss": [d["ss"].loc[y, "part_total"] for y in range(2012, 2026)]}
+
+os.makedirs(os.path.dirname(OUT), exist_ok=True)
+with open(OUT, "w") as fh:
+    json.dump(limpio(J), fh, ensure_ascii=False, separators=(",", ":"))
+print(OUT, os.path.getsize(OUT) // 1024, "KB")

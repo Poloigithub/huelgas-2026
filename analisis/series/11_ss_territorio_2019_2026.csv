@@ -1,0 +1,185 @@
+anio,nivel,territorio,participantes,jornadas
+2019,ccaa,Andalucía,41748.0,44643.0
+2019,ccaa,Aragón,19899.0,14636.0
+2019,ccaa,Asturias,13488.0,16600.0
+2019,ccaa,Baleares,7540.0,5597.0
+2019,ccaa,Canarias,7279.0,8231.0
+2019,ccaa,Cantabria,5097.0,4427.0
+2019,ccaa,Castilla-La Mancha,9451.0,7836.0
+2019,ccaa,Castilla y León,17064.0,12468.0
+2019,ccaa,Cataluña,268283.0,298207.0
+2019,ccaa,C. Valenciana,29816.0,24331.0
+2019,ccaa,Extremadura,3153.0,2192.0
+2019,ccaa,Galicia,35392.0,31734.0
+2019,ccaa,Madrid,91763.0,79626.0
+2019,ccaa,Murcia,3029.0,2295.0
+2019,ccaa,Navarra,14549.0,23465.0
+2019,ccaa,País Vasco,83234.0,201551.0
+2019,ccaa,La Rioja,1742.0,848.0
+2019,ccaa,Ceuta,245.0,155.0
+2020,ccaa,Andalucía,29586.0,60595.0
+2020,ccaa,Aragón,2095.0,13843.0
+2020,ccaa,Asturias,1608.0,2541.0
+2020,ccaa,Baleares,1406.0,3525.0
+2020,ccaa,Canarias,2440.0,8078.0
+2020,ccaa,Cantabria,1101.0,1459.0
+2020,ccaa,Castilla-La Mancha,1173.0,1995.0
+2020,ccaa,Castilla y León,1855.0,2130.0
+2020,ccaa,Cataluña,16573.0,41645.0
+2020,ccaa,C. Valenciana,2204.0,3615.0
+2020,ccaa,Extremadura,645.0,828.0
+2020,ccaa,Galicia,5599.0,8289.0
+2020,ccaa,Madrid,15341.0,25945.0
+2020,ccaa,Murcia,726.0,1986.0
+2020,ccaa,Navarra,10783.0,11282.0
+2020,ccaa,País Vasco,92531.0,118445.0
+2020,ccaa,La Rioja,75.0,85.0
+2020,ccaa,Ceuta,10.0,10.0
+2021,ccaa,Andalucía,27566.0,83292.0
+2021,ccaa,Aragón,8718.0,8543.0
+2021,ccaa,Asturias,2168.0,3967.0
+2021,ccaa,Baleares,3628.0,6161.0
+2021,ccaa,Canarias,8892.0,25152.0
+2021,ccaa,Cantabria,1629.0,5298.0
+2021,ccaa,Castilla-La Mancha,3383.0,7600.0
+2021,ccaa,Castilla y León,9668.0,21757.0
+2021,ccaa,Cataluña,53794.0,71584.0
+2021,ccaa,C. Valenciana,12286.0,24946.0
+2021,ccaa,Extremadura,1214.0,1947.0
+2021,ccaa,Galicia,16849.0,30165.0
+2021,ccaa,Madrid,15198.0,26873.0
+2021,ccaa,Murcia,2792.0,9915.0
+2021,ccaa,Navarra,3475.0,8969.0
+2021,ccaa,País Vasco,31786.0,146346.0
+2021,ccaa,La Rioja,779.0,1626.0
+2021,ccaa,Ceuta,201.0,394.0
+2022,ccaa,Andalucía,21117.0,34862.0
+2022,ccaa,Aragón,6836.0,12825.0
+2022,ccaa,Asturias,5308.0,17706.0
+2022,ccaa,Baleares,1799.0,2527.0
+2022,ccaa,Canarias,3035.0,5648.0
+2022,ccaa,Cantabria,6163.0,59973.0
+2022,ccaa,Castilla-La Mancha,4827.0,9267.0
+2022,ccaa,Castilla y León,4385.0,5409.0
+2022,ccaa,Cataluña,68286.0,104580.0
+2022,ccaa,C. Valenciana,4868.0,9990.0
+2022,ccaa,Extremadura,2616.0,3569.0
+2022,ccaa,Galicia,20784.0,63671.0
+2022,ccaa,Madrid,24307.0,45196.0
+2022,ccaa,Murcia,1783.0,2891.0
+2022,ccaa,Navarra,4876.0,22852.0
+2022,ccaa,País Vasco,67327.0,234836.0
+2022,ccaa,La Rioja,1472.0,1500.0
+2022,ccaa,Ceuta,27.0,172.0
+2022,ccaa,Melilla,37.0,89.0
+2022,provincia,Castellón,346.0,560.0
+2022,provincia,Valencia,2700.0,4258.0
+2022,provincia,Alicante,1822.0,5172.0
+2022,provincia,Álava,19590.0,57374.0
+2022,provincia,Gipuzkoa,36781.0,147943.0
+2022,provincia,Bizkaia,10956.0,29519.0
+2022,provincia,Navarra (prov.),4876.0,22852.0
+2023,ccaa,Andalucía,13824.0,32771.0
+2023,ccaa,Aragón,5085.0,9571.0
+2023,ccaa,Asturias,4513.0,8276.0
+2023,ccaa,Baleares,2525.0,5621.0
+2023,ccaa,Canarias,2460.0,7443.0
+2023,ccaa,Cantabria,1275.0,20858.0
+2023,ccaa,Castilla-La Mancha,8226.0,20805.0
+2023,ccaa,Castilla y León,3510.0,9570.0
+2023,ccaa,Cataluña,58782.0,85322.0
+2023,ccaa,C. Valenciana,4971.0,10198.0
+2023,ccaa,Extremadura,1248.0,3697.0
+2023,ccaa,Galicia,24982.0,80538.0
+2023,ccaa,Madrid,23918.0,44581.0
+2023,ccaa,Murcia,1661.0,7773.0
+2023,ccaa,Navarra,14960.0,21071.0
+2023,ccaa,País Vasco,105452.0,181906.0
+2023,ccaa,La Rioja,550.0,2118.0
+2023,ccaa,Ceuta,50.0,143.0
+2023,ccaa,Melilla,191.0,604.0
+2023,provincia,Castellón,376.0,582.0
+2023,provincia,Valencia,2878.0,5803.0
+2023,provincia,Alicante,1717.0,3813.0
+2023,provincia,Álava,19814.0,29902.0
+2023,provincia,Gipuzkoa,38163.0,57735.0
+2023,provincia,Bizkaia,47475.0,94269.0
+2023,provincia,Navarra (prov.),14960.0,21071.0
+2024,ccaa,Andalucía,29463.0,206793.0
+2024,ccaa,Aragón,8026.0,8212.0
+2024,ccaa,Asturias,5485.0,10416.0
+2024,ccaa,Baleares,2850.0,1862.0
+2024,ccaa,Canarias,5479.0,4666.0
+2024,ccaa,Cantabria,1638.0,2787.0
+2024,ccaa,Castilla-La Mancha,3959.0,7191.0
+2024,ccaa,Castilla y León,8135.0,9334.0
+2024,ccaa,Cataluña,44657.0,53743.0
+2024,ccaa,C. Valenciana,25604.0,27414.0
+2024,ccaa,Extremadura,1425.0,1346.0
+2024,ccaa,Galicia,16083.0,27982.0
+2024,ccaa,Madrid,49874.0,64039.0
+2024,ccaa,Murcia,3035.0,2824.0
+2024,ccaa,Navarra,9395.0,30115.0
+2024,ccaa,País Vasco,36786.0,91950.0
+2024,ccaa,La Rioja,648.0,312.0
+2024,ccaa,Ceuta,77.0,37.0
+2024,ccaa,Melilla,104.0,57.0
+2024,provincia,Castellón,5243.0,6942.0
+2024,provincia,Valencia,11092.0,9954.0
+2024,provincia,Alicante,9269.0,10518.0
+2024,provincia,Álava,5761.0,10615.0
+2024,provincia,Gipuzkoa,20509.0,63649.0
+2024,provincia,Bizkaia,10516.0,17686.0
+2024,provincia,Navarra (prov.),9395.0,30115.0
+2025,ccaa,Andalucía,62812.0,126758.0
+2025,ccaa,Aragón,7832.0,8730.0
+2025,ccaa,Asturias,6737.0,8690.0
+2025,ccaa,Baleares,6965.0,10221.0
+2025,ccaa,Canarias,11802.0,16395.0
+2025,ccaa,Cantabria,18679.0,31377.0
+2025,ccaa,Castilla-La Mancha,15204.0,23135.0
+2025,ccaa,Castilla y León,12890.0,22597.0
+2025,ccaa,Cataluña,61387.0,97480.0
+2025,ccaa,C. Valenciana,21292.0,25472.0
+2025,ccaa,Extremadura,10257.0,12471.0
+2025,ccaa,Galicia,36457.0,50957.0
+2025,ccaa,Madrid,41867.0,55424.0
+2025,ccaa,Murcia,8071.0,22268.0
+2025,ccaa,Navarra,21785.0,24389.0
+2025,ccaa,País Vasco,97878.0,222994.0
+2025,ccaa,La Rioja,1478.0,2120.0
+2025,ccaa,Ceuta,41.0,38.0
+2025,ccaa,Melilla,124.0,690.0
+2025,provincia,Castellón,1736.0,2474.0
+2025,provincia,Valencia,11137.0,13607.0
+2025,provincia,Alicante,8419.0,9391.0
+2025,provincia,Álava,17726.0,52791.0
+2025,provincia,Gipuzkoa,42865.0,107983.0
+2025,provincia,Bizkaia,37287.0,62220.0
+2025,provincia,Navarra (prov.),21785.0,24389.0
+2026,ccaa,Andalucía,37074.0,181171.0
+2026,ccaa,Aragón,15908.0,29651.0
+2026,ccaa,Asturias,6722.0,17461.0
+2026,ccaa,Baleares,5263.0,16135.0
+2026,ccaa,Canarias,6820.0,18420.0
+2026,ccaa,Cantabria,4067.0,14206.0
+2026,ccaa,Castilla-La Mancha,7828.0,36829.0
+2026,ccaa,Castilla y León,10139.0,35761.0
+2026,ccaa,Cataluña,215479.0,291365.0
+2026,ccaa,C. Valenciana,62430.0,246250.0
+2026,ccaa,Extremadura,3733.0,17708.0
+2026,ccaa,Galicia,59031.0,128313.0
+2026,ccaa,Madrid,41208.0,182961.0
+2026,ccaa,Murcia,6074.0,16602.0
+2026,ccaa,Navarra,13973.0,16307.0
+2026,ccaa,País Vasco,99824.0,191945.0
+2026,ccaa,La Rioja,1485.0,3871.0
+2026,ccaa,Ceuta,101.0,164.0
+2026,ccaa,Melilla,112.0,631.0
+2026,provincia,Castellón,8780.0,41999.0
+2026,provincia,Valencia,34044.0,129661.0
+2026,provincia,Alicante,19606.0,74590.0
+2026,provincia,Álava,17613.0,57910.0
+2026,provincia,Gipuzkoa,39107.0,69293.0
+2026,provincia,Bizkaia,43104.0,64742.0
+2026,provincia,Navarra (prov.),13973.0,16307.0
