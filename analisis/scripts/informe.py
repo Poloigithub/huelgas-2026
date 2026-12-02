@@ -415,6 +415,65 @@ w(f"La serie larga confirma el cambio de fondo: la industria reunía el {pc(SP.l
   f"el {pc(SP.loc['industria', SP.columns[-1]], 0)} en 2021–2026; los servicios pasan del {pc(SP.loc['servicios', '1986–1990'], 0)} al "
   f"{pc(SP.loc['servicios', SP.columns[-1]], 0)}. La construcción, que llegó al {pc(SP.loc['construccion', '1996–2000'], 0)} en 1996–2000, casi desaparece "
   f"desde 2011. La educación multiplica su peso por {n(SP.loc['educacion', SP.columns[-1]] / SP.loc['educacion', '1986–1990'], 1)} desde finales de los ochenta.\n")
+
+# ---------------------------------------------------------------- 3.1 ¿crece el sector o cambia quién hace huelga?
+TSP = pd.read_csv(os.path.join(BASE, "series", "32_tasas_sector_periodos.csv"))
+DSC = pd.read_csv(os.path.join(BASE, "series", "33_descomposicion_sector.csv")).set_index("periodo")
+CSS = pd.read_csv(os.path.join(BASE, "series", "34_tasas_sector_ss_2012_2025.csv")).set_index("periodo")
+pv = lambda col: TSP.pivot(index="periodo", columns="sector", values=col).loc[DSC.index]
+R_, I_, PA, J_ = pv("part_por_1000"), pv("indice_part"), pv("peso_afiliacion"), pv("jorn_por_1000")
+p0, p1 = DSC.index[0], DSC.index[-1]
+w("### 3.1. ¿Crece el sector o cambia quién hace huelga?\n")
+w("El paso de la huelga a los servicios puede deberse a dos cosas: a que hay muchos más trabajadores en los servicios (efecto empleo) o a que "
+  "los trabajadores de los servicios hacen más huelga que antes en comparación con los de la industria (cambio de sujeto). Para separarlas se divide "
+  "a los huelguistas de cada sector entre sus afiliados a la Seguridad Social.\n")
+w(fig("g40_sector_tasas_descomposicion"))
+filas = []
+for per_ in DSC.index:
+    filas.append([per_, pc(PA.loc[per_, "industria"]), pc(PA.loc[per_, "servicios"]), pc(PA.loc[per_, "construccion"]),
+                  n(R_.loc[per_, "industria"], 1), n(R_.loc[per_, "servicios"], 1), n(R_.loc[per_, "construccion"], 1),
+                  n(DSC.loc[per_, "ratio_industria_servicios"], 1), n(I_.loc[per_, "servicios"], 2)])
+w("**Tabla 5b. Empleo y tasa de huelga por sector (conflictos, huelgas ordinarias, sin el sector agrario)**\n")
+w(tabla(["Periodo", "Industria: % de afiliados", "Servicios: % de afiliados", "Construcción: % de afiliados", "Industria: part./1.000 afiliados",
+         "Servicios: part./1.000", "Construcción: part./1.000", "Industria ÷ servicios", "Índice de representación de los servicios"], filas))
+w("*Fuente: participantes en huelgas ordinarias (conflictos: banco de series CNAE-93 hasta 1999, monografías 2000–2025) por cada 1.000 afiliados-año del "
+  "Régimen General y Minería del Carbón del mismo sector (banco de series de afiliación: hoja AFI-2 por rama CNAE-93, agregada a sectores, hasta 2008; serie por "
+  "sector CNAE-2009 desde 2009). En los años de solape (1995–2008) las dos series de afiliación difieren menos de un 2 % en industria y servicios y un 4–5 % en "
+  "construcción. Índice de representación: peso entre los huelguistas ÷ peso en la afiliación.*\n")
+w("**Tabla 5c. Descomposición del peso de los servicios entre los huelguistas**\n")
+w(tabla(["Periodo", "Real", "Si solo cambiara el empleo", "Si solo cambiaran las tasas"],
+        [[per_, pc(DSC.loc[per_, "real"]), pc(DSC.loc[per_, "solo_empleo"]), pc(DSC.loc[per_, "solo_tasas"])] for per_ in DSC.index]))
+w("*«Si solo cambiara el empleo»: se mantienen las tasas de cada sector de 1986–1990 y se aplica el peso real de cada sector en la afiliación. "
+  "«Si solo cambiaran las tasas»: se mantiene el peso de cada sector en la afiliación de 1986–1990 y se aplican las tasas reales.*\n")
+sube = DSC.loc[p1, "real"] - DSC.loc[p0, "real"]
+emp = DSC.loc[p1, "solo_empleo"] - DSC.loc[p0, "solo_empleo"]
+w(f"**A largo plazo, la mayor parte del cambio es efecto empleo.** El peso de los servicios entre los huelguistas sube {n(sube, 0)} puntos, del "
+  f"{pc(DSC.loc[p0, 'real'], 0)} en 1986–1990 al {pc(DSC.loc[p1, 'real'], 0)} en 2021–2025. Si cada sector hubiera mantenido su tasa de huelga de 1986–1990, "
+  f"el crecimiento del empleo en los servicios los habría llevado igualmente al {pc(DSC.loc[p1, 'solo_empleo'], 0)}: {n(emp, 0)} de los {n(sube, 0)} puntos. "
+  f"Si solo hubieran cambiado las tasas, con el empleo de entonces, habrían llegado al {pc(DSC.loc[p1, 'solo_tasas'], 0)}.\n")
+w(f"Las tasas de huelga se hunden en los dos grandes sectores casi en la misma proporción: un {n((1 - R_.loc[p1, 'industria'] / R_.loc[p0, 'industria']) * 100, 0)} % "
+  f"en la industria y un {n((1 - R_.loc[p1, 'servicios'] / R_.loc[p0, 'servicios']) * 100, 0)} % en los servicios. Por cada afiliado, la industria sigue haciendo "
+  f"el doble de huelga que los servicios ({n(DSC.loc[p0, 'ratio_industria_servicios'], 1)} veces en 1986–1990 y {n(DSC.loc[p1, 'ratio_industria_servicios'], 1)} "
+  f"en 2021–2025) y, medido en jornadas, la distancia incluso crece (de {n(J_.loc[p0, 'industria'] / J_.loc[p0, 'servicios'], 1)} a "
+  f"{n(J_.loc[p1, 'industria'] / J_.loc[p1, 'servicios'], 1)} veces), porque las huelgas industriales son más largas. Lo que sí cambia de verdad es la construcción: "
+  f"de {n(R_.loc[p0, 'construccion'], 0)} participaciones por 1.000 afiliados a {n(R_.loc[p1, 'construccion'], 0)}. Su desaparición de la huelga, no el empleo, "
+  f"explica buena parte del resto. Aun así, los servicios siguen por debajo de su peso en el empleo (índice {n(I_.loc[p1, 'servicios'], 2)}), aunque cada vez más cerca "
+  f"(era {n(I_.loc[p0, 'servicios'], 2)}).\n")
+w("**En los últimos años sí hay un cambio de sujeto.** La estadística de conflictos excluye desde 2017 las huelgas de sector estatales, que se concentran en los "
+  "servicios (educación, sanidad). La Seguridad Social sí las recoge, y con ella el cuadro de 2012–2025 es distinto:\n")
+w(tabla(["Periodo", "Industria: part./1.000 afiliados", "Servicios: part./1.000", "Industria ÷ servicios (participaciones)", "Industria ÷ servicios (jornadas)"],
+        [[i, n(r_.part_por_1000_industria, 1), n(r_.part_por_1000_servicios, 1), n(r_.ratio_part_industria_servicios, 2), n(r_.ratio_jorn_industria_servicios, 1)]
+         for i, r_ in CSS.iterrows()]))
+w("*Fuente: afiliados a la Seguridad Social en huelgas ordinarias por gran sector (HUE-SS-E2, CNAE 2025 reclasificada) entre afiliados del Régimen General y "
+  "Minería del Carbón del sector.*\n")
+w(f"Los servicios pasan de {n(CSS.iloc[0].part_por_1000_servicios, 1)} a {n(CSS.iloc[-1].part_por_1000_servicios, 1)} participaciones por 1.000 afiliados, mientras la "
+  f"industria se mantiene en torno a 20, y la distancia entre ambos se reduce de {n(CSS.iloc[0].ratio_part_industria_servicios, 1)} a "
+  f"{n(CSS.iloc[-1].ratio_part_industria_servicios, 2)} veces. Es decir: **el dominio de los servicios en la huelga se explica sobre todo por el peso de su empleo, "
+  f"pero en 2021–2025 los trabajadores de los servicios (sobre todo de la educación y la sanidad) paran casi tanto como los de la industria**, algo que no ocurría en 2012–2020. "
+  f"En días de huelga, la industria sigue muy por delante.\n")
+w("**Límites.** La afiliación no incluye a los funcionarios de Clases Pasivas (buena parte del profesorado y de la Administración que ingresó antes de 2011), pero sus "
+  "huelgas sí se cuentan: eso sobrestima la tasa de los servicios, sobre todo antes de 2011, y hace que el cambio de sujeto real sea, si acaso, algo mayor del que "
+  "aquí se mide. Se excluye el sector agrario porque sus asalariados estaban fuera del Régimen General hasta 2012.\n")
 w(fig("g12_educacion_sanidad_ss_2019_2026"))
 sec = d["ss_sector"]
 filas = []

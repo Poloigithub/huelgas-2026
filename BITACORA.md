@@ -57,3 +57,12 @@ Registro de cómo se ha hecho este análisis: qué se pidió, qué se hizo, qué
 - Revisión en navegador: se pulsaron todos los botones (48 vistas) comprobando que no hay errores ni titulares vacíos, y se revisó la versión móvil (etiquetas largas recortadas con el nombre completo en el tooltip, hitos sin texto en pantallas estrechas).
 - Reproducibilidad: `analisis/ejecutar_todo.sh` descarga y regenera todo desde cero.
 - Firma: **@poloi**.
+
+## 2026-12-02 · ¿Crece el sector o cambia quién hace huelga?
+
+- **Pregunta**: ¿el paso de la huelga a los servicios se debe a que ha crecido su empleo o a que ha cambiado quién hace huelga?
+- **Denominador**: afiliación por sector del banco de series. La serie actual empieza en 1995; para 1986–1994 se usa la hoja AFI-2 del fichero CNAE-93 (mismo régimen, por rama, desde 1985).
+- **Error encontrado y corregido**: el primer contraste en los años de solape daba diferencias del 4–10 % porque varias ramas estaban mal asignadas («Construcción de maquinaria» a construcción; venta de vehículos y alquiler a industria; agua a servicios). Corregido, las diferencias bajan a menos del 2 % en industria y servicios.
+- **Resultado**: 28 de los 36 puntos que ganan los servicios entre los huelguistas se deben al empleo. Las tasas caen casi igual en industria y servicios, y la industria sigue haciendo el doble de huelga por afiliado. Pero con la Seguridad Social (2012–2025), que incluye las huelgas de sector estatales, los servicios casi alcanzan a la industria en 2021–2025.
+- **Corrección de redacción**: se limitó a 2012–2020 la frase «algo que no ocurría antes», porque en conflictos de 1996–2000 la ratio industria/servicios también estaba cerca de 1.
+- Nuevo gráfico (g40), sección 3.1 del informe y dos vistas nuevas en la sección 7 de la web.

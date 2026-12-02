@@ -22,9 +22,10 @@ Requisitos: Python 3.9 o superior, `curl` y `openssl`. El script crea un entorno
 | 7 | `scripts/extraer_sexo.py` | Cruces por sexo (edad, nacionalidad, contrato, sector) 2018–2026 | `series/20` |
 | 8 | `scripts/extraer_cnae93.py` | Sectores y ramas 1986–2008 | `series/26` |
 | 9 | `scripts/tasas.py` | Tasas por grupo con afiliación como denominador y calibración con las oficiales | `series/23` a `25` |
+| 9a | `scripts/tasas_sector_largo.py` | Tasas de huelga por gran sector 1986–2025 y descomposición empleo / tasas | `series/31` a `34` |
 | 9b | `scripts/hitos_boe.py` | Normas marcadas como hitos; con `--verificar` comprueba cada identificador en boe.es | `series/27` |
 | 10 | `scripts/validar.py` | 108 cifras de control y 197 controles de coherencia | informe en pantalla |
-| 11 | `scripts/graficos.py` | 39 gráficos PNG (incluye `graficos_perfil.py`, `graficos_sexo.py` y `graficos_periodos.py`) | `informe/graficos/`, `series/19`, `21`, `22`, `28` a `30` |
+| 11 | `scripts/graficos.py` | 40 gráficos PNG (incluye `graficos_perfil.py`, `graficos_sexo.py` y `graficos_periodos.py`) | `informe/graficos/`, `series/19`, `21`, `22`, `28` a `30` |
 | 12 | `scripts/informe.py` | Informe en Markdown | `informe/informe-huelgas.md` |
 | 13 | `scripts/presentacion.py` | Presentación de 25 diapositivas 16:9 | `informe/informe-huelgas.pdf` |
 | 14 | `scripts/datos_web.py` | Datos de la web | `../data/huelgas.json` |
@@ -53,5 +54,6 @@ Módulos auxiliares: `leer.py` (lectura de .xls y .xlsx), `tabla.py` (búsqueda 
 | `26`, `28`, `29` | Sectores y actividades desde 1986 (anual y por periodos) |
 | `27_hitos_boe.csv` | Normas marcadas como hitos, con enlace al BOE |
 | `30_tasas_actividad_2019_2026.csv` | Jornadas por 1.000 afiliados por grupo de actividad |
+| `31` a `34` | Afiliación por sector 1986–2025, tasas por sector y periodo, descomposición y contraste con la Seguridad Social |
 
 La metodología completa está en [`../METODOLOGIA.md`](../METODOLOGIA.md).

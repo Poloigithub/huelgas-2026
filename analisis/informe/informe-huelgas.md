@@ -509,6 +509,62 @@ Medido así, en proporción a su plantilla, **el metal es el sector más huelgu�
 
 La serie larga confirma el cambio de fondo: la industria reunía el 52 % de los huelguistas en 1991–1995 y el 24 % en 2021–2026; los servicios pasan del 38 % al 74 %. La construcción, que llegó al 29 % en 1996–2000, casi desaparece desde 2011. La educación multiplica su peso por 3,7 desde finales de los ochenta.
 
+### 3.1. ¿Crece el sector o cambia quién hace huelga?
+
+El paso de la huelga a los servicios puede deberse a dos cosas: a que hay muchos más trabajadores en los servicios (efecto empleo) o a que los trabajadores de los servicios hacen más huelga que antes en comparación con los de la industria (cambio de sujeto). Para separarlas se divide a los huelguistas de cada sector entre sus afiliados a la Seguridad Social.
+
+![El paso a los servicios se debe sobre todo al empleo: con las tasas de 1986–1990, el cambio de empleo los habría llevado al 67 % de los huelguistas (75 % real)](graficos/g40_sector_tasas_descomposicion.png)
+
+*Fuente: MITES, Estadística de Huelgas y Cierres Patronales (conflictos desarrollados). Participantes en huelgas ordinarias (banco de series CNAE-93 hasta 1999; monografías 2000–2025) por cada 1.000 afiliados del Régimen General y Minería del Carbón del sector (banco de series de afiliación: AFI-2 por rama CNAE-93 hasta 2008, serie por sector CNAE-2009 desde 2009). Sin el sector agrario.* *«Solo cambia el empleo»: tasas de 1986–1990 y pesos reales en la afiliación. «Solo cambian las tasas»: pesos de 1986–1990 y tasas reales. Los funcionarios de Clases Pasivas no están en la afiliación, lo que sobrestima algo la tasa de los servicios, sobre todo antes de 2011.*
+
+**Tabla 5b. Empleo y tasa de huelga por sector (conflictos, huelgas ordinarias, sin el sector agrario)**
+
+| Periodo | Industria: % de afiliados | Servicios: % de afiliados | Construcción: % de afiliados | Industria: part./1.000 afiliados | Servicios: part./1.000 | Construcción: part./1.000 | Industria ÷ servicios | Índice de representación de los servicios |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1986–1990 | 32,8 % | 56,6 % | 10,7 % | 236,9 | 116,1 | 240,1 | 2,0 | 0,69 |
+| 1991–1995 | 26,8 % | 63,0 % | 10,2 % | 204,9 | 67,8 | 61,2 | 3,0 | 0,65 |
+| 1996–2000 | 22,7 % | 67,0 % | 10,4 % | 85,4 | 71,0 | 279,9 | 1,2 | 0,74 |
+| 2001–2005 | 19,1 % | 68,6 % | 12,2 % | 80,5 | 19,1 | 76,0 | 4,2 | 0,51 |
+| 2006–2010 | 16,3 % | 72,5 % | 11,3 % | 72,7 | 18,9 | 55,0 | 3,8 | 0,60 |
+| 2011–2015 | 15,0 % | 79,1 % | 5,9 % | 38,0 | 18,1 | 5,7 | 2,1 | 0,89 |
+| 2016–2020 | 14,2 % | 80,1 % | 5,7 % | 37,1 | 13,5 | 1,5 | 2,8 | 0,83 |
+| 2021–2025 | 13,5 % | 80,4 % | 6,1 % | 27,8 | 14,7 | 2,9 | 1,9 | 0,93 |
+
+*Fuente: participantes en huelgas ordinarias (conflictos: banco de series CNAE-93 hasta 1999, monografías 2000–2025) por cada 1.000 afiliados-año del Régimen General y Minería del Carbón del mismo sector (banco de series de afiliación: hoja AFI-2 por rama CNAE-93, agregada a sectores, hasta 2008; serie por sector CNAE-2009 desde 2009). En los años de solape (1995–2008) las dos series de afiliación difieren menos de un 2 % en industria y servicios y un 4–5 % en construcción. Índice de representación: peso entre los huelguistas ÷ peso en la afiliación.*
+
+**Tabla 5c. Descomposición del peso de los servicios entre los huelguistas**
+
+| Periodo | Real | Si solo cambiara el empleo | Si solo cambiaran las tasas |
+|---|---:|---:|---:|
+| 1986–1990 | 38,9 % | 38,9 % | 38,9 % |
+| 1991–1995 | 41,2 % | 45,4 % | 34,2 % |
+| 1996–2000 | 49,5 % | 49,7 % | 40,9 % |
+| 2001–2005 | 34,7 % | 51,6 % | 23,8 % |
+| 2006–2010 | 43,2 % | 56,2 % | 26,5 % |
+| 2011–2015 | 70,3 % | 65,0 % | 43,9 % |
+| 2016–2020 | 66,8 % | 66,3 % | 38,2 % |
+| 2021–2025 | 75,0 % | 66,7 % | 46,9 % |
+
+*«Si solo cambiara el empleo»: se mantienen las tasas de cada sector de 1986–1990 y se aplica el peso real de cada sector en la afiliación. «Si solo cambiaran las tasas»: se mantiene el peso de cada sector en la afiliación de 1986–1990 y se aplican las tasas reales.*
+
+**A largo plazo, la mayor parte del cambio es efecto empleo.** El peso de los servicios entre los huelguistas sube 36 puntos, del 39 % en 1986–1990 al 75 % en 2021–2025. Si cada sector hubiera mantenido su tasa de huelga de 1986–1990, el crecimiento del empleo en los servicios los habría llevado igualmente al 67 %: 28 de los 36 puntos. Si solo hubieran cambiado las tasas, con el empleo de entonces, habrían llegado al 47 %.
+
+Las tasas de huelga se hunden en los dos grandes sectores casi en la misma proporción: un 88 % en la industria y un 87 % en los servicios. Por cada afiliado, la industria sigue haciendo el doble de huelga que los servicios (2,0 veces en 1986–1990 y 1,9 en 2021–2025) y, medido en jornadas, la distancia incluso crece (de 1,4 a 3,3 veces), porque las huelgas industriales son más largas. Lo que sí cambia de verdad es la construcción: de 240 participaciones por 1.000 afiliados a 3. Su desaparición de la huelga, no el empleo, explica buena parte del resto. Aun así, los servicios siguen por debajo de su peso en el empleo (índice 0,93), aunque cada vez más cerca (era 0,69).
+
+**En los últimos años sí hay un cambio de sujeto.** La estadística de conflictos excluye desde 2017 las huelgas de sector estatales, que se concentran en los servicios (educación, sanidad). La Seguridad Social sí las recoge, y con ella el cuadro de 2012–2025 es distinto:
+
+| Periodo | Industria: part./1.000 afiliados | Servicios: part./1.000 | Industria ÷ servicios (participaciones) | Industria ÷ servicios (jornadas) |
+|---|---:|---:|---:|---:|
+| 2012–2015 | 20,6 | 9,7 | 2,12 | 5,0 |
+| 2016–2020 | 13,9 | 9,2 | 1,51 | 2,7 |
+| 2021–2025 | 19,7 | 15,7 | 1,25 | 3,4 |
+
+*Fuente: afiliados a la Seguridad Social en huelgas ordinarias por gran sector (HUE-SS-E2, CNAE 2025 reclasificada) entre afiliados del Régimen General y Minería del Carbón del sector.*
+
+Los servicios pasan de 9,7 a 15,7 participaciones por 1.000 afiliados, mientras la industria se mantiene en torno a 20, y la distancia entre ambos se reduce de 2,1 a 1,25 veces. Es decir: **el dominio de los servicios en la huelga se explica sobre todo por el peso de su empleo, pero en 2021–2025 los trabajadores de los servicios (sobre todo de la educación y la sanidad) paran casi tanto como los de la industria**, algo que no ocurría en 2012–2020. En días de huelga, la industria sigue muy por delante.
+
+**Límites.** La afiliación no incluye a los funcionarios de Clases Pasivas (buena parte del profesorado y de la Administración que ingresó antes de 2011), pero sus huelgas sí se cuentan: eso sobrestima la tasa de los servicios, sobre todo antes de 2011, y hace que el cambio de sujeto real sea, si acaso, algo mayor del que aquí se mide. Se excluye el sector agrario porque sus asalariados estaban fuera del Régimen General hasta 2012.
+
 ![Casi la mitad de quienes hicieron huelga en 2026 trabaja en la educación; con la sanidad suman el 64 %](graficos/g12_educacion_sanidad_ss_2019_2026.png)
 
 *Fuente: MITES, Estadística de Huelgas y Cierres Patronales (afiliados a la Seguridad Social en huelga). Incluye huelgas generales. Educación = división 85; sanidad y servicios sociales = divisiones 86 a 88. 2026: enero–octubre.*

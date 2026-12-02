@@ -52,4 +52,9 @@ for nombre, (cla, lg, tgeo, extra) in consultas.items():
     get(AF + f"&SELCLA=000000000000{cla}&LGRUPOS=%20%20%20%20%20%20%20{lg}&TIENEGEO={tgeo}&{extra}&{meses}",
         f"{D}/afiliacion/{nombre}.htm")
 get("https://expinterweb.mites.gob.es/series/pdf/60-FyN.pdf", f"{D}/afiliacion/60-FyN.pdf")
+# afiliación por sector: fichero CNAE-93 (hoja AFI-2, Régimen General y Minería del Carbón por rama, 1985-2008)
+# y serie actual por sector del mismo régimen (1995-2025)
+get("https://expinterweb.mites.gob.es/series/60.xls", f"{D}/afiliacion/60_CNAE93.xls")
+get(AF + "&SELCLA=0000000000003&LGRUPOS=%20%20%20%20%20%20%202&TIENEGEO=N&SEL1RES=936"
+    "&SEL2RES=6&SEL2RES=164&SEL2RES=7&SEL2RES=166&SEL2RES=9&" + an(1995, 2025) + f"&{meses}", f"{D}/afiliacion/sector_936_1995_2025.htm")
 print("hecho")

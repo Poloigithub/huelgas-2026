@@ -196,6 +196,31 @@
     const P = Object.fromEntries(D.periodos_1986.map(r => [r.clave, r]));
     const per = Object.keys(D.periodos_1986[0]).filter(k => k !== "clave");
     let svg, tit;
+    const SE = D.sector_empleo, perE = SE.descomposicion.map(r => r.periodo);
+    if (st.vista === "tasas") {
+      const tv = (sec) => perE.map(p => SE.tasas.find(r => r.periodo === p && r.sector === sec).part_por_1000);
+      svg = G.barras(g, { categorias: perE, f: v => fmt(v, 0), etiquetas: "total", alto: 380, unidad: "Participaciones en huelga por cada 1.000 afiliados",
+        series: [{ nombre: "Industria", valores: tv("industria"), color: C.negro }, { nombre: "Servicios", valores: tv("servicios"), color: C.rojo },
+                 { nombre: "Construcción", valores: tv("construccion"), color: C.gris }] });
+      const d0 = SE.descomposicion[0], d1 = ult(SE.descomposicion);
+      return { svg, titulo: `Por cada afiliado, la industria sigue haciendo el doble de huelga que los servicios (${fmt(d0.ratio_industria_servicios, 1)} veces en 1986–1990, ${fmt(d1.ratio_industria_servicios, 1)} en 2021–2025)`,
+        figs: [], leyenda: [{ nombre: "Industria", color: C.negro }, { nombre: "Servicios", color: C.rojo }, { nombre: "Construcción", color: C.gris }],
+        fuente: FUENTE_C + " Participantes en huelgas ordinarias por cada 1.000 afiliados-año del Régimen General y Minería del Carbón del sector (banco de series de afiliación: AFI-2 por rama CNAE-93 hasta 2008; serie por sector CNAE-2009 desde 2009). Sin el sector agrario. Los funcionarios de Clases Pasivas no están en la afiliación." };
+    }
+    if (st.vista === "descomposicion") {
+      const x = perE.map((_, i) => i), d = SE.descomposicion;
+      svg = G.lineas(g, { x, xEtiqueta: i => perE[i], f: v => pct(v, 0), max: 100, alto: 380,
+        series: [{ nombre: "Real", valores: d.map(r => r.real), color: C.rojo, ancho: 2.8 },
+                 { nombre: "Si solo cambiara el empleo", valores: d.map(r => r.solo_empleo), color: C.negro, discontinua: true, sinMarcas: true },
+                 { nombre: "Si solo cambiaran las tasas", valores: d.map(r => r.solo_tasas), color: C.grisc, sinMarcas: true }] });
+      const d0 = d[0], d1 = ult(d);
+      return { svg, titulo: `El paso a los servicios se debe sobre todo al empleo: con las tasas de 1986–1990, el cambio de empleo explica ${fmt(d1.solo_empleo - d0.solo_empleo)} de los ${fmt(d1.real - d0.real)} puntos que ganan`,
+        figs: [{ n: pct(d1.real, 0), t: "de los huelguistas son de servicios en 2021–2025 (39 % en 1986–1990)", c: C.rojo },
+               { n: pct(d1.solo_empleo, 0), t: "si solo hubiera cambiado el empleo" }, { n: pct(d1.solo_tasas, 0), t: "si solo hubieran cambiado las tasas" }],
+        leyenda: [{ nombre: "Peso real de los servicios entre los huelguistas", color: C.rojo, linea: true }, { nombre: "Si solo cambiara el empleo (tasas de 1986–1990)", color: C.negro, disc: true },
+                  { nombre: "Si solo cambiaran las tasas (empleo de 1986–1990)", color: C.grisc, linea: true }],
+        fuente: FUENTE_C + " Huelgas ordinarias, sin el sector agrario. Peso de cada sector = tasa × peso en la afiliación, normalizado. Afiliación del Régimen General y Minería del Carbón por sector (banco de series del MITES)." };
+    }
     if (st.vista === "sectores") {
       const capas = [["servicios", C.rojo], ["industria", C.negro], ["construccion", C.gris], ["agrario", C.grisc]];
       svg = G.barras(g, { categorias: per, apiladas: true, f: v => pct(v, 0), max: 100, alto: 380, etiquetas: "todas",

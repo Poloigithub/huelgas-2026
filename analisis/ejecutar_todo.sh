@@ -14,6 +14,7 @@ $PY scripts/extraer_perfil.py
 $PY scripts/extraer_sexo.py
 $PY scripts/extraer_cnae93.py
 $PY scripts/tasas.py
+$PY scripts/tasas_sector_largo.py
 $PY scripts/hitos_boe.py
 $PY scripts/validar.py
 $PY scripts/graficos.py

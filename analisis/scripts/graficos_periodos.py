@@ -247,3 +247,37 @@ heat_tasa(cc_, "g39_tasa_ccaa_2019_2026",
           "HUE-SS-III de 2022–2025 y HUE-SS-4 de 2026)." + FUENTE_AFI + " 2026: enero–octubre.",
           "Ordenadas por la media de 2019–2026. El color satura en 200.",
           [str(c) if c < 2026 else "2026*" for c in cc_.columns])
+
+# ---- g40 ¿crece el sector o cambia quien hace huelga? (tasas por sector y descomposición)
+TSP = pd.read_csv(os.path.join(SER, "32_tasas_sector_periodos.csv"))
+DSC = pd.read_csv(os.path.join(SER, "33_descomposicion_sector.csv")).set_index("periodo")
+pers = list(DSC.index)
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(12, 5.4))
+fig.subplots_adjust(left=0.07, right=0.86, top=0.86, bottom=0.17, wspace=0.42)
+xi = np.arange(len(pers))
+for sec, col, nom in (("industria", NEGRO, "Industria"), ("servicios", ROJO, "Servicios"), ("construccion", GRIS, "Construcción")):
+    v = TSP[TSP.sector == sec].set_index("periodo").loc[pers, "part_por_1000"].values
+    a1.plot(xi, v, color=col, lw=2.2, marker="o", ms=4.5, markeredgecolor="white")
+    a1.annotate(f"{nom}: {es(v[-1], 0)}", (xi[-1], v[-1]), xytext=(6, 0), textcoords="offset points", va="center", fontsize=10.5,
+                color=col if col != GRIS else NEGRO, fontweight="bold")
+a1.set_yscale("log")
+a1.yaxis.set_major_formatter(mt.FuncFormatter(lambda v, _: es(v)))
+a1.set_title("Participaciones en huelga por cada 1.000 afiliados\n(escala logarítmica)", fontsize=12, fontweight="bold", loc="left", color=NEGRO)
+for nom, col, ls, lw in (("real", ROJO, "-", 2.6), ("solo_empleo", NEGRO, "--", 1.8), ("solo_tasas", GRIS, ":", 1.8)):
+    v = DSC[nom].values
+    a2.plot(xi, v, color=col, ls=ls, lw=lw, marker="o" if ls == "-" else None, ms=4.5, markeredgecolor="white")
+    etq = {"real": "Real", "solo_empleo": "Solo cambia\nel empleo", "solo_tasas": "Solo cambian\nlas tasas"}[nom]
+    a2.annotate(f"{etq}: {es(v[-1], 0)} %", (xi[-1], v[-1]), xytext=(6, 0), textcoords="offset points", va="center", fontsize=10.5,
+                color=col if col != GRIS else NEGRO, fontweight="bold" if nom == "real" else "normal")
+a2.set_ylim(0, 100)
+a2.yaxis.set_major_formatter(mt.FuncFormatter(pct))
+a2.set_title("Peso de los servicios entre los huelguistas", fontsize=12, fontweight="bold", loc="left", color=NEGRO)
+for ax_ in (a1, a2):
+    ax_.set_xticks(xi, [p.replace("–", "–\n") for p in pers], fontsize=9.5)
+    ax_.set_xlim(-0.3, len(pers) - 0.4)
+guardar(fig, "g40_sector_tasas_descomposicion",
+        f"El paso a los servicios se debe sobre todo al empleo: con las tasas de 1986–1990, el cambio de empleo los habría llevado al {es(DSC['solo_empleo'].iloc[-1])} % de los huelguistas ({es(DSC['real'].iloc[-1])} % real)",
+        FUENTE_C + " Participantes en huelgas ordinarias (banco de series CNAE-93 hasta 1999; monografías 2000–2025) por cada 1.000 afiliados del Régimen "
+        "General y Minería del Carbón del sector (banco de series de afiliación: AFI-2 por rama CNAE-93 hasta 2008, serie por sector CNAE-2009 desde 2009). Sin el sector agrario.",
+        "«Solo cambia el empleo»: tasas de 1986–1990 y pesos reales en la afiliación. «Solo cambian las tasas»: pesos de 1986–1990 y tasas reales. "
+        "Los funcionarios de Clases Pasivas no están en la afiliación, lo que sobrestima algo la tasa de los servicios, sobre todo antes de 2011.")

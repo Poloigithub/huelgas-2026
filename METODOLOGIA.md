@@ -56,6 +56,7 @@ El servidor de mites.gob.es no envía el certificado intermedio de la FNMT («AC
 | Provincia | Seguridad Social | 2022 | oct 2026 |
 | Tasas por 1.000 afiliados (oficiales) | Seguridad Social | 2026 | oct 2026 |
 | Tasas por grupo (cálculo propio) | Seguridad Social + afiliación | 2012 | oct 2026 |
+| Tasas por gran sector (cálculo propio) | Conflictos + afiliación | 1986 | 2025 |
 
 No hay datos descargables anteriores a 1982. **Ninguna de las dos estadísticas recoge la ocupación o profesión.**
 
@@ -108,6 +109,20 @@ La estadística solo publica tasas por 1.000 afiliados para 2026. Para el resto 
 Como el denominador reproduce el oficial, las tasas de 2012–2025 son comparables con las de 2026.
 
 - **Límites**: la afiliación por edad solo existe en tramos de 16–19, 20–24, 25–54 y 55 y más (por eso las tasas de jóvenes son de 16 a 24 años); la afiliación por división solo incluye el Régimen General y Minería del Carbón y el Mar (por eso no se calcula la tasa del grupo agrario). Las tasas por actividad de 2026 son las oficiales de HUE-SS-6, agregadas por grupo.
+
+## 5 bis. ¿Crece el sector o cambia quién hace huelga?
+
+Para saber si el paso de la huelga de la industria a los servicios se debe al crecimiento del empleo en los servicios o a un cambio en quién hace huelga, se calcula la **tasa de huelga de cada gran sector** y se **descompone** el peso de los servicios entre los huelguistas (`scripts/tasas_sector_largo.py`).
+
+- **Numerador**: participantes y jornadas en huelgas ordinarias por gran sector (conflictos desarrollados), 1986–2025: fichero CNAE-93 del banco de series hasta 1999 y monografías desde 2000.
+- **Denominador**: afiliados del Régimen General y Minería del Carbón por sector, media anual de datos mensuales. 1986–2008: hoja AFI-2 del fichero CNAE-93 de afiliación del banco de series (`60.xls`), por rama, agregada a sectores con el mismo criterio de la CNAE-93 (secciones C, D y E = industria, incluidas energía y agua). 2009–2025: serie «Regímenes y sector de actividad» (CNAE-2009). En los años de solape (1995–2008) las dos fuentes difieren menos de un 2 % en industria y servicios y un 4–5 % en construcción.
+- **Sin el sector agrario**: sus asalariados estuvieron fuera del Régimen General hasta 2012 y su peso en la huelga es mínimo.
+- **Tasa** = participantes del periodo ÷ afiliados-año del periodo × 1.000 (periodos de cinco años).
+- **Descomposición**: el peso de los servicios entre los huelguistas es tasa × peso en la afiliación, normalizado entre sectores. Se calculan dos contrafactuales: con las tasas de 1986–1990 y el empleo real («si solo cambiara el empleo») y con el empleo de 1986–1990 y las tasas reales («si solo cambiaran las tasas»).
+- **Contraste con la Seguridad Social (2012–2025)**: afiliados en huelgas ordinarias por gran sector (HUE-SS-E2) entre los mismos denominadores. Esta fuente sí incluye las huelgas de sector estatales que la estadística de conflictos excluye desde 2017.
+- **Límite**: los funcionarios de Clases Pasivas no están en la afiliación pero sus huelgas sí se cuentan, lo que sobrestima la tasa de los servicios, sobre todo antes de 2011. Por eso el cambio de sujeto real sería, si acaso, algo mayor del que se mide.
+
+Resultado: de los 36 puntos que gana el peso de los servicios entre los huelguistas (del 39 % en 1986–1990 al 75 % en 2021–2025), 28 se explican por el empleo. Las tasas caen casi igual en la industria (−88 %) y en los servicios (−87 %), y la industria sigue haciendo el doble de huelga por afiliado. En la Seguridad Social, en cambio, la distancia entre industria y servicios se reduce de 2,1 a 1,25 veces entre 2012–2015 y 2021–2025.
 
 ## 6. Comprobaciones
 

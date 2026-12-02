@@ -271,5 +271,12 @@
   "titular": "El País Vasco encabeza la intensidad huelguística en 6 de los 8 años; de media le siguen Cantabria, Navarra y Galicia",
   "fuente": "Fuente: MITES, Estadística de Huelgas y Cierres Patronales (afiliados a la Seguridad Social en huelga). Jornadas no trabajadas por cada 1.000 afiliados, con huelgas generales (HUE-SS-R3 de diciembre de 2019–2021, HUE-SS-III de 2022–2025 y HUE-SS-4 de 2026). Denominador: afiliados por cuenta ajena (Régimen General y Minería del Carbón, sistemas especiales Agrario y de Empleados del Hogar y Mar por cuenta ajena), media de los datos a último día de cada mes (banco de series del MITES, Afiliación de trabajadores al Sistema de la Seguridad Social). 2026: enero–octubre.",
   "nota": "Ordenadas por la media de 2019–2026. El color satura en 200."
+ },
+ {
+  "id": "g40_sector_tasas_descomposicion",
+  "png": "graficos/g40_sector_tasas_descomposicion.png",
+  "titular": "El paso a los servicios se debe sobre todo al empleo: con las tasas de 1986–1990, el cambio de empleo los habría llevado al 67 % de los huelguistas (75 % real)",
+  "fuente": "Fuente: MITES, Estadística de Huelgas y Cierres Patronales (conflictos desarrollados). Participantes en huelgas ordinarias (banco de series CNAE-93 hasta 1999; monografías 2000–2025) por cada 1.000 afiliados del Régimen General y Minería del Carbón del sector (banco de series de afiliación: AFI-2 por rama CNAE-93 hasta 2008, serie por sector CNAE-2009 desde 2009). Sin el sector agrario.",
+  "nota": "«Solo cambia el empleo»: tasas de 1986–1990 y pesos reales en la afiliación. «Solo cambian las tasas»: pesos de 1986–1990 y tasas reales. Los funcionarios de Clases Pasivas no están en la afiliación, lo que sobrestima algo la tasa de los servicios, sobre todo antes de 2011."
  }
 ]

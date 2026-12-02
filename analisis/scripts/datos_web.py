@@ -74,6 +74,11 @@ J["actividad_tasa"] = tc.round(2).to_dict("records")
 per = rd("29_conf_actividad_por_periodos.csv").rename(columns={"Unnamed: 0": "clave"})
 J["periodos_1986"] = per.round(2).to_dict("records")
 
+# 5b. ¿crece el sector o cambia quién hace huelga? (tasas por sector y descomposición)
+J["sector_empleo"] = {"tasas": rd("32_tasas_sector_periodos.csv").round(3).to_dict("records"),
+                      "descomposicion": rd("33_descomposicion_sector.csv").round(3).to_dict("records"),
+                      "ss": rd("34_tasas_sector_ss_2012_2025.csv").round(3).to_dict("records")}
+
 # 6. convocantes
 cv = rd("03_convocantes_2000_2025.csv")
 J["convocantes"] = {o: {"anio": q.anio.tolist(), "huelgas": q.pct_huelgas.round(2).tolist(), "participantes": q.pct_participantes.round(2).tolist(),
