@@ -27,7 +27,7 @@ SECUENCIA = [
     ("2 · Quién hace huelga", "g37_tasa_actividad_2019_2026"),
     ("2 · Quién hace huelga", "g36_jovenes_tasas_por_sexo_2018_2026"),
     ("3 · Sectores", "g11_industria_servicios_2000_2026"),
-    ("3 · Sectores", "g13_educacion_sanidad_conflictos_2000_2026"),
+    ("3 · Sectores", "g40_sector_tasas_descomposicion"),
     ("4 · Convocantes", "g15_comites_2000_2025"),
     ("4 · Convocantes", "g14_convocantes_2000_2025"),
     ("5 · Motivos y ámbito", "g16_motivos_2000_2026"),
@@ -74,13 +74,13 @@ def diapo_texto(pdf, seccion, titular, puntos, num, nota=""):
     fig = plt.figure(figsize=(W, H))
     base(fig, seccion, num)
     fig.text(0.045, 0.90, textwrap.fill(titular, 60), fontsize=28, fontweight="bold", color=NEGRO, va="top")
-    y = 0.78
+    y = 0.80
     for i, (neg, txt) in enumerate(puntos, 1):
         fig.text(0.045, y, f"{i}", fontsize=18, color=ROJO, fontweight="bold", va="top")
         fig.text(0.085, y, neg, fontsize=15, color=NEGRO, fontweight="bold", va="top")
         cuerpo = textwrap.fill(txt, 135)
         fig.text(0.085, y - 0.04, cuerpo, fontsize=12.5, color="#333333", va="top", linespacing=1.3)
-        y -= 0.05 + 0.03 * (cuerpo.count("\n") + 1) + 0.022
+        y -= 0.048 + 0.029 * (cuerpo.count("\n") + 1) + 0.012
     if nota:
         fig.text(0.045, 0.035, nota, fontsize=8.5, color=GRIS)
     pdf.savefig(fig)
@@ -106,8 +106,8 @@ with PdfPages(os.path.join(INF, "informe-huelgas.pdf")) as pdf:
          "de huelga ordinaria baten récord en 2026 (1.375.596 hasta octubre, un 81 % más que en 2012)."),
         ("Mujer, de 30 a 49 años, de la educación o la sanidad.", "Las mujeres son el 61,6 % de los participantes (49,1 % de los afiliados). Edad y contrato apenas "
          "cambian; cambia la actividad (educación, sanidad y servicios sociales: del 26 % en 2019 al 64 % en 2026). Los menores de 25 hacen de 2 a 7 veces menos huelga."),
-        ("Del taller al servicio público.", "La industria pasa del 52 % de los huelguistas (1991–1995) al 24 % (2021–2026) y el sector público, del 15 % al 61 %. "
-         "Pero en proporción a su plantilla el metal sigue siendo el más huelguístico en la mitad de los años."),
+        ("Del taller al servicio público, sobre todo por el empleo.", "La industria pasa del 52 % de los huelguistas (1991–1995) al 24 % (2021–2026), pero 28 de los 36 puntos "
+         "que ganan los servicios se deben al crecimiento de su empleo: por afiliado, la industria sigue haciendo el doble de huelga. En 2021–2025, con la Seguridad Social, los servicios ya casi la igualan."),
         ("Comités frente a sindicatos.", "Los comités convocan el 41 % de las huelgas pero reúnen el 10 % de los participantes; CCOO y UGT están en "
          "las huelgas grandes; ELA ya convoca entre el 12 % y el 23 % de las huelgas cada año desde 2017."),
         ("Más convenio, más duración y menos acuerdos.", "La negociación colectiva motiva el 43–54 % de las huelgas desde 2022 y solo el 22 % "
