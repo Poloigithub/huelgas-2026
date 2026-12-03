@@ -73,3 +73,15 @@ Registro de cómo se ha hecho este análisis: qué se pidió, qué se hizo, qué
 - **Nuevo gráfico (g41)** y nueva vista en la web: para cuatro periodos, tres barras que suman 100 %: *Empleo* (reparto de los afiliados), *Esperado* (reparto de los huelguistas si cada sector mantuviera su tasa de 1986–1990) y *Real*. Si «Esperado» y «Real» se parecen, el cambio lo explica el empleo.
 - Ejemplo numérico paso a paso en el informe (sección 3.1), en la web y en la metodología. La diapositiva de sectores usa ahora g41.
 - En pantallas estrechas las etiquetas se abrevian (Emp., Esp., Real) y los porcentajes dentro de las barras se muestran sin el símbolo para que quepan.
+
+## 2026-12-03 · Cambios pedidos en la web
+
+- Título sin años.
+- Sección 1: fondo con los gobiernos en lugar de las normas del BOE, que pasan a ser una opción. Capa aparte con las huelgas generales que la estadística de conflictos no recoge, tomadas de la Seguridad Social, y tabla con la participación en todas las huelgas generales.
+- Al sumar las generales, el titular de jornadas («desde 2005 ningún año llega a 1,6 millones») dejaba de ser cierto: 2012 sube a 2,9 millones con el 29-M y el 14-N. Ahora el titular se calcula y cambia con el botón.
+- **Detalle encontrado**: en la Seguridad Social, la fila «TOTAL» de huelgas generales de cada año es menor que la suma de sus convocatorias, porque cuenta a cada persona una sola vez. Para la capa se suman las convocatorias.
+- Sección 4: explicación de la línea discontinua (referencia de afiliados de 2026).
+- Sección 5: se comprobó que no hay afiliación por sexo y edad en tramos más finos que 25–54; se añade la vista con las tasas oficiales de 2026 por tramos de cinco años.
+- Sección 7: recorrido en cuatro pasos, con un gráfico nuevo de cómo ha cambiado el empleo por sectores (1986–2025) y una explicación de cada vista.
+- Sección 8: comparación de varios convocantes a la vez, con medida y media de tres años.
+- Sección 11: el salto de 2026 se atribuye, por las fechas, a la huelga indefinida de la educación pública valenciana. Comparación con Valencia y Alicante y acumulado mes a mes.

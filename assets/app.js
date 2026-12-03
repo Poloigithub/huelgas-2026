@@ -1,4 +1,4 @@
-/* Web «¿Quién hace huelga en España? 1982–2026» · @poloi
+/* Web «¿Quién hace huelga en España?» · @poloi
    Cada sección tiene un estado (las opciones pulsadas) y una función que dibuja el gráfico y devuelve
    el titular, las cifras destacadas, la leyenda y la fuente. Todas las cifras salen de data/huelgas.json. */
 (async function () {
@@ -22,6 +22,12 @@
   const FUENTE_S = "Fuente: MITES, Estadística de Huelgas y Cierres Patronales (afiliados a la Seguridad Social en huelga).";
   const FUENTE_AFI = " Denominador: afiliados por cuenta ajena (banco de series del MITES), media de datos a último día de mes.";
 
+  // gobiernos (fecha de toma de posesión -> año decimal)
+  const anioDec = f => { const [y, m, d] = f.split("-").map(Number); return y + (m - 1) / 12 + (d - 1) / 365; };
+  const COL_PART = { PSOE: "#fbe3dc", PP: "#e6e9ef", UCD: "#efefef" };
+  const GOB = D.gobiernos.map(gb => ({ x0: anioDec(gb.inicio), x1: gb.fin ? anioDec(gb.fin) : null, t: `${gb.presidente} (${gb.partido})`,
+    corto: gb.presidente, color: COL_PART[gb.partido] }));
+
   // ---------------------------------------------------------------- 1. evolución larga
   R.evolucion = (st, g) => {
     const L = D.larga, x = L.anio, n = x.length;
@@ -29,26 +35,46 @@
     const div = m === "huelgas" ? 1 : 1e6;
     const ordi = L[m].map((v, i) => (v - (L[m + "_gen"][i] || 0)) / div);
     const gen = L[m + "_gen"].map(v => (v || 0) / div);
+    const FALT = Object.fromEntries(D.generales_faltan.map(r => [r.anio, r]));
+    const sumar = st.faltan === "si" && m !== "huelgas";
+    const falt = x.map(a => sumar && FALT[a] ? FALT[a][m] / div : null);
     const f = m === "huelgas" ? (v => fmt(v)) : (v => fmt(v, 1));
+    const series = [{ nombre: "Huelgas ordinarias", valores: ordi, color: C.negro, colorResalte: C.gris }, { nombre: "Huelgas generales", valores: gen, color: C.rojo }];
+    if (sumar) series.push({ nombre: "Generales que esta estadística no recoge (Seguridad Social)", valores: falt, color: "#f2a38c" });
     const svg = G.barras(g, {
       categorias: x, apiladas: true, f, unidad: m === "huelgas" ? "Huelgas desarrolladas" : (m === "jornadas" ? "Millones de jornadas no trabajadas" : "Millones de participantes"),
-      series: [{ nombre: "Huelgas ordinarias", valores: ordi, color: C.negro, colorResalte: C.gris }, { nombre: "Huelgas generales", valores: gen, color: C.rojo }],
-      resaltar: [n - 1], hitos: st.hitos === "si" ? HITOS : [], alto: 400,
-      notaTip: i => (x[i] < 1986 ? "<br><small>Hasta 1985 no se separan las huelgas generales</small>" : "") +
-        (x[i] === 2026 ? "<br><small>2026: enero–agosto, provisional</small>" : "") +
-        (x[i] >= 2017 ? "<br><small>Desde 2017 se excluyen generales y huelgas de sector estatales</small>" : "") });
+      series, resaltar: [n - 1], hitos: st.hitos === "boe" ? HITOS : [], bandas: st.hitos === "gobiernos" ? GOB : [], alto: 420,
+      notaTip: i => (st.hitos === "gobiernos" ? `<br><small>Gobierno: ${GOB.filter(gb => gb.x0 < x[i] + 1 && (gb.x1 ?? 1e9) > x[i]).map(gb => gb.t).join(" → ")}</small>` : "") +
+        (x[i] < 1986 ? "<br><small>Hasta 1985 no se separan las huelgas generales</small>" : "") +
+        (x[i] === 2010 ? "<br><small>El 29-S de 2010 no está en esta estadística ni hay dato de la Seguridad Social (empieza en 2012)</small>" : "") +
+        (FALT[x[i]] && sumar ? `<br><small>Generales añadidas (Seguridad Social): ${FALT[x[i]].convocatorias.join(", ")}</small>` : "") +
+        (x[i] === 2026 ? "<br><small>2026: conflictos enero–agosto; generales de la Seguridad Social enero–octubre. Provisional</small>" : "") +
+        (x[i] >= 2017 ? "<br><small>Desde 2017 la estadística de conflictos excluye generales y huelgas de sector estatales</small>" : "") });
+    const tot = x.map((a, i) => (ordi[i] + gen[i] + (falt[i] || 0)) * div);
+    const maxDesde = a0 => Math.max(...tot.filter((_, i) => x[i] >= a0));
     const tit = {
-      jornadas: "Los grandes picos los marcan las huelgas generales; desde 2005 ningún año llega a 1,6 millones de jornadas",
+      jornadas: sumar
+        ? (() => { const v = maxDesde(2005), a = x[tot.indexOf(v)];
+            return `Los grandes picos los marcan las huelgas generales; desde 2005, el año con más jornadas perdidas es ${a} (${fmt(v / 1e6, 1)} millones), el de ${FALT[a] ? "las generales del " + FALT[a].convocatorias.join(" y el ") : "más huelga"}`; })()
+        : "Los grandes picos los marcan las huelgas generales; desde 2005 ningún año llega a 1,6 millones de jornadas",
       huelgas: `Se convocan menos huelgas: más de 1.000 al año hasta 1993 y entre ${fmt(Math.min(...sumaIdx(L.huelgas, x, 2014, 2025)))} y ${fmt(Math.max(...sumaIdx(L.huelgas, x, 2014, 2025)))} desde 2014`,
       participantes: "Las huelgas generales de 1988, 1992, 1994 y 2002 movilizaron cada una entre 3,8 y 5 millones de participantes"
     }[m];
     const iMax = L.jornadas.indexOf(Math.max(...L.jornadas));
+    const ley = [{ nombre: "Huelgas ordinarias", color: C.negro }, { nombre: "Huelgas generales", color: C.rojo }];
+    if (sumar) ley.push({ nombre: "Generales que esta estadística no recoge (dato de la Seguridad Social)", color: "#f2a38c" });
+    ley.push({ nombre: "2026 (enero–agosto)", color: C.gris });
+    if (st.hitos === "gobiernos") ley.push({ nombre: "Fondo: gobiernos del PSOE", color: COL_PART.PSOE }, { nombre: "del PP", color: COL_PART.PP });
     return { svg, titulo: tit,
       figs: [{ n: fmt(L.jornadas[iMax] / 1e6, 1) + " M", t: `jornadas perdidas en ${x[iMax]}, el máximo de la serie (14-D)` },
              { n: fmt(L.huelgas[x.indexOf(2025)]), t: "huelgas en 2025, frente a 1.551 en 1991" },
              { n: fmt(L.huelgas[n - 1]), t: "huelgas entre enero y agosto de 2026", c: C.rojo }],
-      leyenda: [{ nombre: "Huelgas ordinarias", color: C.negro }, { nombre: "Huelgas generales", color: C.rojo }, { nombre: "2026 (enero–agosto)", color: C.gris }],
-      fuente: FUENTE_C + " Banco de series (1982–1999), monografías anuales (2000–2025) y mensual de agosto de 2026. Las líneas punteadas marcan la fecha de normas en el BOE (referencia temporal, no causa)." };
+      leyenda: ley,
+      explica: m === "huelgas" ? "Las huelgas generales que faltan solo se pueden añadir en participantes y jornadas: la Seguridad Social no cuenta huelgas, sino personas en huelga." : "",
+      fuente: FUENTE_C + " Banco de series (1982–1999), monografías anuales (2000–2025) y mensual de agosto de 2026." +
+        (sumar ? " Capa clara: huelgas generales que la estadística de conflictos no recoge (29-M y 14-N de 2012 y todas desde 2017), con el dato de afiliados a la Seguridad Social en huelga (suma de las convocatorias de cada año); es otra fuente y otro método, por eso va aparte. El 29-S de 2010 no tiene dato en ninguna de las dos." : "") +
+        (st.hitos === "gobiernos" ? " Fondo: presidente del Gobierno desde su toma de posesión (Sánchez, en funciones desde el 30 de noviembre de 2026)." : "") +
+        (st.hitos === "boe" ? " Las líneas punteadas marcan la fecha de normas en el BOE (referencia temporal, no causa)." : "") };
   };
 
   // ---------------------------------------------------------------- 2. Seguridad Social
@@ -142,13 +168,32 @@
       educ_sanidad: `Educación, sanidad y servicios sociales pasan del ${pct(vals[0], 0)} de los huelguistas en 2019 al ${pct(ult(vals), 0)} en 2026`
     }[k];
     return { svg, titulo: tit, figs: [],
-      leyenda: [{ nombre: "Quienes hacen huelga", color: C.rojo, linea: true }, { nombre: "Personas afiliadas, 2026", color: C.negro, disc: true }],
+      explica: `<strong>La línea discontinua es la referencia:</strong> ${k === "edad_media" ? "la edad media" : "el mismo porcentaje"} entre todas las personas afiliadas a la Seguridad Social en 2026 (${I.f(I.ref)}). ` +
+        `Si la línea roja va por encima, ese grupo pesa más entre quienes hacen huelga que en el empleo; si va por debajo, pesa menos. ` +
+        `Es una línea fija porque el Ministerio solo publica estas tasas por rasgo desde 2026.`,
+      leyenda: [{ nombre: "Quienes hacen huelga", color: C.rojo, linea: true }, { nombre: "Personas afiliadas, 2026 (referencia)", color: C.negro, disc: true }],
       fuente: FUENTE_S + " Con huelgas generales. *2018 deducido de las variaciones interanuales publicadas en diciembre de 2019 (sin datos de actividad). 2026: enero–octubre. Edad media estimada con el punto medio de cada tramo de cinco años." };
   };
 
   // ---------------------------------------------------------------- 5. jóvenes, mujeres y hombres
   R.jovenes = (st, g) => {
     const e = st.edad, med = st.medida;
+    if (e === "quinq") {
+      const Q = D.edad_quinq_2026, v = Q.map(r => r[med]);
+      const fq = med === "part100" ? (z => fmt(z, 2)) : (z => fmt(z, 1));
+      const iMax = v.indexOf(Math.max(...v));
+      const svg = G.barras(g, { categorias: Q.map(r => r.tramo), f: fq, etiquetas: "total", alto: 340, resaltar: [iMax], todasEtiquetas: true,
+        unidad: med === "part100" ? "Participaciones por cada 100 afiliados" : "Jornadas por cada 1.000 afiliados",
+        series: [{ nombre: med === "part100" ? "Participaciones por 100 afiliados" : "Jornadas por 1.000 afiliados", valores: v, color: C.negro, colorResalte: C.rojo }],
+        notaTip: i => `<br><small>Participantes: ${fmt(Q[i].participantes)} · Afiliados: ${fmt(Q[i].afiliados)}</small>` });
+      const r25 = Q.find(r => r.tramo === "25–29")[med], r50 = Q.find(r => r.tramo === "50–54")[med];
+      return { svg, titulo: `Dentro del tramo de 25 a 54 años hay mucha diferencia: la huelga alcanza su máximo entre los ${Q[iMax].tramo.replace("–", " y los ")} años y es un ${fmt((1 - r50 / v[iMax]) * 100)} % menor entre los 50 y los 54 (2026)`,
+        figs: [{ n: fq(Q[iMax][med]), t: `de ${Q[iMax].tramo} años, el máximo`, c: C.rojo }, { n: fq(r25), t: "de 25 a 29 años" }, { n: fq(r50), t: "de 50 a 54 años" }],
+        explica: "La afiliación por <strong>sexo y edad</strong> solo se publica en cuatro tramos (16–19, 20–24, 25–54 y 55 y más), por eso las otras vistas usan 25–54. " +
+          "Para ver dentro de ese tramo, esta vista usa las tasas oficiales de 2026 por tramos de cinco años, que el Ministerio publica desde 2026 y sin separar por sexo. 2026: enero–octubre, provisional.",
+        leyenda: [{ nombre: "Tramo con más huelga", color: C.rojo }, { nombre: "Resto", color: C.negro }],
+        fuente: FUENTE_S + " HUE-SS-5, acumulado enero–octubre de 2026, con huelgas generales. Participaciones por 100 afiliados = participantes ÷ afiliados implícitos en la tasa oficial (jornadas ÷ jornadas por 1.000 afiliados)." };
+    }
     const M = D.sexo_edad[`Mujeres, ${e}`], H = D.sexo_edad[`Hombres, ${e}`];
     const mm = M[med], hh = H[med];
     const f = med === "part100" ? (v => fmt(v, 2)) : (v => fmt(v, 1));
@@ -197,6 +242,28 @@
     const per = Object.keys(D.periodos_1986[0]).filter(k => k !== "clave");
     let svg, tit;
     const SE = D.sector_empleo, perE = SE.descomposicion.map(r => r.periodo);
+    const PASOS = {
+      empleo: "<strong>Paso 1. Cómo ha cambiado el empleo.</strong> Antes de mirar la huelga, hay que ver dónde trabaja la gente. Cada barra es un año y reparte a los afiliados por cuenta ajena entre industria, construcción y servicios. La industria y la construcción pierden peso; los servicios pasan a ser cuatro de cada cinco empleos.",
+      sectores: "<strong>Paso 2. Quién hace huelga.</strong> El mismo reparto, pero de los huelguistas. Cada barra suma los participantes de cinco años, porque una sola huelga grande puede mover todo el reparto de un año. Los servicios ganan peso entre los huelguistas, igual que en el empleo.",
+      tasas: "<strong>Paso 3. Huelga por afiliado.</strong> Para quitar el efecto del tamaño de cada sector, se dividen los huelguistas de cada sector entre sus afiliados. Así se ve qué sector hace más huelga en proporción a su plantilla: la industria sigue haciendo el doble que los servicios.",
+      descomposicion: "<strong>Paso 4. ¿Empleo o cambio de sujeto?</strong> Tres barras por periodo: <em>Empleo</em> (reparto de los afiliados), <em>Esperado</em> (cómo se repartirían los huelguistas si cada sector mantuviera su tasa de huelga de 1986–1990) y <em>Real</em>. Si «Esperado» y «Real» se parecen, el cambio lo explica el empleo; la diferencia es lo que ha cambiado quién hace huelga.",
+      actividades: "<strong>Actividades.</strong> Peso de cada actividad entre los huelguistas de cada periodo (más oscuro, más peso). La educación, la sanidad y la Administración ganan; el metal y la construcción pierden."
+    };
+    if (st.vista === "empleo") {
+      const E = D.empleo_sector, an = E.anio;
+      const sh = k => E[k].map((v, i) => v / E.no_agrario[i] * 100);
+      const capas = [["servicios", "Servicios", C.rojo], ["industria", "Industria", C.negro], ["construccion", "Construcción", C.gris]];
+      svg = G.barras(g, { categorias: an, apiladas: true, max: 100, f: v => pct(v, 0), alto: 380,
+        series: capas.map(([k, n, c]) => ({ nombre: n, valores: sh(k), color: c })),
+        notaTip: i => `<br><small>Afiliados: ${fmt(E.no_agrario[i])} (industria ${fmt(E.industria[i])}, construcción ${fmt(E.construccion[i])}, servicios ${fmt(E.servicios[i])})</small>` });
+      const s0 = sh("servicios")[0], s1 = ult(sh("servicios")), i0 = sh("industria")[0], i1 = ult(sh("industria"));
+      return { svg, titulo: `El empleo se ha ido a los servicios: del ${pct(s0, 0)} de los afiliados en ${an[0]} al ${pct(s1, 0)} en ${ult(an)}; la industria baja del ${pct(i0, 0)} al ${pct(i1, 0)}`,
+        figs: [{ n: pct(s1, 0), t: `de los afiliados trabajan en los servicios en ${ult(an)}`, c: C.rojo }, { n: pct(i1, 0), t: `en la industria (${pct(i0, 0)} en ${an[0]})` },
+               { n: fmt(ult(E.no_agrario) / 1e6, 1) + " M", t: `afiliados por cuenta ajena en ${ult(an)}, frente a ${fmt(E.no_agrario[0] / 1e6, 1)} M en ${an[0]}` }],
+        explica: PASOS.empleo,
+        leyenda: capas.map(([, n, c]) => ({ nombre: n, color: c })),
+        fuente: "Fuente: MITES, banco de series de afiliación a la Seguridad Social. Afiliados del Régimen General y Minería del Carbón por sector, media anual de datos mensuales: hoja AFI-2 por rama CNAE-93 (1986–2008) y serie por sector CNAE-2009 (2009–2025). Sin el sector agrario, cuyos asalariados estuvieron fuera del Régimen General hasta 2012. El salto de 2008–2009 es en parte el cambio de clasificación." };
+    }
     if (st.vista === "tasas") {
       const tv = (sec) => perE.map(p => SE.tasas.find(r => r.periodo === p && r.sector === sec).part_por_1000);
       svg = G.barras(g, { categorias: perE, f: v => fmt(v, 0), etiquetas: "total", alto: 380, unidad: "Participaciones en huelga por cada 1.000 afiliados",
@@ -204,7 +271,7 @@
                  { nombre: "Construcción", valores: tv("construccion"), color: C.gris }] });
       const d0 = SE.descomposicion[0], d1 = ult(SE.descomposicion);
       return { svg, titulo: `Por cada afiliado, la industria sigue haciendo el doble de huelga que los servicios (${fmt(d0.ratio_industria_servicios, 1)} veces en 1986–1990, ${fmt(d1.ratio_industria_servicios, 1)} en 2021–2025)`,
-        figs: [], leyenda: [{ nombre: "Industria", color: C.negro }, { nombre: "Servicios", color: C.rojo }, { nombre: "Construcción", color: C.gris }],
+        figs: [], explica: PASOS.tasas, leyenda: [{ nombre: "Industria", color: C.negro }, { nombre: "Servicios", color: C.rojo }, { nombre: "Construcción", color: C.gris }],
         fuente: FUENTE_C + " Participantes en huelgas ordinarias por cada 1.000 afiliados-año del Régimen General y Minería del Carbón del sector (banco de series de afiliación: AFI-2 por rama CNAE-93 hasta 2008; serie por sector CNAE-2009 desde 2009). Sin el sector agrario. Los funcionarios de Clases Pasivas no están en la afiliación." };
     }
     if (st.vista === "descomposicion") {
@@ -236,6 +303,7 @@
         figs: [{ n: pct(fila("2021–2025", "servicios").peso_afiliacion, 0), t: "de los afiliados son de servicios en 2021–2025 (57 % en 1986–1990)" },
                { n: pct(e1.servicios, 0), t: "de los huelguistas serían de servicios si solo hubiera cambiado el empleo" },
                { n: pct(d1.real, 0), t: "son de servicios en realidad", c: C.rojo }],
+        explica: PASOS.descomposicion,
         leyenda: SECS.map(([, n, c]) => ({ nombre: n, color: c })),
         fuente: FUENTE_C + " Huelgas ordinarias, sin el sector agrario. Empleo: afiliados del Régimen General y Minería del Carbón por sector (banco de series del MITES). «Esperado»: se aplica a cada sector su tasa de huelga de 1986–1990 (industria 237, construcción 240 y servicios 116 participaciones por 1.000 afiliados) sobre el empleo de cada periodo. Cada barra suma 100 %." };
     }
@@ -249,7 +317,7 @@
       svg = G.calor(g, { filas: ks.map(k => NOMS[k]), columnas: per, valores: ks.map(k => per.map(p => P[k][p])), vmax: 35, f: v => fmt(v, 0) });
       tit = `La educación pasa del ${pct(P.educacion[per[0]], 0)} de los huelguistas a finales de los ochenta al ${pct(P.educacion[ult(per)], 0)} en 2021–2026; el metal y la construcción pierden peso`;
     }
-    return { svg, titulo: tit, figs: [],
+    return { svg, titulo: tit, figs: [], explica: PASOS[st.vista],
       leyenda: st.vista === "sectores" ? [{ nombre: "Servicios", color: C.rojo }, { nombre: "Industria", color: C.negro }, { nombre: "Construcción", color: C.gris }, { nombre: "Agrario", color: C.grisc }]
         : [{ nombre: "% de los participantes del periodo (satura en 35 %)", color: C.rojo }],
       fuente: FUENTE_C + " Banco de series, fichero CNAE-93 (1986–1999; coincide exactamente con las monografías en 2000–2008), monografías (2000–2025) y mensual de agosto de 2026. Suma de participantes en huelgas ordinarias de cada periodo. Equivalencias CNAE-93 / CNAE-2009 aproximadas en metal y transporte. *2026: enero–agosto." };
@@ -257,16 +325,27 @@
 
   // ---------------------------------------------------------------- 8. convocantes
   const ORG = { comites: "Comités y delegados", CCOO: "CCOO", UGT: "UGT", CGT: "CGT", ELA: "ELA", CIG: "CIG", USO: "USO", otros_sindicatos: "Otros sindicatos" };
+  const COL_ORG = { comites: "#767676", CCOO: "#e8401a", UGT: "#1a1a1a", CGT: "#2b4c7e", ELA: "#2a8c82", CIG: "#c99a2e", USO: "#7a4b8c", otros_sindicatos: "#bdbdbd" };
   R.convocantes = (st, g) => {
-    const o = st.org, Q = D.convocantes[o];
-    const svg = G.lineas(g, { x: Q.anio, f: v => pct(v, 0), max: 100, alto: 340,
-      series: [{ nombre: "% de las huelgas", valores: Q.huelgas, color: C.negro }, { nombre: "% de los participantes", valores: Q.participantes, color: C.rojo }] });
-    const rec = (arr) => media(arr.filter((_, i) => Q.anio[i] >= 2016));
-    const tit = `${ORG[o]}: figura como convocante en el ${pct(rec(Q.huelgas), 0)} de las huelgas, que reúnen el ${pct(rec(Q.participantes), 0)} de los participantes (media de 2016–2025)`;
+    const orgs = st.orgs, m = st.medida, anio = D.convocantes.CCOO.anio;
+    const suav = st.suavizar === "si";
+    const al = o => { const Q = D.convocantes[o]; return anio.map(a => { const i = Q.anio.indexOf(a); return i < 0 ? null : Q[m][i]; }); };
+    const mm3 = v => v.map((z, i) => z == null ? null : media(v.slice(Math.max(0, i - 1), i + 2).filter(y => y != null)));
+    const series = orgs.map(o => ({ nombre: ORG[o], valores: suav ? mm3(al(o)) : al(o), color: COL_ORG[o], ancho: o === "CGT" ? 3 : 2 }));
+    const svg = G.lineas(g, { x: anio, f: v => pct(v, 0), min: 0, alto: 380, series, unidad: { huelgas: "% de las huelgas", participantes: "% de los participantes", jornadas: "% de las jornadas" }[m] });
+    const rec = o => { const Q = D.convocantes[o]; return media(Q[m].filter((_, i) => Q.anio[i] >= 2016)); };
+    const orden = [...orgs].sort((a, b) => rec(b) - rec(a));
+    const que = { huelgas: "de las huelgas", participantes: "de los participantes", jornadas: "de las jornadas perdidas" }[m];
+    const lista = orden.map((o, k) => `${k === 0 ? ORG[o].replace("Comités y delegados", "los comités y delegados") : ORG[o]}, ${k === 0 ? "en el " : ""}${pct(rec(o), 0)}`);
+    const tit = orden.length === 1 ? `${ORG[orden[0]]} figura como convocante en el ${pct(rec(orden[0]), 0)} ${que} (media de 2016–2025)`
+      : `En 2016–2025, ${lista[0]} ${que}; ${lista.slice(1, -1).join("; ")}${lista.length > 2 ? "; y " : " y "}${lista[lista.length - 1]} (media anual)`;
     return { svg, titulo: tit, figs: [],
-      leyenda: [{ nombre: "% de las huelgas", color: C.negro, linea: true }, { nombre: "% de los participantes", color: C.rojo, linea: true }],
+      explica: "Pulsa varios convocantes para compararlos. Una huelga puede tener hasta cuatro convocantes, así que los porcentajes no suman 100." +
+        (m !== "huelgas" && !suav ? " Estos porcentajes saltan mucho de un año a otro porque una sola huelga grande los mueve: «Media de 3 años» lo suaviza." : "") +
+        (suav ? " Cada punto es la media del año, el anterior y el siguiente." : ""),
+      leyenda: orgs.map(o => ({ nombre: ORG[o], color: COL_ORG[o], linea: true })),
       fuente: FUENTE_C + " Cuadro I.7 (2000–2013) y HUE-I.3 (2014–2025). Una huelga puede tener hasta cuatro convocantes: los porcentajes no suman 100." +
-        (o === "CGT" || o === "CIG" ? " CGT y CIG solo se publican por separado desde 2014." : "") + " No hay datos de convocantes en los mensuales de 2026." };
+        (orgs.includes("CGT") || orgs.includes("CIG") ? " CGT y CIG solo se publican por separado desde 2014." : "") + " No hay datos de convocantes en los mensuales de 2026." };
   };
 
   // ---------------------------------------------------------------- 9. motivos y ámbito
@@ -339,7 +418,42 @@
   // ---------------------------------------------------------------- 11. Castellón
   R.castellon = (st, g) => {
     const K = D.castellon;
-    let svg, tit, ley, fuente, figs = [];
+    let svg, tit, ley, fuente, figs = [], explica = "";
+    const V = D.cv2026, PRV = [["Castellón", C.rojo, 3], ["Valencia", C.negro, 1.8], ["Alicante", C.gris, 1.8]];
+    const prov = n => V.provincias.find(r => r.provincia === n);
+    const EDU = "Por las fechas, el salto de 2026 coincide con la <strong>huelga indefinida de la educación pública valenciana</strong> de mayo y junio: en mayo la Comunitat Valenciana pierde " +
+      `${fmt(V.tasa_mes_cv[4], 1)} jornadas por cada 1.000 afiliados, frente a ${fmt(V.tasa_mes_es[4], 1)} en el conjunto de España, y la educación pierde en toda España ${fmt(V.tasa_mes_educ[4], 1)} jornadas por 1.000 afiliados, su máximo del año. ` +
+      "La estadística no cruza provincia y actividad, así que la atribución sale de las fechas, no de un dato directo.";
+    if (st.vista === "mes") {
+      const meses = V.meses.slice(0, V.acum.Castellón.jornadas_acum.length);
+      svg = G.lineas(g, { x: meses.map((_, i) => i + 1), xEtiqueta: i => meses[i - 1].slice(0, 3), f: v => fmt(v, 1), alto: 360, unidad: "Jornadas acumuladas por cada 1.000 afiliados",
+        series: PRV.map(([n, c, w]) => ({ nombre: n, valores: V.acum[n].jornadas_acum.map(j => j / prov(n).afiliados * 1000), color: c, ancho: w })) });
+      const c5 = V.acum.Castellón.jornadas_acum[4], c7 = V.acum.Castellón.jornadas_acum[6], c10 = ult(V.acum.Castellón.jornadas_acum);
+      tit = `Castellón pasa de ${fmt(c5)} jornadas de huelga acumuladas hasta mayo a ${fmt(c7)} hasta julio: el salto llega con la huelga de la educación pública valenciana`;
+      figs = [{ n: fmt(V.tasa_mes_cv[4], 1), t: "jornadas por 1.000 afiliados en mayo en la Comunitat Valenciana", c: C.rojo },
+              { n: fmt(V.tasa_mes_es[4], 1), t: "en el conjunto de España ese mismo mes" },
+              { n: pct((c7 - c5) / c10 * 100, 0), t: "de las jornadas de Castellón de 2026 se suman entre las publicaciones de junio y julio" }];
+      ley = PRV.map(([n, c]) => ({ nombre: n, color: c, linea: true }));
+      explica = EDU + " Cada punto es el acumulado del año tal como se publicó ese mes; las publicaciones posteriores pueden revisarlo un poco.";
+      fuente = FUENTE_S + " HUE-SS-4 de cada publicación mensual de 2026 (acumulado del año, provincia de cotización), con huelgas generales; afiliados implícitos en la tasa oficial de enero–octubre. Tasa mensual de la Comunitat y de España: HUE-SS-8.";
+      return { svg, titulo: tit, figs, leyenda: ley, fuente, explica };
+    }
+    if (st.vista === "provincias") {
+      const ind = [["Participaciones por cada 100 afiliados", r => r.participantes / r.afiliados * 100, 1], ["Jornadas por cada 1.000 afiliados", r => r.jorn1000, 1],
+                   ["Jornadas por participante", r => r.jornadas / r.participantes, 1]];
+      const k = ({ part: 0, jorn: 1, dias: 2 })[st.medidaP || "part"];
+      const orden = ["Castellón", "Valencia", "Alicante"];
+      svg = G.hbarras(g, { etiquetas: orden, f: v => fmt(v, ind[k][2]), colores: [C.rojo, C.negro, C.gris], alto: 200,
+        series: [{ nombre: ind[k][0], valores: orden.map(n => ind[k][1](prov(n))), color: C.negro }] });
+      const c = prov("Castellón"), va = prov("Valencia"), al = prov("Alicante");
+      const pp = r => r.participantes / r.afiliados * 100, dd = r => r.jornadas / r.participantes;
+      tit = `En 2026 Castellón tiene más huelguistas por afiliado que Valencia y Alicante (${fmt(pp(c), 1)} de cada 100, frente a ${fmt(pp(va), 1)} y ${fmt(pp(al), 1)}) y cada uno para más días (${fmt(dd(c), 1)} jornadas, frente a ${fmt(dd(va), 1)} y ${fmt(dd(al), 1)})`;
+      figs = orden.map((n, i) => ({ n: fmt(prov(n).participantes), t: `participantes en ${n} (${fmt(prov(n).jornadas)} jornadas)`, c: i ? C.negro : C.rojo }));
+      ley = [];
+      explica = "Las tres provincias tienen tamaños muy distintos, así que se comparan en proporción a sus afiliados. Cambia la medida con los botones. " + EDU;
+      fuente = FUENTE_S + " HUE-SS-5, acumulado enero–octubre de 2026, provincia de cotización, con huelgas generales. Participaciones por 100 afiliados = participantes ÷ afiliados implícitos en la tasa oficial.";
+      return { svg, titulo: tit, figs, leyenda: ley, fuente, explica };
+    }
     if (st.vista === "huelgas") {
       const n = K.conf.anio.length;
       svg = G.barras(g, { categorias: K.conf.anio, series: [{ nombre: "Huelgas", valores: K.conf.huelgas, color: C.negro, colorResalte: C.gris }], resaltar: [n - 1],
@@ -366,12 +480,13 @@
         { nombre: "C. Valenciana", valores: al(K.tasa_cv), color: C.negro, ancho: 1.6, discontinua: true, sinMarcas: true },
         { nombre: "España", valores: al(K.tasa_es), color: C.negro, ancho: 1.2, sinMarcas: true }], unidad: "Jornadas por cada 1.000 afiliados" });
       const c = K.tasa["Castellón"], es = K.tasa_es;
-      tit = `Castellón estuvo por debajo de la media española en 2022, 2023 y 2025; en 2026 se dispara a ${fmt(ult(c.valor), 1)} jornadas por 1.000 afiliados, más del doble de la media`;
+      tit = `Castellón estuvo por debajo de la media española en 2022, 2023 y 2025; en 2026, con la huelga de la educación pública valenciana, se dispara a ${fmt(ult(c.valor), 1)} jornadas por 1.000 afiliados, más del doble de la media`;
+      explica = EDU;
       ley = [{ nombre: "Castellón", color: C.rojo, linea: true }, { nombre: "Valencia", color: C.gris, linea: true }, { nombre: "Alicante", color: C.grisc, linea: true },
              { nombre: "C. Valenciana", color: C.negro, disc: true }, { nombre: "España", color: C.negro, linea: true }];
       fuente = FUENTE_S + " Provincias desde 2022; comunidad y España desde 2019. Con huelgas generales." + FUENTE_AFI + " 2026: enero–octubre.";
     }
-    return { svg, titulo: tit, figs, leyenda: ley, fuente };
+    return { svg, titulo: tit, figs, leyenda: ley, fuente, explica };
   };
 
   // ---------------------------------------------------------------- 12. dos fuentes
@@ -394,11 +509,26 @@
     if (fg) fg.innerHTML = (out.figs || []).map(f => `<div><div class="fig-n" style="color:${f.c || C.negro}">${f.n}</div><div class="fig-t">${f.t}</div></div>`).join("");
     G.leyenda(s.querySelector(".leyenda"), out.leyenda || []);
     s.querySelector(".fuente").textContent = out.fuente;
+    let ex = s.querySelector(".explica");
+    if (!ex) { ex = document.createElement("p"); ex.className = "explica"; s.querySelector(".graf").before(ex); }
+    ex.innerHTML = out.explica || ""; ex.style.display = out.explica ? "" : "none";
+    s.querySelectorAll(".seg[data-solo]").forEach(seg => { seg.style.display = estado[id].vista === seg.dataset.solo ? "" : "none"; });
   }
   document.querySelectorAll("section.sec[data-graf]").forEach(s => {
     const id = s.id; estado[id] = {};
     s.querySelectorAll(".seg").forEach(seg => {
       const clave = seg.dataset.clave;
+      if (seg.dataset.multi) {   // varias opciones a la vez (al menos una)
+        const lee = () => [...seg.querySelectorAll('[aria-pressed="true"]')].map(b => b.dataset.v);
+        estado[id][clave] = lee();
+        seg.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+          const on = b.getAttribute("aria-pressed") === "true";
+          if (on && lee().length === 1) return;
+          b.setAttribute("aria-pressed", on ? "false" : "true");
+          estado[id][clave] = lee(); G.tipHide(); pinta(id);
+        }));
+        return;
+      }
       const on = seg.querySelector('[aria-pressed="true"]') || seg.querySelector("button");
       estado[id][clave] = on.dataset.v;
       seg.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
@@ -416,6 +546,12 @@
     pinta(id);
   });
   let t0; window.addEventListener("resize", () => { clearTimeout(t0); t0 = setTimeout(() => Object.keys(estado).forEach(pinta), 180); });
+
+  // tabla de huelgas generales (sección 1)
+  const GRANDES = { 1988: " (incluye el 14-D)", 1992: " (incluye el 28-M)", 1994: " (incluye el 27-E)", 2002: " (incluye el 20-J)" };
+  const tb = document.querySelector("#tabla-generales tbody");
+  if (tb) tb.innerHTML = D.generales_tabla.map(r => `<tr class="${r.fuente === "Seguridad Social" ? "ss" : ""}"><td>${r.anio}${r.anio === 2026 ? "*" : ""}</td>` +
+    `<td>${r.fuente === "Conflictos" ? r.huelga + (GRANDES[r.anio] || "") : r.huelga}</td><td class="num">${fmt(r.participantes)}</td><td class="num">${fmt(r.jornadas)}</td><td>${r.fuente}</td></tr>`).join("");
 
   // índice: resalta la sección visible
   const enlaces = [...document.querySelectorAll("nav.indice a")];

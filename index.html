@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>¿Quién hace huelga en España? 1982–2026</title>
+<title>¿Quién hace huelga en España?</title>
 <meta name="description" content="Análisis de la Estadística de Huelgas y Cierres Patronales del Ministerio de Trabajo: quién hace huelga, en qué sectores, convocada por quién y dónde, de 1982 a 2026.">
-<meta property="og:title" content="¿Quién hace huelga en España? 1982–2026">
+<meta property="og:title" content="¿Quién hace huelga en España?">
 <meta property="og:description" content="Perfil de quien hace huelga, sectores, convocantes, territorio y Castellón, con datos del Ministerio de Trabajo.">
 <link rel="stylesheet" href="assets/estilo.css">
 </head>
@@ -32,7 +32,7 @@
 <header class="portada">
   <div class="wrap">
     <div class="firma">Elaborado por <strong>@poloi</strong> <a href="#autoria">usando Claude Opus 5.5</a> · 2 de diciembre de 2026</div>
-    <h1>¿Quién hace huelga en España? <span class="acento">1982–2026</span></h1>
+    <h1>¿Quién hace huelga en España?</h1>
     <p class="entradilla">Análisis de la Estadística de Huelgas y Cierres Patronales del Ministerio de Trabajo y Economía Social (MITES): cuánta huelga se hace, quién la hace, en qué sectores, quién la convoca y dónde. Con una sección fija para la provincia de Castellón.</p>
     <p>Hay cuatro lecturas principales:</p>
     <ul class="lecturas">
@@ -41,7 +41,7 @@
       <li><strong>Quien hace huelga hoy</strong> es sobre todo una mujer de 30 a 49 años, española, con contrato indefinido a jornada completa, que trabaja en la educación o la sanidad. La edad y el contrato apenas cambian con los años; lo que cambia es el sector. Los menores de 25 hacen entre 2 y 7 veces menos huelga que los de 25 a 54.</li>
       <li><strong>Castellón da un salto.</strong> Tras años de baja conflictividad, en 2026 es la tercera provincia de España por intensidad huelguística, tras Álava y Gipuzkoa.</li>
     </ul>
-    <div class="aviso">El análisis usa <strong>dos estadísticas distintas</strong> que no se pueden sumar ni comparar entre sí: los <em>conflictos desarrollados</em>, que comunican las autoridades laborales (desde 1982), y los <em>afiliados a la Seguridad Social en huelga</em> (desde 2012). Cada gráfico indica de cuál sale. Los datos de 2026 son provisionales: conflictos hasta agosto y Seguridad Social hasta octubre. <a href="#metodologia">Metodología completa</a>.</div>
+    <div class="aviso">El análisis usa <strong>dos estadísticas distintas</strong> que no se pueden sumar ni comparar entre sí: los <em>conflictos desarrollados</em>, que comunican las autoridades laborales (desde 1982), y los <em>afiliados a la Seguridad Social en huelga</em> (desde 2012). Cada gráfico indica de cuál sale; la única capa que combina las dos, en la sección 1, va aparte y marcada. Los datos de 2026 son provisionales: conflictos hasta agosto y Seguridad Social hasta octubre. <a href="#metodologia">Metodología completa</a>.</div>
   </div>
 </header>
 
@@ -54,8 +54,11 @@
     <div class="seg" data-clave="metrica" role="group" aria-label="Medida">
       <button data-v="jornadas" aria-pressed="true">Jornadas no trabajadas</button><button data-v="huelgas" aria-pressed="false">Número de huelgas</button><button data-v="participantes" aria-pressed="false">Participantes</button>
     </div>
-    <div class="seg" data-clave="hitos" role="group" aria-label="Hitos">
-      <button data-v="si" aria-pressed="true">Con hitos del BOE</button><button data-v="no" aria-pressed="false">Sin hitos</button>
+    <div class="seg" data-clave="hitos" role="group" aria-label="Referencias">
+      <button data-v="gobiernos" aria-pressed="true">Gobiernos</button><button data-v="boe" aria-pressed="false">Normas del BOE</button><button data-v="no" aria-pressed="false">Sin referencias</button>
+    </div>
+    <div class="seg" data-clave="faltan" role="group" aria-label="Huelgas generales que faltan">
+      <button data-v="si" aria-pressed="true">Sumar las generales que faltan</button><button data-v="no" aria-pressed="false">Solo esta estadística</button>
     </div>
     <div class="dl"><button class="btn dlb" type="button">Descargar imagen</button><button class="btn cpb" type="button">Copiar imagen</button><span class="msg" role="status"></span></div>
   </div>
@@ -65,8 +68,14 @@
   <p class="nota fuente"></p>
   <div class="lectura">
     <p>La serie larga muestra dos épocas. Hasta mediados de los noventa, las huelgas generales del 14-D de 1988, el 28-M de 1992 y el 27-E de 1994 movilizaron cada una a millones de personas, y la conflictividad ordinaria superaba a menudo los 2 millones de jornadas al año. Desde 2005 ningún año llega a 1,6 millones en esta estadística.</p>
-    <p>Ojo: la estadística de conflictos dejó fuera el 29-S de 2010 y el 29-M y el 14-N de 2012, y desde 2017 excluye todas las huelgas generales y las huelgas de sector de ámbito estatal. Por eso, para los últimos años, la sección siguiente usa la Seguridad Social, que sí las recoge.</p>
+    <p>Ojo: la estadística de conflictos dejó fuera el 29-S de 2010 y el 29-M y el 14-N de 2012, y desde 2017 excluye todas las huelgas generales y las huelgas de sector de ámbito estatal. Con el botón «Sumar las generales que faltan» se añaden, en color claro y como capa aparte, las que recoge la Seguridad Social (desde 2012). No es la misma medida: la Seguridad Social cuenta afiliados que paran, no participantes comunicados por las autoridades laborales. El 29-S de 2010 queda sin dato. Para los últimos años, la sección siguiente usa directamente la Seguridad Social.</p>
+    <p>El fondo marca quién gobernaba cada año. Es una referencia temporal, no una explicación: la huelga depende de muchas cosas además del color del Gobierno.</p>
   </div>
+  <details class="tabla-gen">
+    <summary>Tabla: participación en las huelgas generales</summary>
+    <div class="tabla-scroll"><table id="tabla-generales"><thead><tr><th>Año</th><th>Huelga</th><th class="num">Participantes</th><th class="num">Jornadas</th><th>Fuente</th></tr></thead><tbody></tbody></table></div>
+    <p class="nota">Conflictos: total anual de la categoría «huelga general» de la estadística de conflictos desarrollados (1986–2013; incluye generales autonómicas y de sector, y no separa cada convocatoria). Seguridad Social: afiliados en huelga en cada convocatoria que el Ministerio clasifica como huelga general (2012–2026; 2026 hasta octubre). Las dos fuentes no se suman ni se comparan entre sí. El 29-S de 2010 no aparece en ninguna.</p>
+  </details>
 </div></section>
 
 <section class="sec" id="seguridad" data-graf><div class="wrap">
@@ -133,7 +142,7 @@
   <h2></h2>
   <div class="ctrl">
     <div class="seg" data-clave="edad" role="group" aria-label="Edad">
-      <button data-v="16-24" aria-pressed="true">16–24 años</button><button data-v="25-54" aria-pressed="false">25–54</button><button data-v="55+" aria-pressed="false">55 y más</button><button data-v="todas las edades" aria-pressed="false">Todas</button>
+      <button data-v="16-24" aria-pressed="true">16–24 años</button><button data-v="25-54" aria-pressed="false">25–54</button><button data-v="55+" aria-pressed="false">55 y más</button><button data-v="todas las edades" aria-pressed="false">Todas</button><button data-v="quinq" aria-pressed="false">Tramos de 5 años (2026)</button>
     </div>
     <div class="seg" data-clave="medida" role="group" aria-label="Medida">
       <button data-v="part100" aria-pressed="true">Participaciones por 100 afiliados</button><button data-v="jorn1000" aria-pressed="false">Jornadas por 1.000 afiliados</button>
@@ -168,11 +177,11 @@
 </div></section>
 
 <section class="sec" id="sectores" data-graf><div class="wrap">
-  <div class="num">7 de 12 · Conflictos desarrollados · 1986–2026</div>
+  <div class="num">7 de 12 · Conflictos desarrollados y afiliación · 1986–2026</div>
   <h2></h2>
   <div class="ctrl">
     <div class="seg" data-clave="vista" role="group" aria-label="Vista">
-      <button data-v="sectores" aria-pressed="true">Grandes sectores</button><button data-v="actividades" aria-pressed="false">Actividades</button><button data-v="tasas" aria-pressed="false">Huelga por cada 1.000 afiliados</button><button data-v="descomposicion" aria-pressed="false">¿Empleo o cambio de sujeto?</button>
+      <button data-v="empleo" aria-pressed="true">1. Cómo cambia el empleo</button><button data-v="sectores" aria-pressed="false">2. Quién hace huelga</button><button data-v="tasas" aria-pressed="false">3. Huelga por afiliado</button><button data-v="descomposicion" aria-pressed="false">4. ¿Empleo o cambio de sujeto?</button><button data-v="actividades" aria-pressed="false">Actividades</button>
     </div>
     <div class="dl"><button class="btn dlb" type="button">Descargar imagen</button><button class="btn cpb" type="button">Copiar imagen</button><span class="msg" role="status"></span></div>
   </div>
@@ -181,10 +190,9 @@
   <div class="graf"></div>
   <p class="nota fuente"></p>
   <div class="lectura">
-    <p>Cada barra suma los participantes de varios años, porque un solo conflicto grande puede mover todo el reparto de un año. En cuarenta años, los servicios pasan del 38 % al 74 % de los huelguistas, la construcción, que llegó al 29 % a finales de los noventa, casi desaparece, y la educación multiplica su peso por más de tres.</p>
-    <p><strong>Cómo leer la vista «¿Empleo o cambio de sujeto?».</strong> Para cada periodo hay tres barras que suman 100 %. <em>Empleo</em>: cómo se reparten los afiliados entre sectores. <em>Esperado</em>: cómo se repartirían los huelguistas si cada sector siguiera haciendo la huelga de 1986–1990 (de cada 1.000 afiliados, 237 participaciones en la industria, 240 en la construcción y 116 en los servicios). <em>Real</em>: cómo se reparten de verdad. Ejemplo: en 2021–2025, de cada 1.000 afiliados 135 son de la industria, 61 de la construcción y 804 de los servicios; con las tasas antiguas harían 32, 15 y 93 participaciones, así que los servicios serían el 67 % de los huelguistas. En realidad son el 75 %. Si «Esperado» y «Real» se parecen, el cambio se debe al empleo; lo que los separa es lo que ha cambiado quién hace huelga.</p>
-    <p><strong>¿Crece el sector o cambia quién hace huelga?</strong> Al dividir a los huelguistas de cada sector entre sus afiliados a la Seguridad Social, la mayor parte del cambio resulta ser efecto del empleo: si cada sector hubiera mantenido su tasa de huelga de 1986–1990, el crecimiento de los servicios los habría llevado igualmente al 67 % de los huelguistas (75 % real). Las tasas se hunden casi en la misma proporción en la industria (−88 %) y en los servicios (−87 %), y por cada afiliado la industria sigue haciendo el doble de huelga. Lo que sí cambia es la construcción, que prácticamente deja de hacer huelga.</p>
-    <p>Hay un matiz reciente: con la Seguridad Social, que sí recoge las huelgas de sector estatales (educación, sanidad), los servicios pasan de 9,7 a 15,7 participaciones por 1.000 afiliados entre 2012–2015 y 2021–2025, mientras la industria se mantiene en torno a 20. En 2021–2025 los trabajadores de los servicios ya paran casi tanto como los de la industria (1,25 veces de diferencia, frente a 2,1 en 2012–2015), aunque en días de huelga la industria sigue muy por delante.</p>
+    <p><strong>La pregunta de esta sección:</strong> si hoy la mayoría de quienes hacen huelga trabaja en los servicios, ¿es porque los trabajadores de los servicios se han vuelto más huelguistas o, simplemente, porque ahora hay muchos más? Los botones van paso a paso: primero el empleo, luego los huelguistas, después la huelga en proporción a cada plantilla y, al final, la cuenta que separa las dos cosas.</p>
+    <p><strong>La respuesta, en corto:</strong> sobre todo, el empleo. Los servicios pasan del 55 % de los afiliados en 1986 al 81 % en 2025, y del 38 % al 75 % de los huelguistas. Si cada sector hubiera seguido haciendo la huelga de 1986–1990, el cambio del empleo los habría llevado igualmente al 67 %: 28 de los 36 puntos que ganan se deben al empleo. El resto lo explica la construcción, que prácticamente ha dejado de hacer huelga. Por afiliado, la industria sigue parando el doble que los servicios.</p>
+    <p><strong>Un matiz reciente.</strong> La estadística de conflictos no recoge desde 2017 las huelgas de sector estatales, que se concentran en la educación y la sanidad. Con la Seguridad Social, que sí las recoge, los servicios pasan de 9,7 a 15,7 participaciones por 1.000 afiliados entre 2012–2015 y 2021–2025, mientras la industria se mantiene en torno a 20: en 2021–2025 los servicios ya paran casi tanto como la industria (1,25 veces de diferencia, frente a 2,1). En días de huelga, la industria sigue muy por delante.</p>
   </div>
 </div></section>
 
@@ -192,8 +200,14 @@
   <div class="num">8 de 12 · Conflictos desarrollados · 2000–2025</div>
   <h2></h2>
   <div class="ctrl">
-    <div class="seg" data-clave="org" role="group" aria-label="Convocante">
-      <button data-v="comites" aria-pressed="true">Comités</button><button data-v="CCOO" aria-pressed="false">CCOO</button><button data-v="UGT" aria-pressed="false">UGT</button><button data-v="CGT" aria-pressed="false">CGT</button><button data-v="ELA" aria-pressed="false">ELA</button><button data-v="CIG" aria-pressed="false">CIG</button><button data-v="USO" aria-pressed="false">USO</button><button data-v="otros_sindicatos" aria-pressed="false">Otros sindicatos</button>
+    <div class="seg" data-clave="orgs" data-multi="1" role="group" aria-label="Convocantes que se comparan">
+      <button data-v="comites" aria-pressed="true">Comités</button><button data-v="CCOO" aria-pressed="true">CCOO</button><button data-v="UGT" aria-pressed="true">UGT</button><button data-v="CGT" aria-pressed="true">CGT</button><button data-v="ELA" aria-pressed="true">ELA</button><button data-v="CIG" aria-pressed="false">CIG</button><button data-v="USO" aria-pressed="false">USO</button><button data-v="otros_sindicatos" aria-pressed="false">Otros sindicatos</button>
+    </div>
+    <div class="seg" data-clave="medida" role="group" aria-label="Medida">
+      <button data-v="huelgas" aria-pressed="true">% de las huelgas</button><button data-v="participantes" aria-pressed="false">% de los participantes</button><button data-v="jornadas" aria-pressed="false">% de las jornadas</button>
+    </div>
+    <div class="seg" data-clave="suavizar" role="group" aria-label="Suavizado">
+      <button data-v="no" aria-pressed="true">Años sueltos</button><button data-v="si" aria-pressed="false">Media de 3 años</button>
     </div>
     <div class="dl"><button class="btn dlb" type="button">Descargar imagen</button><button class="btn cpb" type="button">Copiar imagen</button><span class="msg" role="status"></span></div>
   </div>
@@ -244,7 +258,10 @@
   <h2></h2>
   <div class="ctrl">
     <div class="seg" data-clave="vista" role="group" aria-label="Vista">
-      <button data-v="intensidad" aria-pressed="true">Intensidad comparada</button><button data-v="ss" aria-pressed="false">Jornadas (Seguridad Social)</button><button data-v="huelgas" aria-pressed="false">Huelgas (conflictos), desde 2000</button>
+      <button data-v="intensidad" aria-pressed="true">Intensidad comparada</button><button data-v="provincias" aria-pressed="false">2026: Castellón, Valencia y Alicante</button><button data-v="mes" aria-pressed="false">2026 mes a mes</button><button data-v="ss" aria-pressed="false">Jornadas (Seguridad Social)</button><button data-v="huelgas" aria-pressed="false">Huelgas (conflictos), desde 2000</button>
+    </div>
+    <div class="seg" data-clave="medidaP" data-solo="provincias" role="group" aria-label="Medida para comparar provincias">
+      <button data-v="part" aria-pressed="true">Participaciones por 100 afiliados</button><button data-v="jorn" aria-pressed="false">Jornadas por 1.000 afiliados</button><button data-v="dias" aria-pressed="false">Jornadas por participante</button>
     </div>
     <div class="dl"><button class="btn dlb" type="button">Descargar imagen</button><button class="btn cpb" type="button">Copiar imagen</button><span class="msg" role="status"></span></div>
   </div>
@@ -253,8 +270,10 @@
   <div class="graf"></div>
   <p class="nota fuente"></p>
   <div class="lectura">
-    <p>En la estadística de conflictos, Castellón pasa de unas 18 huelgas al año en la década de 2000 a 9 desde 2014. En la Seguridad Social, el salto es reciente: de 560–582 jornadas en 2022–2023 a 6.942 en 2024 y <strong>41.999 entre enero y octubre de 2026</strong>, con 8.780 participantes, casi todas a partir de junio (el acumulado pasa de 3.306 jornadas hasta mayo a 33.153 hasta junio).</p>
-    <p>La estadística de conflictos solo atribuye a Castellón 143 jornadas hasta agosto de 2026. La diferencia apunta a huelgas de ámbito autonómico o estatal que esa estadística no imputa a la provincia o no recoge. Los datos publicados no permiten identificar de qué huelga se trata.</p>
+    <p>En la estadística de conflictos, Castellón pasa de unas 18 huelgas al año en la década de 2000 a 9 desde 2014. En la Seguridad Social, el salto es reciente: de 560–582 jornadas en 2022–2023 a 6.942 en 2024 y <strong>41.999 entre enero y octubre de 2026</strong>, con 8.780 participantes. Casi todas llegan con las publicaciones de junio y julio: el acumulado pasa de 3.306 jornadas hasta mayo a 44.313 hasta julio.</p>
+    <p><strong>Es la huelga educativa.</strong> El salto coincide con la huelga indefinida de la educación pública valenciana de mayo y junio. En mayo, la Comunitat Valenciana pierde 95,7 jornadas por cada 1.000 afiliados, frente a 22,6 en el conjunto de España, y la educación pierde 194,5 jornadas por cada 1.000 afiliados en toda España, su máximo del año. Valencia y Alicante dan el mismo salto en las mismas fechas. La estadística no cruza provincia y actividad, así que la atribución sale de las fechas, no de un dato directo.</p>
+    <p><strong>Castellón frente a Valencia y Alicante.</strong> En proporción a sus afiliados, en 2026 Castellón tiene más gente en huelga (3,9 participaciones por cada 100 afiliados, frente a 3,3 en Valencia y 3,1 en Alicante) y cada huelguista para más días (4,8 jornadas, frente a 3,8 en las otras dos). Por eso es la tercera provincia de España en intensidad, por delante de Valencia (126,6 jornadas por 1.000 afiliados) y Alicante (116,7).</p>
+    <p>La estadística de conflictos solo atribuye a Castellón 143 jornadas hasta agosto de 2026: no imputa a la provincia las huelgas de ámbito autonómico como esta.</p>
   </div>
 </div></section>
 
@@ -311,7 +330,7 @@
   <h3 id="descargas">Datos y documentos</h3>
   <div class="descargas">
     <a href="data/huelgas.json">huelgas.json<small>Todos los datos de esta web</small></a>
-    <a href="https://github.com/Poloigithub/huelgas-2026/tree/main/analisis/series">Series en CSV<small>34 ficheros con todas las series extraídas</small></a>
+    <a href="https://github.com/Poloigithub/huelgas-2026/tree/main/analisis/series">Series en CSV<small>35 ficheros con todas las series extraídas</small></a>
     <a href="https://github.com/Poloigithub/huelgas-2026/blob/main/analisis/informe/informe-huelgas.md">Informe completo<small>Con tablas y 41 gráficos</small></a>
     <a href="analisis/informe/informe-huelgas.pdf">Presentación (PDF)<small>25 diapositivas</small></a>
     <a href="https://github.com/Poloigithub/huelgas-2026/blob/main/METODOLOGIA.md">Metodología<small>Explicación detallada paso a paso</small></a>

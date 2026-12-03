@@ -1,7 +1,7 @@
 """Genera ../data/huelgas.json para la web a partir de las series de analisis/series/.
 Uso (desde analisis/): python3 scripts/datos_web.py
 Todo lo que muestra la web sale de este fichero: no hay cifras escritas a mano en el JavaScript."""
-import json, os, sys, math
+import json, os, sys, math, re
 import pandas as pd
 sys.path.insert(0, os.path.dirname(__file__))
 from indicadores import cargar, BASE
@@ -118,6 +118,55 @@ J["castellon"] = {"conf": cs[["anio", "huelgas", "participantes", "jornadas"]].t
                   "tasa": {k: {"anio": ctasa.index.tolist(), "valor": ctasa[k].tolist()} for k in ("Castellón", "Valencia", "Alicante")},
                   "tasa_cv": {"anio": cct.columns.tolist(), "valor": cct.loc["C. Valenciana"].tolist()},
                   "tasa_es": {"anio": tot.index.tolist(), "valor": tot.jornadas_por_1000.tolist()}}
+
+# 1b. gobiernos (fecha de toma de posesión del presidente del Gobierno; Sánchez en funciones desde el cese del 30-11-2026,
+#     Real Decreto 1084/2026, BOE-A-2026-25185, tras las elecciones del 29-11-2026)
+J["gobiernos"] = [
+    {"inicio": "1981-02-26", "fin": "1982-12-02", "presidente": "Calvo-Sotelo", "partido": "UCD"},
+    {"inicio": "1982-12-02", "fin": "1996-05-05", "presidente": "González", "partido": "PSOE"},
+    {"inicio": "1996-05-05", "fin": "2004-04-17", "presidente": "Aznar", "partido": "PP"},
+    {"inicio": "2004-04-17", "fin": "2011-12-21", "presidente": "Zapatero", "partido": "PSOE"},
+    {"inicio": "2011-12-21", "fin": "2018-06-02", "presidente": "Rajoy", "partido": "PP"},
+    {"inicio": "2018-06-02", "fin": None, "presidente": "Sánchez", "partido": "PSOE"},
+]
+
+# 1c. huelgas generales que la estadística de conflictos no recoge, con el dato de la Seguridad Social:
+#     29-M y 14-N de 2012 (excluidas expresamente) y todas desde 2017 (la estadística deja de incluir generales).
+#     El 29-S de 2010 tampoco está en conflictos y la Seguridad Social no tiene datos antes de 2012.
+gc = g[g.convocatoria != "TOTAL"]
+fecha_conv = lambda c: re.sub(r"^(\d+) ", r"\1 de ", c.replace("Conv ", ""))
+falt = []
+for y in range(2012, 2027):
+    q = gc[(gc.anio == y) & (gc.convocatoria.isin(["Conv 29 marzo", "Conv 14 noviembre"]) if y == 2012 else (gc.anio == y))]
+    if y == 2012 or y >= 2017:
+        falt.append({"anio": y, "participantes": q.part_total.sum(), "jornadas": q.jorn_total.sum(),
+                     "convocatorias": [fecha_conv(c) for c in q.convocatoria]})
+J["generales_faltan"] = falt
+lg = rd("01_serie_larga_1982_2025.csv")
+tabla_gen = [{"anio": int(r.anio), "huelga": "Huelgas generales del año (todas)", "participantes": r.participantes_generales,
+              "jornadas": r.jornadas_generales, "fuente": "Conflictos"} for r in lg.itertuples() if r.participantes_generales and r.participantes_generales > 0]
+tabla_gen += [{"anio": int(r.anio), "huelga": fecha_conv(r.convocatoria), "participantes": r.part_total, "jornadas": r.jorn_total,
+               "fuente": "Seguridad Social"} for r in gc.itertuples()]
+J["generales_tabla"] = sorted(tabla_gen, key=lambda r: (r["anio"], r["fuente"]))
+
+# 5c. edad en tramos de cinco años: tasas oficiales de 2026 (HUE-SS-5, ambos sexos)
+ed = tas[tas.grupo == "EDAD"]
+J["edad_quinq_2026"] = [{"tramo": r.categoria.replace("DE ", "").replace(" AÑOS", "").replace(" A ", "–").replace(" Y MÁS", " y más"),
+                         "participantes": r.participantes, "jornadas": r.jornadas, "jorn1000": r.jornadas_por_1000_afiliados,
+                         "part100": r.participantes / r.afiliados_implicitos * 100, "afiliados": r.afiliados_implicitos} for r in ed.itertuples()]
+
+# 7b. empleo por gran sector (afiliados del Régimen General y Minería del Carbón, media anual), 1986-2025
+J["empleo_sector"] = rd("31_afiliacion_rg_sector_1986_2025.csv").to_dict("list")
+
+# 11b. Comunitat Valenciana en 2026: acumulado mensual por provincia, tasa mensual (CV, España y educación) y comparación
+cvm = rd("35_ss_cv_acumulado_mensual_2026.csv")
+mc = rd("13_ss_tasa_mensual_ccaa_2026.csv"); ms = rd("14_ss_tasa_mensual_secciones_2026.csv")
+J["cv2026"] = {"meses": mc.mes.tolist(),
+               "acum": {p: q.sort_values("mes_num")[["participantes_acum", "jornadas_acum"]].to_dict("list") for p, q in cvm.groupby("provincia")},
+               "tasa_mes_cv": mc["Comunitat Valenciana"].tolist(), "tasa_mes_es": mc["TOTAL HUELGAS"].tolist(),
+               "tasa_mes_educ": ms["Q - Educación"].tolist(),
+               "provincias": [{"provincia": r.categoria, "participantes": r.participantes, "jornadas": r.jornadas, "afiliados": r.afiliados_implicitos,
+                               "jorn1000": r.jornadas_por_1000_afiliados} for r in tas[tas.categoria.isin(["Castellón", "Valencia", "Alicante"])].itertuples()]}
 
 # 9. dos fuentes
 J["dos_fuentes"] = {"anio": list(range(2012, 2026)),

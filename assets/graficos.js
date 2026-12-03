@@ -161,6 +161,17 @@ const G = (() => {
     ejeY(g, L, y, max, paso, f, cfg.unidad);
     const banda = L.iw / n, anchoB = cfg.apiladas ? banda * 0.72 : banda * 0.8 / ns;
     const esMovil = L.w < 560;
+    // bandas de fondo (p. ej., gobiernos): {x0, x1 (años decimales), t, color}
+    const xDec = v => { const c0 = +cfg.categorias[0], cn = +cfg.categorias[n - 1];
+      if (v <= c0) return 0; if (v >= cn + 1) return L.iw; return (v - c0) * banda; };
+    (cfg.bandas || []).forEach((bd, k) => {
+      const x0 = xDec(bd.x0), x1 = xDec(bd.x1 ?? 1e9); if (x1 - x0 < 1) return;
+      el("rect", { x: x0, y: -22, width: x1 - x0, height: L.ih + 22, fill: bd.color || (k % 2 ? "#f4f4f4" : "#fafafa") }, g);
+      if (k) el("line", { x1: x0, x2: x0, y1: -22, y2: L.ih, stroke: "#c8c8c8", "stroke-width": 1 }, g);
+      const cabe = t => t && t.length * (esMovil ? 6.2 : 6.8) + 8 < x1 - x0;
+      const etq = cabe(bd.t) ? bd.t : (cabe(bd.corto) ? bd.corto : "");
+      if (etq) texto(g, x0 + 4, -9, etq, { "font-size": esMovil ? 10 : 11, fill: bd.colorTexto || C.tinta2, "font-weight": 600 });
+    });
     const salto = Math.ceil(n / (esMovil ? 6 : 16));
     cfg.categorias.forEach((c, i) => {
       if (cfg.todasEtiquetas || i % salto === 0 || (i === n - 1 && (n - 1) % salto >= salto / 2)) texto(g, banda * i + banda / 2, L.ih + 18, cfg.xEtiqueta ? cfg.xEtiqueta(c, banda) : c, { "text-anchor": "middle", "font-size": banda < 40 ? 10 : null });

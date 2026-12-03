@@ -1,4 +1,4 @@
-# ¿Quién hace huelga en España? 1982–2026
+# ¿Quién hace huelga en España?
 
 Web y análisis reproducible de la **Estadística de Huelgas y Cierres Patronales** del Ministerio de Trabajo y Economía Social (MITES): cuánta huelga se hace, quién la hace (sexo, edad, nacionalidad, contrato, actividad), quién la convoca, por qué motivos, dónde, y una sección fija para la **provincia de Castellón**.
 
@@ -11,7 +11,7 @@ Elaborado por **@poloi** usando Claude Opus 5.5 · diciembre de 2026.
 | `index.html`, `assets/` | La web: una sola página con 12 secciones interactivas, metodología y fuentes. Sin dependencias externas. |
 | `data/huelgas.json` | Todos los datos que muestra la web, generados desde las series (no hay cifras escritas a mano en el JavaScript). |
 | `analisis/scripts/` | Código Python: descarga, extracción, validación, tasas, gráficos, informe, presentación y datos de la web. |
-| `analisis/series/` | Las series extraídas en CSV (34 ficheros) e inventario de hojas por año. |
+| `analisis/series/` | Las series extraídas en CSV (35 ficheros) e inventario de hojas por año. |
 | `analisis/informe/` | Informe completo en Markdown (41 gráficos PNG) y presentación en PDF (25 diapositivas). |
 | [`METODOLOGIA.md`](METODOLOGIA.md) | Fuentes, definiciones, decisiones y comprobaciones, paso a paso. |
 | [`BITACORA.md`](BITACORA.md) | Registro del trabajo: qué se hizo, en qué orden, qué errores aparecieron y cómo se resolvieron. |
